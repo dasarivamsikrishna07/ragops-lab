@@ -509,6 +509,10 @@ with tab_gate:
             if run_gate:
                 st.session_state["gate"] = evaluate_gate(ref, load_run(cand_path), rules)
     g = st.session_state.get("gate")
+    selected_id = load_run(cand_path)["run_id"] if runs else None
+    if g and g["candidate_run_id"] != selected_id:
+        st.info("Candidate changed — click **Run release gate** to evaluate it.")
+        g = None  # never show a verdict that belongs to a different candidate
     if g:
         st.markdown(f'<div class="gate {g["decision"]}">RELEASE GATE: {g["decision"]}</div>', unsafe_allow_html=True)
         st.caption(f"reference `{g['reference_run_id']}` vs candidate `{g['candidate_run_id']}` "

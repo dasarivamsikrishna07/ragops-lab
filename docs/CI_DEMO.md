@@ -26,32 +26,29 @@ That is a deliberate design choice: the CI job verifies the *decision*, the loca
 
 Regenerate all of these from real runs with `python scripts/prepare_demo_artifacts.py`.
 
-## One-time setup (before the session)
+## Already set up (2 Nov 2026) — verified in real GitHub Actions
 
-```powershell
-cd "C:\Users\dasari\Documents\Evaluation and LLMOps\ragops-lab"
-gh auth login                       # once
-git add -A
-git commit -m "RAGOps Lab workshop"
-gh repo create ragops-lab --private --source . --push
-gh run watch                        # first run on main should be GREEN
-```
+- Repository (private): https://github.com/dasarivamsikrishna07/ragops-lab
+- `main`: **Unit tests ✅ · Release gate ✅ PASS**
+- Pull request **#1 "Reduce LLM spend"** (branch `teammate/cost-cut`, which sets
+  `release/candidate.json` = the real C run): https://github.com/dasarivamsikrishna07/ragops-lab/pull/1
+  → **Unit tests ✅ · Release gate ❌ FAIL** (exit code 1; abstention, ORBIT-6 traps, correctness drop, recall drop)
 
-Check first that `.env` is **not** staged (`git status` must not list it; it is in `.gitignore`).
+## Option 1 — show the pull request (most realistic)
 
-## Option 1 — the teammate's pull request (most realistic; prepare the day before)
+Open PR #1 → **Checks** → *Release gate* → the failed step and the summary table.
+Click **Re-run jobs** to show it running live (~1–2 minutes).
+
+To recreate it from scratch on another repository:
 
 ```powershell
 git switch -c teammate/cost-cut
 Copy-Item runs\demo\C-costcut.json release\candidate.json
 git commit -am "Reduce LLM spend: top_k 5 -> 1, shorter prompt (prompt_v3)"
 git push -u origin teammate/cost-cut
-gh pr create --title "Reduce LLM spend" --body "Fewer retrieved chunks and a one-line prompt cut input tokens per request." --base main
+gh pr create --title "Reduce LLM spend" --body "Fewer chunks + one-line prompt." --base main
 git switch main
 ```
-
-The push triggers the workflow on the branch; the PR shows a red ❌ check. On stage: open the PR →
-**Checks** → *Release gate* → show the failed step and the summary table. Use **Re-run jobs** to show it live.
 
 ## Option 2 — run it on demand (works any time, ~1 minute)
 

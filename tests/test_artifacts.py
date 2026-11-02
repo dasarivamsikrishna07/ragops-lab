@@ -101,3 +101,25 @@ def test_itr_deck_has_notes_and_expected_slides():
     a, b = run("A-baseline")["summary"], run("B-improved")["summary"]
     assert f"{a['passed']} → {b['passed']}" in alltext
     assert "ORBIT-7 has" in alltext and "RELEASE GATE: FAIL" in alltext
+
+
+def test_itr_deck_titles_match_the_speaker_script():
+    """The handbook/notes must name every slide exactly as it appears on screen."""
+    pptx = pytest.importorskip("pptx")
+    import sys
+    sys.path.insert(0, str(ROOT / "presentation"))
+    from build_itr_deck import ORDER
+    from deck_script import BY_KEY
+    path = ROOT / "presentation" / "RAGOps_Lab_ITR.pptx"
+    if not path.exists():
+        pytest.skip("deck not built")
+    slides = list(pptx.Presentation(str(path)).slides)
+    for key, sl in zip(ORDER, slides):
+        if key in ("cover", "agenda", "qa", "hq"):
+            continue
+        shown = " ".join(sh.text_frame.text for sh in sl.shapes if sh.has_text_frame and sh.text_frame.text.strip())
+        if key.startswith(("sec", "demo")):
+            head = BY_KEY[key]["title"].split(" — ")[0]
+            assert head.strip() in shown.replace("\v", " ").replace("\n", " "), (key, head)
+        else:
+            assert sl.shapes.title.text == BY_KEY[key]["title"], (key, sl.shapes.title.text)

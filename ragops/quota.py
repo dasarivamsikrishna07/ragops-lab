@@ -79,11 +79,11 @@ def main() -> int:
     logged, estimated, _ = count_since(since)
     print(f"Quota window: since {since.astimezone(ist):%d %b %H:%M} IST  ->  resets {nxt.astimezone(ist):%d %b %H:%M} IST")
     models = sorted(set(logged) | set(estimated) | set(OBSERVED_LIMITS))
-    print(f"{'model':26} {'used (logged+estimated)':>24} {'observed limit':>15} {'≈ left':>8}")
+    print(f"{'model':26} {'used (logged+estimated)':>24} {'observed limit':>15} {'~left':>8}")
     for m in models:
         used = logged[m] + estimated[m]
         lim = OBSERVED_LIMITS.get(m)
-        left = "—" if lim is None else str(max(lim - used, 0))
+        left = "-" if lim is None else str(max(lim - used, 0))
         print(f"{m:26} {f'{used} ({logged[m]}+{estimated[m]})':>24} {lim or '?':>15} {left:>8}")
     print("Estimated = responses recorded before usage logging existed (may undercount repeats).")
     return 0
