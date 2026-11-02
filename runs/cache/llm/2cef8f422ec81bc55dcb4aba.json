@@ -1,0 +1,18 @@
+{
+ "key": "2cef8f422ec81bc55dcb4aba",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "cerpts:\n\n[APX-4 | Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen]\nIf oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The rese",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The reserve oxygen supply lasts 11 days for a crew of four.\",\n  \"citations\": [\n    \"APX-4\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:13:23Z",
+  "latency_ms": 5293.6,
+  "input_tokens": 163,
+  "output_tokens": 49,
+  "thinking_tokens": null,
+  "total_tokens": 212,
+  "attempts": 1,
+  "cache_key": "2cef8f422ec81bc55dcb4aba"
+ }
+}

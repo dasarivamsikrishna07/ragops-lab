@@ -1,0 +1,18 @@
+{
+ "key": "6c4ad838bdea1f077ebaa3d5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "plits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly ",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The answer directly addresses the question using the specific threshold mentioned in the retrieved passage (25 ppm).\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:30Z",
+  "latency_ms": 3328.5,
+  "input_tokens": 688,
+  "output_tokens": 53,
+  "thinking_tokens": 94,
+  "total_tokens": 835,
+  "attempts": 1,
+  "cache_key": "6c4ad838bdea1f077ebaa3d5"
+ }
+}

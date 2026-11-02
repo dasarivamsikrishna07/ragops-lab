@@ -1,0 +1,18 @@
+{
+ "key": "44beda65426f59f7825a023a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "\n\nE-509 (Ka-band lost): follow the COMM-LOS procedure in the Communications section.\n\nANSWER:\nThe error code shown when the OGA overheats and shuts down is E-10",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The passage ORB-09 explicitly links error code E-104 to the need to wait 2 hours for the electrolysis cell to cool and confirms the temperature requirement, directly supporting the answer.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:21:47Z",
+  "latency_ms": 2749.5,
+  "input_tokens": 731,
+  "output_tokens": 78,
+  "thinking_tokens": 101,
+  "total_tokens": 910,
+  "attempts": 1,
+  "cache_key": "44beda65426f59f7825a023a"
+ }
+}

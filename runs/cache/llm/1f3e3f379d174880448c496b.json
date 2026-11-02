@@ -1,0 +1,18 @@
+{
+ "key": "1f3e3f379d174880448c496b",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ld is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery b",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The retrieved passage ORB-01 explicitly states that for the ORBIT-7 Life Support System, if the OGA fails, the reserve oxygen supply lasts 18 days for a full crew of six. The answer accurately reflects this information.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:21Z",
+  "latency_ms": 2899.5,
+  "input_tokens": 650,
+  "output_tokens": 83,
+  "thinking_tokens": 131,
+  "total_tokens": 864,
+  "attempts": 1,
+  "cache_key": "1f3e3f379d174880448c496b"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "86c05cfe7fd876dca981cd8f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " vehicles may dock simultaneously using the dual-port docking mode. A vehicle waiting to dock holds at the hold point 150 m from the station. Within the final 1",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Two vehicles may dock simultaneously using the dual-port docking mode, with a waiting vehicle holding at the hold point 150 m from the station and a closing speed not exceeding 0.2 m/s within the final 10 m of the approach.\",\n  \"citations\": [\n    \"APX-3\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:13:46Z",
+  "latency_ms": 4530.4,
+  "input_tokens": 188,
+  "output_tokens": 88,
+  "thinking_tokens": null,
+  "total_tokens": 276,
+  "attempts": 1,
+  "cache_key": "86c05cfe7fd876dca981cd8f"
+ }
+}

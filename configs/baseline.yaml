@@ -1,0 +1,15 @@
+# Configuration A — Baseline: the "first version that worked in the demo".
+name: A-baseline
+label: "A · Baseline"
+description: >
+  Naive RAG. TF-IDF retrieval over large chunks, top-3, and a "be helpful" prompt
+  with no instruction to abstain. Context shows section IDs but not titles.
+retrieval:
+  strategy: tfidf          # tfidf | bm25 | embedding | hybrid
+  chunk_size: 800          # characters
+  chunk_overlap: 0         # characters
+  top_k: 3
+generation:
+  prompt_file: prompts/prompt_v1.txt
+  prompt_version: v1
+  context_format: ids      # ids = "[ORB-03] text" ; titled = "[ORB-03 | title] text"

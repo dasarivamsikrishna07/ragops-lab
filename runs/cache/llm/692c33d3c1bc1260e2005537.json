@@ -1,0 +1,18 @@
+{
+ "key": "692c33d3c1bc1260e2005537",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ff to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost):",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The passage confirms that a pressure drop can precede E-610 and that panel TH-2 is used to transfer the heat load to the backup loop. The answer directly addresses both parts of the question.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:51:46Z",
+  "latency_ms": 4941.3,
+  "input_tokens": 363,
+  "output_tokens": 75,
+  "thinking_tokens": 104,
+  "total_tokens": 542,
+  "attempts": 1,
+  "cache_key": "692c33d3c1bc1260e2005537"
+ }
+}

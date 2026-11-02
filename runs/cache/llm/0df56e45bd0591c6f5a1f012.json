@@ -1,0 +1,18 @@
+{
+ "key": "0df56e45bd0591c6f5a1f012",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "op (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmo",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The passage [ORB-07 | Environmental Monitoring] explicitly states that 'If cabin ammonia exceeds 25 ppm, the crew must don masks immediately', which directly supports the provided answer.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:21:43Z",
+  "latency_ms": 2063.9,
+  "input_tokens": 750,
+  "output_tokens": 76,
+  "thinking_tokens": 99,
+  "total_tokens": 925,
+  "attempts": 1,
+  "cache_key": "0df56e45bd0591c6f5a1f012"
+ }
+}

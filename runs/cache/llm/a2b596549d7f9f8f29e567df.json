@@ -1,0 +1,18 @@
+{
+ "key": "a2b596549d7f9f8f29e567df",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "he mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The retrieved passage 'ORB-05 | Thermal Regulation' explicitly states that if the backup loop is offline, the station can continue on the primary loop for a maximum of 72 hours. While the document is titled 'Thermal Regulation' and refers to 'the station' without explicitly naming ORBIT-7 in that specific sentence, the context implies this rule applies to the system being discussed (ORBIT-7). The passage 'APX-2' refers to 'ORBIT-6', which is a different system, so the 72-hour figure is the correct one for the query.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:14Z",
+  "latency_ms": 2048.1,
+  "input_tokens": 718,
+  "output_tokens": 160,
+  "thinking_tokens": 113,
+  "total_tokens": 991,
+  "attempts": 1,
+  "cache_key": "a2b596549d7f9f8f29e567df"
+ }
+}

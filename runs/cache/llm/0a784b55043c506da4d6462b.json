@@ -1,0 +1,18 @@
+{
+ "key": "0a784b55043c506da4d6462b",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "e emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7's emergency battery reserve threshold (it only details ORBIT-6's legacy threshold).\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:12:56Z",
+  "latency_ms": 4583.3,
+  "input_tokens": 175,
+  "output_tokens": 60,
+  "thinking_tokens": null,
+  "total_tokens": 235,
+  "attempts": 1,
+  "cache_key": "0a784b55043c506da4d6462b"
+ }
+}

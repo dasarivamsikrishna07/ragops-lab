@@ -1,0 +1,18 @@
+{
+ "key": "d683ea8ad3df8acbb57dd81c",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The assumption that ORBIT-7 is allowed to host 10 crew members during a handover is false. The maximum crew for ORBIT-7 is six, and there are no exceptions, including during crew handover.\",\n  \"citations\": [\n    \"ORB-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:09Z",
+  "latency_ms": 7312.9,
+  "input_tokens": 842,
+  "output_tokens": 79,
+  "thinking_tokens": null,
+  "total_tokens": 921,
+  "attempts": 1,
+  "cache_key": "d683ea8ad3df8acbb57dd81c"
+ }
+}

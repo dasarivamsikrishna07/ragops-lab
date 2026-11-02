@@ -1,0 +1,18 @@
+{
+ "key": "b51150b06b52e96f4b433cd3",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow the COMM-LOS procedure in the Communications section.\n\nQuestion: The Oxygen ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The error code shown when the OGA overheats and shuts down is E-104. The crew must wait 2 hours for the electrolysis cell to cool and confirm the cell temperature is below 40 °C before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:16:02Z",
+  "latency_ms": 2067.6,
+  "input_tokens": 624,
+  "output_tokens": 85,
+  "thinking_tokens": null,
+  "total_tokens": 709,
+  "attempts": 1,
+  "cache_key": "b51150b06b52e96f4b433cd3"
+ }
+}

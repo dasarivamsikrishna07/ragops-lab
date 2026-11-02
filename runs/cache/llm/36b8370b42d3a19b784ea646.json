@@ -1,0 +1,18 @@
+{
+ "key": "36b8370b42d3a19b784ea646",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": ", the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow the COMM-LOS procedure in the Communications section.\n\nANSWER:\nThe error code shown",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer correctly identifies error code E-509 from passage ORB-08, which explicitly states it corresponds to the Ka-band link being lost for more than 10 minutes. The answer also correctly identifies the 2 Mbps data rate for the S-band backup link from passage ORB-06.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:21:49Z",
+  "latency_ms": 2067.7,
+  "input_tokens": 774,
+  "output_tokens": 103,
+  "thinking_tokens": 97,
+  "total_tokens": 974,
+  "attempts": 1,
+  "cache_key": "36b8370b42d3a19b784ea646"
+ }
+}

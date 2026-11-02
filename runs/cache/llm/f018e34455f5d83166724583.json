@@ -1,0 +1,18 @@
+{
+ "key": "f018e34455f5d83166724583",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ust never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-\n\nANS",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer accurately reflects the information provided in the first passage, which explicitly states the nominal cabin oxygen partial pressure as 21.3 kPa and the low-oxygen caution threshold as 19.5 kPa.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:17Z",
+  "latency_ms": 2451.3,
+  "input_tokens": 767,
+  "output_tokens": 80,
+  "thinking_tokens": 104,
+  "total_tokens": 951,
+  "attempts": 1,
+  "cache_key": "f018e34455f5d83166724583"
+ }
+}

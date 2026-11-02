@@ -1,0 +1,28 @@
+# Model settings shared by all configurations, so A/B/C differ ONLY in retrieval + prompt.
+# Model IDs verified against https://ai.google.dev/gemini-api/docs/models on 2026-10-27.
+provider: gemini
+generator:
+  model: gemini-3.5-flash-lite
+  # Google recommends keeping Gemini 3 temperature at the default 1.0 (lower values can cause
+  # looping). Set a number here to override; null = provider default.
+  temperature: null
+  thinking_level: minimal
+  max_output_tokens: 1024
+  timeout_seconds: 60
+judge:
+  # A DIFFERENT model judges faithfulness/relevance (reduces, but does not remove, self-preference bias).
+  # Preferred: gemini-3.8-flash (stronger). On the Gemini FREE tier it is limited to 20 requests/day
+  # (observed 2026-10-27), which one evaluation run exhausts — so the default here is gemini-3.1-flash-lite.
+  # On a paid key, switch back with:  RAGOPS_JUDGE_MODEL=gemini-3.8-flash
+  model: gemini-3.1-flash-lite
+  temperature: null
+  thinking_level: low
+  max_output_tokens: 1024
+  timeout_seconds: 90
+embedding:
+  model: gemini-embedding-001
+  dimensions: 768
+retry:
+  max_attempts: 5
+  initial_backoff_seconds: 2
+  max_backoff_seconds: 40

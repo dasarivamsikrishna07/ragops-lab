@@ -1,0 +1,18 @@
+{
+ "key": "c43641456a321b229ca5e87e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " 6 hours in sunlight. The crew performs a capacity test of the EBB once every month.\n\n[APX-4]\nIf oxygen generation fails, the reserve oxygen supply lasts 11 day",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The emergency battery reserve threshold is 20%.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:20:10Z",
+  "latency_ms": 4362.9,
+  "input_tokens": 417,
+  "output_tokens": 45,
+  "thinking_tokens": null,
+  "total_tokens": 462,
+  "attempts": 1,
+  "cache_key": "c43641456a321b229ca5e87e"
+ }
+}

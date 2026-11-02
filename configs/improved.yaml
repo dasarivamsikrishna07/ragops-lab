@@ -1,0 +1,16 @@
+# Configuration B — Improved: grounded prompt + hybrid retrieval + smaller overlapping chunks.
+name: B-improved
+label: "B · Improved"
+description: >
+  Hybrid retrieval (BM25 + Gemini embeddings, fused with Reciprocal Rank Fusion),
+  400/80 chunks, top-5, and a grounded prompt that abstains, rejects false premises,
+  separates ORBIT-6 from ORBIT-7, and cites section IDs. Context shows section titles.
+retrieval:
+  strategy: hybrid
+  chunk_size: 400
+  chunk_overlap: 80
+  top_k: 5
+generation:
+  prompt_file: prompts/prompt_v2.txt
+  prompt_version: v2
+  context_format: titled

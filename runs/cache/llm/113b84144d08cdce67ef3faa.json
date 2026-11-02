@@ -1,0 +1,18 @@
+{
+ "key": "113b84144d08cdce67ef3faa",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "e main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and t",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:16Z",
+  "latency_ms": 9975.6,
+  "input_tokens": 843,
+  "output_tokens": 50,
+  "thinking_tokens": null,
+  "total_tokens": 893,
+  "attempts": 1,
+  "cache_key": "113b84144d08cdce67ef3faa"
+ }
+}

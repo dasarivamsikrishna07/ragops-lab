@@ -1,0 +1,18 @@
+{
+ "key": "4ce9c1437f329a3cf098fff5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is\n\nANSWER:\nThe error code shown is E-10",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer correctly identifies the error code (E-104) and the cooling requirement (2 hours and temperature check) based on the provided documents ORB-08 and ORB-09.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:34Z",
+  "latency_ms": 1679.0,
+  "input_tokens": 798,
+  "output_tokens": 79,
+  "thinking_tokens": 142,
+  "total_tokens": 1019,
+  "attempts": 1,
+  "cache_key": "4ce9c1437f329a3cf098fff5"
+ }
+}

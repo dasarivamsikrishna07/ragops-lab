@@ -1,0 +1,18 @@
+{
+ "key": "7d2c1e3ee4ded0b3a1635b57",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "rrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:51:51Z",
+  "latency_ms": 1159.7,
+  "input_tokens": 232,
+  "output_tokens": 55,
+  "thinking_tokens": null,
+  "total_tokens": 287,
+  "attempts": 1,
+  "cache_key": "7d2c1e3ee4ded0b3a1635b57"
+ }
+}

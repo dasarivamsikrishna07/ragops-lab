@@ -1,0 +1,18 @@
+{
+ "key": "b998a7d80e14cc948d8dca70",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "Single-loop cooling operation without the backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling s",
+ "response": {
+  "text": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.\", \"citations\": []}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:52:01Z",
+  "latency_ms": 1082.9,
+  "input_tokens": 181,
+  "output_tokens": 39,
+  "thinking_tokens": null,
+  "total_tokens": 220,
+  "attempts": 1,
+  "cache_key": "b998a7d80e14cc948d8dca70"
+ }
+}

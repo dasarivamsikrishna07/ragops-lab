@@ -1,0 +1,18 @@
+{
+ "key": "8d5ddbe78feb1c3909c6bf82",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ke detectors are installed in every module. Fires are fought with water-mist extinguishers, and ventilation in the affected module is switched off.\n\nQuestion: A",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:51:44Z",
+  "latency_ms": 1116.9,
+  "input_tokens": 202,
+  "output_tokens": 71,
+  "thinking_tokens": null,
+  "total_tokens": 273,
+  "attempts": 1,
+  "cache_key": "8d5ddbe78feb1c3909c6bf82"
+ }
+}

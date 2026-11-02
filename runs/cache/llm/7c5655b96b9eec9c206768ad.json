@@ -1,0 +1,18 @@
+{
+ "key": "7c5655b96b9eec9c206768ad",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the mo",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not mention an error code for when the emergency battery bank drops below 15%.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:15:18Z",
+  "latency_ms": 4556.2,
+  "input_tokens": 477,
+  "output_tokens": 50,
+  "thinking_tokens": null,
+  "total_tokens": 527,
+  "attempts": 1,
+  "cache_key": "7c5655b96b9eec9c206768ad"
+ }
+}

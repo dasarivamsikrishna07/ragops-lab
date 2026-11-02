@@ -1,0 +1,18 @@
+{
+ "key": "f26fc293a9868c2c373fdd2f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "rge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EB",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Yes, a cargo vehicle can dock (subject to standard dual-port or approach procedures) and the crew can start a spacewalk, as the emergency battery bank (EBB) at 40% is above the minimum threshold of 35% where Power Conservation Mode would be triggered, and no restrictions on docking or spacewalks are tied to an EBB charge of 40%.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:16:11Z",
+  "latency_ms": 8402.6,
+  "input_tokens": 459,
+  "output_tokens": 116,
+  "thinking_tokens": null,
+  "total_tokens": 575,
+  "attempts": 1,
+  "cache_key": "f26fc293a9868c2c373fdd2f"
+ }
+}

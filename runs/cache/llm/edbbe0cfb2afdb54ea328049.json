@@ -1,0 +1,18 @@
+{
+ "key": "edbbe0cfb2afdb54ea328049",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "o the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reaso",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The retrieved passage ORB-08 explicitly states that error code E-212 indicates 'EBB state of charge below 15%. Survival Mode is active.' The answer directly addresses the question.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:25Z",
+  "latency_ms": 1727.7,
+  "input_tokens": 745,
+  "output_tokens": 79,
+  "thinking_tokens": 112,
+  "total_tokens": 936,
+  "attempts": 1,
+  "cache_key": "edbbe0cfb2afdb54ea328049"
+ }
+}

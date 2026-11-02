@@ -1,0 +1,18 @@
+{
+ "key": "4da6943eebefb37f2dae3be5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "e emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no nuclear reactor; the reactor core ejection procedure applies only to the legacy ORBIT-6 station.\",\n  \"citations\": [\n    \"ORB-02\",\n    \"APX-5\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:12:24Z",
+  "latency_ms": 5146.2,
+  "input_tokens": 809,
+  "output_tokens": 68,
+  "thinking_tokens": null,
+  "total_tokens": 877,
+  "attempts": 1,
+  "cache_key": "4da6943eebefb37f2dae3be5"
+ }
+}

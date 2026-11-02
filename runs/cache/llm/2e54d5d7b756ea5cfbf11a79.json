@@ -1,0 +1,18 @@
+{
+ "key": "2e54d5d7b756ea5cfbf11a79",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the mo",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:23Z",
+  "latency_ms": 16970.9,
+  "input_tokens": 904,
+  "output_tokens": 62,
+  "thinking_tokens": null,
+  "total_tokens": 966,
+  "attempts": 1,
+  "cache_key": "2e54d5d7b756ea5cfbf11a79"
+ }
+}

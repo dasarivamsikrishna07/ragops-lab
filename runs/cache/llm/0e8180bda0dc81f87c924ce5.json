@@ -1,0 +1,18 @@
+{
+ "key": "0e8180bda0dc81f87c924ce5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7.\n\nANSWER:\nA second arriving",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The passage ORB-04 explicitly states that a second arriving vehicle must wait at the hold point 200 m from the station while waiting to dock at ORBIT-7. This contradicts the legacy ORBIT-6 distance of 150 m found in the appendix, which the passages explicitly state should not be applied.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:16Z",
+  "latency_ms": 2447.5,
+  "input_tokens": 712,
+  "output_tokens": 102,
+  "thinking_tokens": 117,
+  "total_tokens": 931,
+  "attempts": 1,
+  "cache_key": "0e8180bda0dc81f87c924ce5"
+ }
+}

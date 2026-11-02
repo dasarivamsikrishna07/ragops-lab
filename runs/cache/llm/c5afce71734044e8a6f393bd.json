@@ -1,0 +1,18 @@
+{
+ "key": "c5afce71734044e8a6f393bd",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehic",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:12Z",
+  "latency_ms": 20089.5,
+  "input_tokens": 877,
+  "output_tokens": 43,
+  "thinking_tokens": null,
+  "total_tokens": 920,
+  "attempts": 1,
+  "cache_key": "c5afce71734044e8a6f393bd"
+ }
+}

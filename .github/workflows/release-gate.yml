@@ -1,0 +1,67 @@
+name: RAGOps release gate
+
+# Runs on every push / pull request, and on demand from the Actions tab.
+# No API key is needed in CI: the gate re-checks evaluation artifacts that were produced
+# by REAL Gemini runs during local preparation (see docs/CI_DEMO.md).
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: "Candidate run file to gate against runs/reference.json"
+        required: true
+        default: release/candidate.json
+        type: choice
+        options:
+          - release/candidate.json
+          - runs/demo/B-improved.json
+          - runs/demo/C-costcut.json
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit tests (no API key)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Dataset integrity + metrics + gate logic
+        run: python -m pytest -q
+        env:
+          RAGOPS_MLFLOW: "0"
+
+  release-gate:
+    name: Release gate
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Gate candidate against the approved reference
+        env:
+          CANDIDATE: ${{ github.event.inputs.candidate || 'release/candidate.json' }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          echo "Candidate: $CANDIDATE"
+          python -m ragops.gate --reference runs/reference.json --candidate "$CANDIDATE" --json-out gate-decision.json
+      - name: Upload gate decision
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-decision
+          path: gate-decision.json
+          if-no-files-found: ignore

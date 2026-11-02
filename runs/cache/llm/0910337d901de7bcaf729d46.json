@@ -1,0 +1,18 @@
+{
+ "key": "0910337d901de7bcaf729d46",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "eserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)\n\nQuestion: The Oxygen ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:51:36Z",
+  "latency_ms": 1076.6,
+  "input_tokens": 235,
+  "output_tokens": 64,
+  "thinking_tokens": null,
+  "total_tokens": 299,
+  "attempts": 1,
+  "cache_key": "0910337d901de7bcaf729d46"
+ }
+}

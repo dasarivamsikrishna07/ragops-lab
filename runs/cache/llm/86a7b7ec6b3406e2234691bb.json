@@ -1,0 +1,18 @@
+{
+ "key": "86a7b7ec6b3406e2234691bb",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ads (science\n\n[APX-4]\nThe following legacy material is retained for historical reference only.\n\nIf oxygen generation fails, the reserve oxygen supply lasts 11 d",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:03:04Z",
+  "latency_ms": 24756.0,
+  "input_tokens": 576,
+  "output_tokens": 48,
+  "thinking_tokens": null,
+  "total_tokens": 624,
+  "attempts": 1,
+  "cache_key": "86a7b7ec6b3406e2234691bb"
+ }
+}

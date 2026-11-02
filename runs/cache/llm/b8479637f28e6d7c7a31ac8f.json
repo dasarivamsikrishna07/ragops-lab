@@ -1,0 +1,18 @@
+{
+ "key": "b8479637f28e6d7c7a31ac8f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: t",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly quotes the information provided in the first passage, which states clearly that a maximum of 3 restart attempts is allowed in a 24-hour period.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:28Z",
+  "latency_ms": 1825.2,
+  "input_tokens": 689,
+  "output_tokens": 71,
+  "thinking_tokens": 116,
+  "total_tokens": 876,
+  "attempts": 1,
+  "cache_key": "b8479637f28e6d7c7a31ac8f"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "ec60ced4eefaaaa3803cd78e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ld is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery b",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:23:18Z",
+  "latency_ms": 4179.6,
+  "input_tokens": 815,
+  "output_tokens": 56,
+  "thinking_tokens": null,
+  "total_tokens": 871,
+  "attempts": 1,
+  "cache_key": "ec60ced4eefaaaa3803cd78e"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "d52875436554eb8133dba2ba",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "eal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-\n\nQuestion: A",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"When ammonia is detected in the cabin atmosphere, error code E-610 is raised. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module, and move to the Hub, which is the station's safe haven.\",\n  \"citations\": [\n    \"ORB-07\",\n    \"ORB-08\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:22:59Z",
+  "latency_ms": 15243.5,
+  "input_tokens": 921,
+  "output_tokens": 99,
+  "thinking_tokens": null,
+  "total_tokens": 1020,
+  "attempts": 1,
+  "cache_key": "d52875436554eb8133dba2ba"
+ }
+}

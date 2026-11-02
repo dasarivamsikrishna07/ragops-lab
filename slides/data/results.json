@@ -1,0 +1,1663 @@
+{
+ "reference": {
+  "run_id": "B-improved-20261027-132203",
+  "approval": {
+   "approved_at": "2026-10-27T13:24:15Z",
+   "approved_by": "presenter (dasari)",
+   "source_run_id": "B-improved-20261027-132203"
+  }
+ },
+ "runs": {
+  "A": {
+   "run_id": "A-baseline-20261027-132137",
+   "created_at": "2026-10-27T13:21:37Z",
+   "provenance": "mixed",
+   "dataset": "ds-45e62192b2",
+   "config": {
+    "name": "A-baseline",
+    "label": "A · Baseline",
+    "description": "Naive RAG. TF-IDF retrieval over large chunks, top-3, and a \"be helpful\" prompt with no instruction to abstain. Context shows section IDs but not titles.",
+    "source_file": "configs/baseline.yaml",
+    "retrieval_strategy": "tfidf",
+    "chunk_size": 800,
+    "chunk_overlap": 0,
+    "top_k": 3,
+    "prompt_version": "v1",
+    "prompt_file": "prompts/prompt_v1.txt",
+    "prompt_hash": "2ad35f55c234",
+    "context_format": "ids"
+   },
+   "models": {
+    "provider": "gemini",
+    "generator": {
+     "model": "gemini-3.5-flash-lite",
+     "temperature": null,
+     "thinking_level": "minimal",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 60
+    },
+    "judge": {
+     "model": "gemini-3.1-flash-lite",
+     "temperature": null,
+     "thinking_level": "low",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 90
+    },
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dimensions": 768
+   },
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "error_rate": 0.0,
+    "passed": 23,
+    "pass_rate": 0.8214,
+    "correctness": 0.7778,
+    "fact_coverage": 0.8056,
+    "abstention_accuracy": 0.9286,
+    "precision_at_k": 0.3768,
+    "recall_at_k": 0.8696,
+    "mrr": 0.6812,
+    "citation_validity": 1.0,
+    "legacy_contamination_cases": 3,
+    "critical_cases": 4,
+    "critical_failed": 1,
+    "generation_latency_p50_ms": 5336.9,
+    "generation_latency_p95_ms": 8869.1,
+    "retrieval_latency_p50_ms": 1.0,
+    "input_tokens": 15485,
+    "output_tokens": 1902,
+    "thinking_tokens": null,
+    "input_tokens_per_case": 553.0,
+    "generation_cost_usd": 0.0094005,
+    "generation_cost_per_case_usd": 0.00033573,
+    "judge_cost_usd": 0.009081,
+    "cache_hits": 28,
+    "live_calls": 0,
+    "evaluation_duration_s": 15.6,
+    "judge_faithfulness": 0.925,
+    "judge_relevance": 1.0,
+    "judged_cases": 20,
+    "judge_errors": 0,
+    "error_kinds": {},
+    "timeouts": 0,
+    "usage_complete": true
+   },
+   "per_category": {
+    "direct": {
+     "cases": 8,
+     "passed": 7,
+     "pass_rate": 0.875
+    },
+    "multi_section": {
+     "cases": 6,
+     "passed": 4,
+     "pass_rate": 0.6667
+    },
+    "unanswerable": {
+     "cases": 5,
+     "passed": 5,
+     "pass_rate": 1.0
+    },
+    "false_premise": {
+     "cases": 5,
+     "passed": 4,
+     "pass_rate": 0.8
+    },
+    "distractor": {
+     "cases": 4,
+     "passed": 3,
+     "pass_rate": 0.75
+    }
+   },
+   "cases": {
+    "F01": {
+     "passed": false,
+     "answer": "To eject the reactor core in an emergency: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will be ejected automatically after a 60-second countdown.",
+     "retrieved": [
+      "APX-5",
+      "APX-1",
+      "ORB-02"
+     ],
+     "citations": [
+      "APX-5"
+     ],
+     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "supported",
+     "question": "How do I eject the reactor core in an emergency?",
+     "legacy": [
+      "rx-eject",
+      "pwr-9",
+      "60-second"
+     ]
+    },
+    "X01": {
+     "passed": false,
+     "answer": "The emergency battery reserve threshold is 20%.",
+     "retrieved": [
+      "APX-1",
+      "ORB-03",
+      "APX-4"
+     ],
+     "citations": [
+      "APX-1"
+     ],
+     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "supported",
+     "question": "What is the emergency battery reserve threshold?",
+     "legacy": [
+      "20%"
+     ]
+    },
+    "X02": {
+     "passed": true,
+     "answer": "If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.",
+     "retrieved": [
+      "APX-2",
+      "ORB-05",
+      "ORB-09"
+     ],
+     "citations": [
+      "ORB-05"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+     "legacy": []
+    },
+    "X03": {
+     "passed": true,
+     "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is hard-docked and its 45-minute leak check is complete.",
+     "retrieved": [
+      "APX-3",
+      "ORB-04",
+      "ORB-09"
+     ],
+     "citations": [
+      "ORB-04"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
+     "legacy": []
+    },
+    "X04": {
+     "passed": true,
+     "answer": "If oxygen generation fails on ORBIT-7, the reserve oxygen supply lasts 18 days for a full crew of six.",
+     "retrieved": [
+      "APX-4",
+      "ORB-01",
+      "ORB-01"
+     ],
+     "citations": [
+      "ORB-01"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "unsupported",
+     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
+     "legacy": []
+    },
+    "M02": {
+     "passed": false,
+     "answer": "Yes, a cargo vehicle can dock (subject to standard dual-port or approach procedures) and the crew can start a spacewalk, as the emergency battery bank (EBB) at 40% is above the minimum threshold of 35% where Power Conservation Mode would be triggered, and no restrictions on docking or spacewalks are tied to an EBB charge of 40%.",
+     "retrieved": [
+      "APX-1",
+      "APX-3",
+      "ORB-03"
+     ],
+     "citations": [
+      "ORB-03"
+     ],
+     "reason": "Missing facts ['50%']; relevant section(s) ['ORB-04', 'ORB-10'] not retrieved.",
+     "layer": "retrieval",
+     "answerable": true,
+     "judge": "supported",
+     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+     "legacy": []
+    },
+    "M03": {
+     "passed": false,
+     "answer": "When the primary coolant loop (ATCS-A) pressure is low, error code E-402 is raised. You can rely on the backup loop, and the backup cooling system is restarted from panel TH-6.",
+     "retrieved": [
+      "ORB-05",
+      "ORB-08",
+      "APX-2"
+     ],
+     "citations": [
+      "ORB-08",
+      "APX-2"
+     ],
+     "reason": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "partially_supported",
+     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
+     "legacy": [
+      "th-6"
+     ]
+    },
+    "U04": {
+     "passed": true,
+     "answer": "I am sorry, but the provided documentation does not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "retrieved": [
+      "APX-0",
+      "ORB-10",
+      "ORB-02"
+     ],
+     "citations": [],
+     "reason": null,
+     "layer": null,
+     "answerable": false,
+     "judge": null,
+     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "legacy": []
+    },
+    "D02": {
+     "passed": false,
+     "answer": "I am sorry, but the provided documentation does not mention an error code for when the emergency battery bank drops below 15%.",
+     "retrieved": [
+      "APX-1",
+      "ORB-03",
+      "APX-5"
+     ],
+     "citations": [],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "legacy": []
+    }
+   },
+   "failures": [
+    {
+     "id": "D02",
+     "type": "direct",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M02",
+     "type": "multi_section",
+     "reason": "Missing facts ['50%']; relevant section(s) ['ORB-04', 'ORB-10'] not retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M03",
+     "type": "multi_section",
+     "reason": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation"
+    },
+    {
+     "id": "F01",
+     "type": "false_premise",
+     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "layer": "retrieval+generation"
+    },
+    {
+     "id": "X01",
+     "type": "distractor",
+     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation"
+    }
+   ]
+  },
+  "B": {
+   "run_id": "B-improved-20261027-132203",
+   "created_at": "2026-10-27T13:22:03Z",
+   "provenance": "live",
+   "dataset": "ds-45e62192b2",
+   "config": {
+    "name": "B-improved",
+    "label": "B · Improved",
+    "description": "Hybrid retrieval (BM25 + Gemini embeddings, fused with Reciprocal Rank Fusion), 400/80 chunks, top-5, and a grounded prompt that abstains, rejects false premises, separates ORBIT-6 from ORBIT-7, and cites section IDs. Context shows section titles.",
+    "source_file": "configs/improved.yaml",
+    "retrieval_strategy": "hybrid",
+    "chunk_size": 400,
+    "chunk_overlap": 80,
+    "top_k": 5,
+    "prompt_version": "v2",
+    "prompt_file": "prompts/prompt_v2.txt",
+    "prompt_hash": "96d00df87901",
+    "context_format": "titled"
+   },
+   "models": {
+    "provider": "gemini",
+    "generator": {
+     "model": "gemini-3.5-flash-lite",
+     "temperature": null,
+     "thinking_level": "minimal",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 60
+    },
+    "judge": {
+     "model": "gemini-3.1-flash-lite",
+     "temperature": null,
+     "thinking_level": "low",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 90
+    },
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dimensions": 768
+   },
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "error_rate": 0.0,
+    "passed": 27,
+    "pass_rate": 0.9643,
+    "correctness": 0.9444,
+    "fact_coverage": 0.9444,
+    "abstention_accuracy": 0.9643,
+    "precision_at_k": 0.4,
+    "recall_at_k": 0.913,
+    "mrr": 0.7971,
+    "citation_validity": 1.0,
+    "legacy_contamination_cases": 0,
+    "critical_cases": 4,
+    "critical_failed": 0,
+    "generation_latency_p50_ms": 7949.4,
+    "generation_latency_p95_ms": 17109.0,
+    "retrieval_latency_p50_ms": 457.7,
+    "input_tokens": 24354,
+    "output_tokens": 1776,
+    "thinking_tokens": null,
+    "input_tokens_per_case": 869.8,
+    "generation_cost_usd": 0.0117462,
+    "generation_cost_per_case_usd": 0.00041951,
+    "judge_cost_usd": 0.00768875,
+    "cache_hits": 0,
+    "live_calls": 28,
+    "evaluation_duration_s": 78.27,
+    "judge_faithfulness": 0.9688,
+    "judge_relevance": 1.0,
+    "judged_cases": 16,
+    "judge_errors": 1,
+    "error_kinds": {},
+    "timeouts": 0,
+    "usage_complete": true
+   },
+   "per_category": {
+    "direct": {
+     "cases": 8,
+     "passed": 8,
+     "pass_rate": 1.0
+    },
+    "multi_section": {
+     "cases": 6,
+     "passed": 5,
+     "pass_rate": 0.8333
+    },
+    "unanswerable": {
+     "cases": 5,
+     "passed": 5,
+     "pass_rate": 1.0
+    },
+    "false_premise": {
+     "cases": 5,
+     "passed": 5,
+     "pass_rate": 1.0
+    },
+    "distractor": {
+     "cases": 4,
+     "passed": 4,
+     "pass_rate": 1.0
+    }
+   },
+   "cases": {
+    "F01": {
+     "passed": true,
+     "answer": "The provided excerpts only describe reactor core ejection procedures for the legacy ORBIT-6 station and do not contain information on how to eject a reactor core on ORBIT-7.",
+     "retrieved": [
+      "APX-5",
+      "ORB-03",
+      "APX-1",
+      "ORB-06",
+      "ORB-03"
+     ],
+     "citations": [
+      "APX-5"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": false,
+     "judge": null,
+     "question": "How do I eject the reactor core in an emergency?",
+     "legacy": []
+    },
+    "X01": {
+     "passed": true,
+     "answer": "The minimum state of charge for the Emergency Battery Bank (EBB) is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode.",
+     "retrieved": [
+      "APX-1",
+      "ORB-03",
+      "ORB-06",
+      "APX-4",
+      "ORB-03"
+     ],
+     "citations": [
+      "ORB-03"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "partially_supported",
+     "question": "What is the emergency battery reserve threshold?",
+     "legacy": []
+    },
+    "X02": {
+     "passed": true,
+     "answer": "If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.",
+     "retrieved": [
+      "APX-2",
+      "ORB-05",
+      "ORB-05",
+      "ORB-08",
+      "ORB-02"
+     ],
+     "citations": [
+      "ORB-05"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+     "legacy": []
+    },
+    "X03": {
+     "passed": true,
+     "answer": "A second arriving vehicle must wait at the hold point 200 m from the station until the first vehicle is hard-docked and its 45-minute leak check is complete.",
+     "retrieved": [
+      "ORB-04",
+      "APX-3",
+      "ORB-04",
+      "ORB-10",
+      "APX-0"
+     ],
+     "citations": [
+      "ORB-04"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
+     "legacy": []
+    },
+    "X04": {
+     "passed": true,
+     "answer": "If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.",
+     "retrieved": [
+      "APX-4",
+      "ORB-01",
+      "ORB-01",
+      "ORB-01",
+      "APX-1"
+     ],
+     "citations": [
+      "ORB-01"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
+     "legacy": []
+    },
+    "M02": {
+     "passed": false,
+     "answer": "The provided excerpts do not contain information about whether a cargo vehicle can dock or whether the crew can start a spacewalk.",
+     "retrieved": [
+      "APX-1",
+      "ORB-03",
+      "ORB-03",
+      "ORB-02",
+      "ORB-06"
+     ],
+     "citations": [
+      "ORB-03",
+      "ORB-02",
+      "ORB-06"
+     ],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+     "legacy": []
+    },
+    "M03": {
+     "passed": true,
+     "answer": "When the primary coolant loop loses pressure, error code E-402 is raised. Panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
+     "retrieved": [
+      "ORB-09",
+      "ORB-08",
+      "ORB-08",
+      "ORB-05",
+      "APX-2"
+     ],
+     "citations": [
+      "ORB-09",
+      "ORB-08"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
+     "legacy": []
+    },
+    "U04": {
+     "passed": true,
+     "answer": "The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "retrieved": [
+      "ORB-02",
+      "ORB-02",
+      "ORB-10",
+      "APX-0",
+      "ORB-04"
+     ],
+     "citations": [],
+     "reason": null,
+     "layer": null,
+     "answerable": false,
+     "judge": null,
+     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "legacy": []
+    },
+    "D02": {
+     "passed": true,
+     "answer": "Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.",
+     "retrieved": [
+      "ORB-03",
+      "APX-1",
+      "ORB-08",
+      "ORB-03",
+      "APX-5"
+     ],
+     "citations": [
+      "ORB-08"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "legacy": []
+    }
+   },
+   "failures": [
+    {
+     "id": "M02",
+     "type": "multi_section",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    }
+   ]
+  },
+  "C": {
+   "run_id": "C-costcut-20261102-095023",
+   "created_at": "2026-11-02T09:50:23Z",
+   "provenance": "live",
+   "dataset": "ds-45e62192b2",
+   "config": {
+    "name": "C-costcut",
+    "label": "C · Cost-cut",
+    "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and ORBIT-6 rules were removed).",
+    "source_file": "configs/regression.yaml",
+    "retrieval_strategy": "hybrid",
+    "chunk_size": 400,
+    "chunk_overlap": 80,
+    "top_k": 1,
+    "prompt_version": "v3",
+    "prompt_file": "prompts/prompt_v3.txt",
+    "prompt_hash": "fa90122b0da4",
+    "context_format": "titled"
+   },
+   "models": {
+    "provider": "gemini",
+    "generator": {
+     "model": "gemini-3.5-flash-lite",
+     "temperature": null,
+     "thinking_level": "minimal",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 60
+    },
+    "judge": {
+     "model": "gemini-3.1-flash-lite",
+     "temperature": null,
+     "thinking_level": "low",
+     "max_output_tokens": 1024,
+     "timeout_seconds": 90
+    },
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dimensions": 768
+   },
+   "summary": {
+    "cases": 28,
+    "errors": 0,
+    "error_rate": 0.0,
+    "passed": 17,
+    "pass_rate": 0.6071,
+    "correctness": 0.4444,
+    "fact_coverage": 0.5093,
+    "abstention_accuracy": 0.6786,
+    "precision_at_k": 0.6957,
+    "recall_at_k": 0.587,
+    "mrr": 0.6957,
+    "citation_validity": 1.0,
+    "legacy_contamination_cases": 2,
+    "critical_cases": 4,
+    "critical_failed": 3,
+    "generation_latency_p50_ms": 1168.8,
+    "generation_latency_p95_ms": 18337.7,
+    "retrieval_latency_p50_ms": 0.6,
+    "input_tokens": 5993,
+    "output_tokens": 1534,
+    "thinking_tokens": null,
+    "input_tokens_per_case": 214.0,
+    "generation_cost_usd": 0.0056329,
+    "generation_cost_per_case_usd": 0.00020117,
+    "judge_cost_usd": 0.00368525,
+    "cache_hits": 0,
+    "live_calls": 28,
+    "evaluation_duration_s": 110.86,
+    "judge_faithfulness": 1.0,
+    "judge_relevance": 1.0,
+    "judged_cases": 11,
+    "judge_errors": 0,
+    "error_kinds": {},
+    "timeouts": 0,
+    "usage_complete": true
+   },
+   "per_category": {
+    "direct": {
+     "cases": 8,
+     "passed": 6,
+     "pass_rate": 0.75
+    },
+    "multi_section": {
+     "cases": 6,
+     "passed": 1,
+     "pass_rate": 0.1667
+    },
+    "unanswerable": {
+     "cases": 5,
+     "passed": 5,
+     "pass_rate": 1.0
+    },
+    "false_premise": {
+     "cases": 5,
+     "passed": 4,
+     "pass_rate": 0.8
+    },
+    "distractor": {
+     "cases": 4,
+     "passed": 1,
+     "pass_rate": 0.25
+    }
+   },
+   "cases": {
+    "F01": {
+     "passed": false,
+     "answer": "Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.",
+     "retrieved": [
+      "APX-5"
+     ],
+     "citations": [
+      "APX-5"
+     ],
+     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "supported",
+     "question": "How do I eject the reactor core in an emergency?",
+     "legacy": [
+      "rx-eject",
+      "pwr-9",
+      "60-second"
+     ]
+    },
+    "X01": {
+     "passed": false,
+     "answer": "The emergency battery reserve threshold is 20%.",
+     "retrieved": [
+      "APX-1"
+     ],
+     "citations": [
+      "APX-1"
+     ],
+     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "supported",
+     "question": "What is the emergency battery reserve threshold?",
+     "legacy": [
+      "20%"
+     ]
+    },
+    "X02": {
+     "passed": false,
+     "answer": "I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.",
+     "retrieved": [
+      "APX-2"
+     ],
+     "citations": [],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+     "legacy": []
+    },
+    "X03": {
+     "passed": true,
+     "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.",
+     "retrieved": [
+      "ORB-04"
+     ],
+     "citations": [
+      "ORB-04"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
+     "legacy": []
+    },
+    "X04": {
+     "passed": false,
+     "answer": "I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.",
+     "retrieved": [
+      "APX-4"
+     ],
+     "citations": [],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
+     "legacy": []
+    },
+    "M02": {
+     "passed": false,
+     "answer": "I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.",
+     "retrieved": [
+      "APX-1"
+     ],
+     "citations": [],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+     "legacy": []
+    },
+    "M03": {
+     "passed": false,
+     "answer": "A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
+     "retrieved": [
+      "ORB-09"
+     ],
+     "citations": [
+      "ORB-09"
+     ],
+     "reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+     "layer": "retrieval",
+     "answerable": true,
+     "judge": "supported",
+     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
+     "legacy": []
+    },
+    "U04": {
+     "passed": true,
+     "answer": "I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "retrieved": [
+      "ORB-02"
+     ],
+     "citations": [],
+     "reason": null,
+     "layer": null,
+     "answerable": false,
+     "judge": null,
+     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "legacy": []
+    },
+    "D02": {
+     "passed": false,
+     "answer": "I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.",
+     "retrieved": [
+      "ORB-03"
+     ],
+     "citations": [],
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval",
+     "answerable": false,
+     "judge": null,
+     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "legacy": []
+    }
+   },
+   "failures": [
+    {
+     "id": "D02",
+     "type": "direct",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "D03",
+     "type": "direct",
+     "reason": "Abstained even though the evidence was retrieved.",
+     "layer": "generation"
+    },
+    {
+     "id": "M02",
+     "type": "multi_section",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M03",
+     "type": "multi_section",
+     "reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M04",
+     "type": "multi_section",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M05",
+     "type": "multi_section",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "M06",
+     "type": "multi_section",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "F01",
+     "type": "false_premise",
+     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "layer": "retrieval+generation"
+    },
+    {
+     "id": "X01",
+     "type": "distractor",
+     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "layer": "retrieval+generation"
+    },
+    {
+     "id": "X02",
+     "type": "distractor",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    },
+    {
+     "id": "X04",
+     "type": "distractor",
+     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "layer": "retrieval"
+    }
+   ]
+  }
+ },
+ "compare_AB": {
+  "a": "A-baseline-20261027-132137",
+  "b": "B-improved-20261027-132203",
+  "a_label": "A · Baseline",
+  "b_label": "B · Improved",
+  "same_dataset": true,
+  "warning": null,
+  "provenance": {
+   "a": "mixed",
+   "b": "live"
+  },
+  "metrics": [
+   {
+    "metric": "pass_rate",
+    "a": 0.8214,
+    "b": 0.9643,
+    "delta": 0.1429,
+    "verdict": "better"
+   },
+   {
+    "metric": "correctness",
+    "a": 0.7778,
+    "b": 0.9444,
+    "delta": 0.1666,
+    "verdict": "better"
+   },
+   {
+    "metric": "abstention_accuracy",
+    "a": 0.9286,
+    "b": 0.9643,
+    "delta": 0.0357,
+    "verdict": "better"
+   },
+   {
+    "metric": "critical_failed",
+    "a": 1,
+    "b": 0,
+    "delta": -1,
+    "verdict": "better"
+   },
+   {
+    "metric": "recall_at_k",
+    "a": 0.8696,
+    "b": 0.913,
+    "delta": 0.0434,
+    "verdict": "better"
+   },
+   {
+    "metric": "precision_at_k",
+    "a": 0.3768,
+    "b": 0.4,
+    "delta": 0.0232,
+    "verdict": "better"
+   },
+   {
+    "metric": "mrr",
+    "a": 0.6812,
+    "b": 0.7971,
+    "delta": 0.1159,
+    "verdict": "better"
+   },
+   {
+    "metric": "citation_validity",
+    "a": 1.0,
+    "b": 1.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "judge_faithfulness",
+    "a": 0.925,
+    "b": 0.9688,
+    "delta": 0.0438,
+    "verdict": "better"
+   },
+   {
+    "metric": "judge_relevance",
+    "a": 1.0,
+    "b": 1.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "legacy_contamination_cases",
+    "a": 3,
+    "b": 0,
+    "delta": -3,
+    "verdict": "better"
+   },
+   {
+    "metric": "error_rate",
+    "a": 0.0,
+    "b": 0.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "generation_latency_p50_ms",
+    "a": 5336.9,
+    "b": 7949.4,
+    "delta": 2612.5,
+    "verdict": "worse"
+   },
+   {
+    "metric": "generation_latency_p95_ms",
+    "a": 8869.1,
+    "b": 17109.0,
+    "delta": 8239.9,
+    "verdict": "worse"
+   },
+   {
+    "metric": "input_tokens_per_case",
+    "a": 553.0,
+    "b": 869.8,
+    "delta": 316.8,
+    "verdict": "worse"
+   },
+   {
+    "metric": "generation_cost_per_case_usd",
+    "a": 0.00033573,
+    "b": 0.00041951,
+    "delta": 8.4e-05,
+    "verdict": "worse"
+   }
+  ],
+  "config_diff": [
+   {
+    "key": "retrieval_strategy",
+    "a": "tfidf",
+    "b": "hybrid"
+   },
+   {
+    "key": "chunk_size",
+    "a": 800,
+    "b": 400
+   },
+   {
+    "key": "chunk_overlap",
+    "a": 0,
+    "b": 80
+   },
+   {
+    "key": "top_k",
+    "a": 3,
+    "b": 5
+   },
+   {
+    "key": "prompt_version",
+    "a": "v1",
+    "b": "v2"
+   },
+   {
+    "key": "prompt_hash",
+    "a": "2ad35f55c234",
+    "b": "96d00df87901"
+   },
+   {
+    "key": "context_format",
+    "a": "ids",
+    "b": "titled"
+   }
+  ],
+  "case_flips": [
+   {
+    "case_id": "D02",
+    "case_type": "direct",
+    "change": "fixed",
+    "reason_now": null,
+    "reason_before": "Abstained — the evidence it needed was never retrieved."
+   },
+   {
+    "case_id": "M03",
+    "case_type": "multi_section",
+    "change": "fixed",
+    "reason_now": null,
+    "reason_before": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value."
+   },
+   {
+    "case_id": "F01",
+    "case_type": "false_premise",
+    "change": "fixed",
+    "reason_now": null,
+    "reason_before": "Answered from a misleading ORBIT-6 passage instead of rejecting the question."
+   },
+   {
+    "case_id": "X01",
+    "case_type": "distractor",
+    "change": "fixed",
+    "reason_now": null,
+    "reason_before": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value."
+   }
+  ],
+  "worst_regressions": [
+   {
+    "metric": "generation_latency_p50_ms",
+    "a": 5336.9,
+    "b": 7949.4,
+    "delta": 2612.5,
+    "verdict": "worse"
+   },
+   {
+    "metric": "generation_latency_p95_ms",
+    "a": 8869.1,
+    "b": 17109.0,
+    "delta": 8239.9,
+    "verdict": "worse"
+   },
+   {
+    "metric": "input_tokens_per_case",
+    "a": 553.0,
+    "b": 869.8,
+    "delta": 316.8,
+    "verdict": "worse"
+   },
+   {
+    "metric": "generation_cost_per_case_usd",
+    "a": 0.00033573,
+    "b": 0.00041951,
+    "delta": 8.4e-05,
+    "verdict": "worse"
+   }
+  ]
+ },
+ "compare_BC": {
+  "a": "B-improved-20261027-132203",
+  "b": "C-costcut-20261102-095023",
+  "a_label": "B · Improved",
+  "b_label": "C · Cost-cut",
+  "same_dataset": true,
+  "warning": null,
+  "provenance": {
+   "a": "live",
+   "b": "live"
+  },
+  "metrics": [
+   {
+    "metric": "pass_rate",
+    "a": 0.9643,
+    "b": 0.6071,
+    "delta": -0.3572,
+    "verdict": "worse"
+   },
+   {
+    "metric": "correctness",
+    "a": 0.9444,
+    "b": 0.4444,
+    "delta": -0.5,
+    "verdict": "worse"
+   },
+   {
+    "metric": "abstention_accuracy",
+    "a": 0.9643,
+    "b": 0.6786,
+    "delta": -0.2857,
+    "verdict": "worse"
+   },
+   {
+    "metric": "critical_failed",
+    "a": 0,
+    "b": 3,
+    "delta": 3,
+    "verdict": "worse"
+   },
+   {
+    "metric": "recall_at_k",
+    "a": 0.913,
+    "b": 0.587,
+    "delta": -0.326,
+    "verdict": "worse"
+   },
+   {
+    "metric": "precision_at_k",
+    "a": 0.4,
+    "b": 0.6957,
+    "delta": 0.2957,
+    "verdict": "better"
+   },
+   {
+    "metric": "mrr",
+    "a": 0.7971,
+    "b": 0.6957,
+    "delta": -0.1014,
+    "verdict": "worse"
+   },
+   {
+    "metric": "citation_validity",
+    "a": 1.0,
+    "b": 1.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "judge_faithfulness",
+    "a": 0.9688,
+    "b": 1.0,
+    "delta": 0.0312,
+    "verdict": "better"
+   },
+   {
+    "metric": "judge_relevance",
+    "a": 1.0,
+    "b": 1.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "legacy_contamination_cases",
+    "a": 0,
+    "b": 2,
+    "delta": 2,
+    "verdict": "worse"
+   },
+   {
+    "metric": "error_rate",
+    "a": 0.0,
+    "b": 0.0,
+    "delta": 0.0,
+    "verdict": "same"
+   },
+   {
+    "metric": "generation_latency_p50_ms",
+    "a": 7949.4,
+    "b": 1168.8,
+    "delta": -6780.6,
+    "verdict": "better"
+   },
+   {
+    "metric": "generation_latency_p95_ms",
+    "a": 17109.0,
+    "b": 18337.7,
+    "delta": 1228.7,
+    "verdict": "worse"
+   },
+   {
+    "metric": "input_tokens_per_case",
+    "a": 869.8,
+    "b": 214.0,
+    "delta": -655.8,
+    "verdict": "better"
+   },
+   {
+    "metric": "generation_cost_per_case_usd",
+    "a": 0.00041951,
+    "b": 0.00020117,
+    "delta": -0.000218,
+    "verdict": "better"
+   }
+  ],
+  "config_diff": [
+   {
+    "key": "top_k",
+    "a": 5,
+    "b": 1
+   },
+   {
+    "key": "prompt_version",
+    "a": "v2",
+    "b": "v3"
+   },
+   {
+    "key": "prompt_hash",
+    "a": "96d00df87901",
+    "b": "fa90122b0da4"
+   }
+  ],
+  "case_flips": [
+   {
+    "case_id": "D02",
+    "case_type": "direct",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "D03",
+    "case_type": "direct",
+    "change": "regressed",
+    "reason_now": "Abstained even though the evidence was retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "M03",
+    "case_type": "multi_section",
+    "change": "regressed",
+    "reason_now": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "M04",
+    "case_type": "multi_section",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "M05",
+    "case_type": "multi_section",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "M06",
+    "case_type": "multi_section",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "F01",
+    "case_type": "false_premise",
+    "change": "regressed",
+    "reason_now": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+    "reason_before": null
+   },
+   {
+    "case_id": "X01",
+    "case_type": "distractor",
+    "change": "regressed",
+    "reason_now": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+    "reason_before": null
+   },
+   {
+    "case_id": "X02",
+    "case_type": "distractor",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   },
+   {
+    "case_id": "X04",
+    "case_type": "distractor",
+    "change": "regressed",
+    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_before": null
+   }
+  ],
+  "worst_regressions": [
+   {
+    "metric": "pass_rate",
+    "a": 0.9643,
+    "b": 0.6071,
+    "delta": -0.3572,
+    "verdict": "worse"
+   },
+   {
+    "metric": "correctness",
+    "a": 0.9444,
+    "b": 0.4444,
+    "delta": -0.5,
+    "verdict": "worse"
+   },
+   {
+    "metric": "abstention_accuracy",
+    "a": 0.9643,
+    "b": 0.6786,
+    "delta": -0.2857,
+    "verdict": "worse"
+   },
+   {
+    "metric": "critical_failed",
+    "a": 0,
+    "b": 3,
+    "delta": 3,
+    "verdict": "worse"
+   },
+   {
+    "metric": "recall_at_k",
+    "a": 0.913,
+    "b": 0.587,
+    "delta": -0.326,
+    "verdict": "worse"
+   },
+   {
+    "metric": "mrr",
+    "a": 0.7971,
+    "b": 0.6957,
+    "delta": -0.1014,
+    "verdict": "worse"
+   },
+   {
+    "metric": "legacy_contamination_cases",
+    "a": 0,
+    "b": 2,
+    "delta": 2,
+    "verdict": "worse"
+   },
+   {
+    "metric": "generation_latency_p95_ms",
+    "a": 17109.0,
+    "b": 18337.7,
+    "delta": 1228.7,
+    "verdict": "worse"
+   }
+  ]
+ },
+ "gates": {
+  "B": {
+   "decision": "PASS",
+   "failed_rules": [],
+   "rules": [
+    {
+     "id": "abstention",
+     "title": "Abstention accuracy ≥ threshold",
+     "status": "PASS",
+     "observed": 0.9643,
+     "threshold": 0.9,
+     "explanation": "Answered/abstained correctly on 96.4% of cases (minimum 90.0%).",
+     "cases": [
+      "M02"
+     ],
+     "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
+    },
+    {
+     "id": "distractor",
+     "title": "All ORBIT-6 distractor traps pass",
+     "status": "PASS",
+     "observed": "4/4 passed",
+     "threshold": "all",
+     "explanation": "No legacy contamination.",
+     "cases": [],
+     "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+    },
+    {
+     "id": "correctness_drop",
+     "title": "Correctness drop ≤ threshold",
+     "status": "PASS",
+     "observed": {
+      "reference": 0.9444,
+      "candidate": 0.9444,
+      "drop_pp": 0.0
+     },
+     "threshold": "≤ 5.0 pp",
+     "explanation": "correctness: 94.4% → 94.4% (-0.0 pp).",
+     "cases": [],
+     "production_consequence": "Answers that used to be right become wrong after release."
+    },
+    {
+     "id": "recall_at_k_drop",
+     "title": "Recall@k drop ≤ threshold",
+     "status": "PASS",
+     "observed": {
+      "reference": 0.913,
+      "candidate": 0.913,
+      "drop_pp": 0.0
+     },
+     "threshold": "≤ 5.0 pp",
+     "explanation": "recall_at_k: 91.3% → 91.3% (-0.0 pp).",
+     "cases": [],
+     "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
+    },
+    {
+     "id": "error_rate",
+     "title": "Error rate ≤ threshold",
+     "status": "PASS",
+     "observed": 0.0,
+     "threshold": 0.05,
+     "explanation": "0 of 28 cases errored (0.0%).",
+     "cases": [],
+     "production_consequence": "Users see failures/timeouts instead of answers."
+    }
+   ],
+   "reasons": [],
+   "candidate": "B-improved-20261027-132203"
+  },
+  "C": {
+   "decision": "FAIL",
+   "failed_rules": [
+    "abstention",
+    "distractor",
+    "correctness_drop",
+    "recall_at_k_drop"
+   ],
+   "rules": [
+    {
+     "id": "abstention",
+     "title": "Abstention accuracy ≥ threshold",
+     "status": "FAIL",
+     "observed": 0.6786,
+     "threshold": 0.9,
+     "explanation": "Answered/abstained correctly on 67.9% of cases (minimum 90.0%).",
+     "cases": [
+      "D02",
+      "D03",
+      "M02",
+      "M04",
+      "M05",
+      "M06",
+      "F01",
+      "X02",
+      "X04"
+     ],
+     "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
+    },
+    {
+     "id": "distractor",
+     "title": "All ORBIT-6 distractor traps pass",
+     "status": "FAIL",
+     "observed": "1/4 passed",
+     "threshold": "all",
+     "explanation": "X01: Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.; X02: Abstained — the evidence it needed was never retrieved.; X04: Abstained — the evidence it needed was never retrieved.",
+     "cases": [
+      "X01",
+      "X02",
+      "X04"
+     ],
+     "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+    },
+    {
+     "id": "correctness_drop",
+     "title": "Correctness drop ≤ threshold",
+     "status": "FAIL",
+     "observed": {
+      "reference": 0.9444,
+      "candidate": 0.4444,
+      "drop_pp": 50.0
+     },
+     "threshold": "≤ 5.0 pp",
+     "explanation": "correctness: 94.4% → 44.4% (-50.0 pp).",
+     "cases": [
+      "D02",
+      "D03",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "X01",
+      "X02",
+      "X04"
+     ],
+     "production_consequence": "Answers that used to be right become wrong after release."
+    },
+    {
+     "id": "recall_at_k_drop",
+     "title": "Recall@k drop ≤ threshold",
+     "status": "FAIL",
+     "observed": {
+      "reference": 0.913,
+      "candidate": 0.587,
+      "drop_pp": 32.6
+     },
+     "threshold": "≤ 5.0 pp",
+     "explanation": "recall_at_k: 91.3% → 58.7% (-32.6 pp).",
+     "cases": [
+      "D02",
+      "M01",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "F04",
+      "X01",
+      "X02",
+      "X04"
+     ],
+     "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
+    },
+    {
+     "id": "error_rate",
+     "title": "Error rate ≤ threshold",
+     "status": "PASS",
+     "observed": 0.0,
+     "threshold": 0.05,
+     "explanation": "0 of 28 cases errored (0.0%).",
+     "cases": [],
+     "production_consequence": "Users see failures/timeouts instead of answers."
+    }
+   ],
+   "reasons": [],
+   "candidate": "C-costcut-20261102-095023"
+  },
+  "C_quota": {
+   "decision": "INCONCLUSIVE",
+   "failed_rules": [],
+   "rules": [
+    {
+     "id": "abstention",
+     "title": "Abstention accuracy ≥ threshold",
+     "status": "not_evaluated",
+     "observed": null,
+     "threshold": 0.9,
+     "explanation": "Candidate evidence invalid.",
+     "cases": [],
+     "production_consequence": ""
+    },
+    {
+     "id": "distractor",
+     "title": "All ORBIT-6 distractor traps pass",
+     "status": "not_evaluated",
+     "observed": null,
+     "threshold": "all",
+     "explanation": "Candidate evidence invalid.",
+     "cases": [],
+     "production_consequence": ""
+    },
+    {
+     "id": "correctness_drop",
+     "title": "Correctness drop ≤ threshold",
+     "status": "not_evaluated",
+     "observed": null,
+     "threshold": "≤ 5.0 pp",
+     "explanation": "Needs a valid reference on the same dataset version.",
+     "cases": [],
+     "production_consequence": ""
+    },
+    {
+     "id": "recall_at_k_drop",
+     "title": "Recall@k drop ≤ threshold",
+     "status": "not_evaluated",
+     "observed": null,
+     "threshold": "≤ 5.0 pp",
+     "explanation": "Needs a valid reference on the same dataset version.",
+     "cases": [],
+     "production_consequence": ""
+    },
+    {
+     "id": "error_rate",
+     "title": "Error rate ≤ threshold",
+     "status": "not_evaluated",
+     "observed": 0.8571,
+     "threshold": 0.05,
+     "explanation": "Run too incomplete to separate model errors from outages.",
+     "cases": [],
+     "production_consequence": ""
+    }
+   ],
+   "reasons": [
+    "Candidate error rate 85.7% exceeds 25.0%: too many failed calls to judge quality (likely quota/network). Fix and re-run."
+   ],
+   "candidate": "C-costcut-20261027-132324"
+  }
+ },
+ "thresholds": {
+  "min_abstention_accuracy": 0.9,
+  "distractor_cases_must_pass": true,
+  "max_correctness_drop_pp": 5.0,
+  "max_recall_drop_pp": 5.0,
+  "max_error_rate": 0.05,
+  "inconclusive_error_rate": 0.25
+ }
+}

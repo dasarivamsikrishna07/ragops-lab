@@ -1,0 +1,18 @@
+{
+ "key": "1dba3956b2c4f8d297e43425",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:19:53Z",
+  "latency_ms": 2417.3,
+  "input_tokens": 569,
+  "output_tokens": 45,
+  "thinking_tokens": null,
+  "total_tokens": 614,
+  "attempts": 1,
+  "cache_key": "1dba3956b2c4f8d297e43425"
+ }
+}

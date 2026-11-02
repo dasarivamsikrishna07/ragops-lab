@@ -1,0 +1,17 @@
+# Configuration C — "Cost-cutting" change proposed by a teammate.
+# Rationale given in the PR: "fewer retrieved chunks + a shorter prompt = fewer input tokens = lower bill".
+# Same retrieval method and chunking as B. Only top_k and the prompt change.
+name: C-costcut
+label: "C · Cost-cut"
+description: >
+  Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the
+  prompt shortened to one line (the abstention and ORBIT-6 rules were removed).
+retrieval:
+  strategy: hybrid
+  chunk_size: 400
+  chunk_overlap: 80
+  top_k: 1
+generation:
+  prompt_file: prompts/prompt_v3.txt
+  prompt_version: v3
+  context_format: titled

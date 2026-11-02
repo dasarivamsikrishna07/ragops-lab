@@ -1,0 +1,18 @@
+{
+ "key": "399402e66f6ee3ac7ad58106",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling system is restarted from panel TH-6.\n\nQuest",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"When the primary coolant loop (ATCS-A) pressure is low, error code E-402 is raised. You can rely on the backup loop, and the backup cooling system is restarted from panel TH-6.\",\n  \"citations\": [\n    \"ORB-08\",\n    \"APX-2\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:16:19Z",
+  "latency_ms": 8046.9,
+  "input_tokens": 588,
+  "output_tokens": 89,
+  "thinking_tokens": null,
+  "total_tokens": 677,
+  "attempts": 1,
+  "cache_key": "399402e66f6ee3ac7ad58106"
+ }
+}

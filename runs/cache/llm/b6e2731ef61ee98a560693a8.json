@@ -1,0 +1,18 @@
+{
+ "key": "b6e2731ef61ee98a560693a8",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "storical reference only. None of the values in Appendix A apply to ORBIT-7.\n\n[APX-4]\nIf oxygen generation fails, the reserve oxygen supply lasts 11 days for a c",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information regarding the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:19:53Z",
+  "latency_ms": 6891.0,
+  "input_tokens": 409,
+  "output_tokens": 50,
+  "thinking_tokens": null,
+  "total_tokens": 459,
+  "attempts": 1,
+  "cache_key": "b6e2731ef61ee98a560693a8"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "decision": "FAIL",
+ "exit_code": 1,
+ "reference_run_id": "B-improved-20261027-132203",
+ "candidate_run_id": "C-costcut-20261102-095023",
+ "reference_config": "B · Improved",
+ "candidate_config": "C · Cost-cut",
+ "reference_dataset": "ds-45e62192b2",
+ "candidate_dataset": "ds-45e62192b2",
+ "candidate_provenance": "live",
+ "rules": [
+  {
+   "id": "abstention",
+   "title": "Abstention accuracy ≥ threshold",
+   "status": "FAIL",
+   "observed": 0.6786,
+   "threshold": 0.9,
+   "explanation": "Answered/abstained correctly on 67.9% of cases (minimum 90.0%).",
+   "cases": [
+    "D02",
+    "D03",
+    "M02",
+    "M04",
+    "M05",
+    "M06",
+    "F01",
+    "X02",
+    "X04"
+   ],
+   "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
+  },
+  {
+   "id": "distractor",
+   "title": "All ORBIT-6 distractor traps pass",
+   "status": "FAIL",
+   "observed": "1/4 passed",
+   "threshold": "all",
+   "explanation": "X01: Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.; X02: Abstained — the evidence it needed was never retrieved.; X04: Abstained — the evidence it needed was never retrieved.",
+   "cases": [
+    "X01",
+    "X02",
+    "X04"
+   ],
+   "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+  },
+  {
+   "id": "correctness_drop",
+   "title": "Correctness drop ≤ threshold",
+   "status": "FAIL",
+   "observed": {
+    "reference": 0.9444,
+    "candidate": 0.4444,
+    "drop_pp": 50.0
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "correctness: 94.4% → 44.4% (-50.0 pp).",
+   "cases": [
+    "D02",
+    "D03",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "X01",
+    "X02",
+    "X04"
+   ],
+   "production_consequence": "Answers that used to be right become wrong after release."
+  },
+  {
+   "id": "recall_at_k_drop",
+   "title": "Recall@k drop ≤ threshold",
+   "status": "FAIL",
+   "observed": {
+    "reference": 0.913,
+    "candidate": 0.587,
+    "drop_pp": 32.6
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "recall_at_k: 91.3% → 58.7% (-32.6 pp).",
+   "cases": [
+    "D02",
+    "M01",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "F04",
+    "X01",
+    "X02",
+    "X04"
+   ],
+   "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
+  },
+  {
+   "id": "error_rate",
+   "title": "Error rate ≤ threshold",
+   "status": "PASS",
+   "observed": 0.0,
+   "threshold": 0.05,
+   "explanation": "0 of 28 cases errored (0.0%).",
+   "cases": [],
+   "production_consequence": "Users see failures/timeouts instead of answers."
+  }
+ ],
+ "failed_rules": [
+  "abstention",
+  "distractor",
+  "correctness_drop",
+  "recall_at_k_drop"
+ ],
+ "reasons": [],
+ "thresholds": {
+  "min_abstention_accuracy": 0.9,
+  "distractor_cases_must_pass": true,
+  "max_correctness_drop_pp": 5.0,
+  "max_recall_drop_pp": 5.0,
+  "max_error_rate": 0.05,
+  "inconclusive_error_rate": 0.25
+ }
+}

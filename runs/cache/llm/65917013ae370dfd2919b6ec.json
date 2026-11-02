@@ -1,0 +1,18 @@
+{
+ "key": "65917013ae370dfd2919b6ec",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control heaters and pumps not required for Tie",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The passage [ORB-03] explicitly states that from a full charge, the Emergency Battery Bank can carry the Tier 1 loads for 14 hours. The answer is accurate and directly addresses the question.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:21:45Z",
+  "latency_ms": 1748.1,
+  "input_tokens": 672,
+  "output_tokens": 81,
+  "thinking_tokens": 123,
+  "total_tokens": 876,
+  "attempts": 1,
+  "cache_key": "65917013ae370dfd2919b6ec"
+ }
+}

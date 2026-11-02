@@ -1,0 +1,18 @@
+{
+ "key": "a1f1f80fc91ce6eaf23a657f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "rew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed wit",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"If oxygen generation fails on ORBIT-7, the reserve oxygen supply lasts 18 days for a full crew of six.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:20:19Z",
+  "latency_ms": 7830.8,
+  "input_tokens": 459,
+  "output_tokens": 61,
+  "thinking_tokens": null,
+  "total_tokens": 520,
+  "attempts": 1,
+  "cache_key": "a1f1f80fc91ce6eaf23a657f"
+ }
+}

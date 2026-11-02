@@ -1,0 +1,11 @@
+# Release-gate rules. Percentages are expressed as fractions (0.90 = 90%).
+# "pp" = percentage points: a drop from 0.80 to 0.74 is 6 pp.
+# These thresholds are sized for a 28-case teaching dataset: one case = ~3.6 pp.
+min_abstention_accuracy: 0.90        # absolute, on the candidate
+distractor_cases_must_pass: true      # every gate_critical case must pass on the candidate
+max_correctness_drop_pp: 5.0          # candidate vs reference, answerable cases
+max_recall_drop_pp: 5.0               # candidate vs reference, Recall@k on labelled cases
+max_error_rate: 0.05                  # absolute, on the candidate
+# If more than this fraction of cases errored (e.g. quota exhausted), the run is not
+# trustworthy evidence and the gate returns INCONCLUSIVE instead of judging quality.
+inconclusive_error_rate: 0.25

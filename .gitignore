@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.streamlit/secrets.toml
+# local environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# local MLflow store (re-created from runs/*.json; not needed in git)
+mlflow.db
+mlruns/
+mlartifacts/
+# local request traces from live demos
+runs/traces/
+# slides build output
+slides/node_modules/
+slides/dist/
+slides/.slidev/
+
+# build intermediates (regenerable)
+presentation/build/
+docs/pdf/html/

@@ -1,0 +1,83 @@
+{
+ "decision": "PASS",
+ "exit_code": 0,
+ "reference_run_id": "B-improved-20261027-132203",
+ "candidate_run_id": "B-improved-20261027-132203",
+ "reference_config": "B · Improved",
+ "candidate_config": "B · Improved",
+ "reference_dataset": "ds-45e62192b2",
+ "candidate_dataset": "ds-45e62192b2",
+ "candidate_provenance": "live",
+ "rules": [
+  {
+   "id": "abstention",
+   "title": "Abstention accuracy ≥ threshold",
+   "status": "PASS",
+   "observed": 0.9643,
+   "threshold": 0.9,
+   "explanation": "Answered/abstained correctly on 96.4% of cases (minimum 90.0%).",
+   "cases": [
+    "M02"
+   ],
+   "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
+  },
+  {
+   "id": "distractor",
+   "title": "All ORBIT-6 distractor traps pass",
+   "status": "PASS",
+   "observed": "4/4 passed",
+   "threshold": "all",
+   "explanation": "No legacy contamination.",
+   "cases": [],
+   "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+  },
+  {
+   "id": "correctness_drop",
+   "title": "Correctness drop ≤ threshold",
+   "status": "PASS",
+   "observed": {
+    "reference": 0.9444,
+    "candidate": 0.9444,
+    "drop_pp": 0.0
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "correctness: 94.4% → 94.4% (-0.0 pp).",
+   "cases": [],
+   "production_consequence": "Answers that used to be right become wrong after release."
+  },
+  {
+   "id": "recall_at_k_drop",
+   "title": "Recall@k drop ≤ threshold",
+   "status": "PASS",
+   "observed": {
+    "reference": 0.913,
+    "candidate": 0.913,
+    "drop_pp": 0.0
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "recall_at_k: 91.3% → 91.3% (-0.0 pp).",
+   "cases": [],
+   "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
+  },
+  {
+   "id": "error_rate",
+   "title": "Error rate ≤ threshold",
+   "status": "PASS",
+   "observed": 0.0,
+   "threshold": 0.05,
+   "explanation": "0 of 28 cases errored (0.0%).",
+   "cases": [],
+   "production_consequence": "Users see failures/timeouts instead of answers."
+  }
+ ],
+ "failed_rules": [],
+ "reasons": [],
+ "thresholds": {
+  "min_abstention_accuracy": 0.9,
+  "distractor_cases_must_pass": true,
+  "max_correctness_drop_pp": 5.0,
+  "max_recall_drop_pp": 5.0,
+  "max_error_rate": 0.05,
+  "inconclusive_error_rate": 0.25
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "66356ea5f636ec28907d19c2",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ice. UHF is used for proximity operations with vehicles within 5 km of the station.\n\nIf there is no ground contact for 4 hours, the crew executes the COMM-LOS p",
+ "response": {
+  "text": "{\"faithfulness\": \"supported\", \"relevance\": \"relevant\", \"unsupported_claims\": [], \"reasoning\": \"The passage explicitly states the primary Ka-band link provides 300 Mbps downlink, which matches the answer exactly.\"}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T09:51:27Z",
+  "latency_ms": 9856.7,
+  "input_tokens": 308,
+  "output_tokens": 51,
+  "thinking_tokens": 108,
+  "total_tokens": 467,
+  "attempts": 1,
+  "cache_key": "66356ea5f636ec28907d19c2"
+ }
+}

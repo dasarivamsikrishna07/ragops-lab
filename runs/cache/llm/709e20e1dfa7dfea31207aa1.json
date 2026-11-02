@@ -1,0 +1,18 @@
+{
+ "key": "709e20e1dfa7dfea31207aa1",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "(subject to standard dual-port or approach procedures) and the crew can start a spacewalk, as the emergency battery bank (EBB) at 40% is above the minimum thres",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer correctly identifies that the EBB at 40% is above the 35% threshold for Power Conservation Mode specified in ORB-03. The passages provided do not link docking or spacewalk capabilities to the EBB state of charge, supporting the answer's conclusion that there are no restrictions tied to the 40% level.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-10-27T13:21:47Z",
+  "latency_ms": 1918.3,
+  "input_tokens": 608,
+  "output_tokens": 109,
+  "thinking_tokens": 111,
+  "total_tokens": 828,
+  "attempts": 1,
+  "cache_key": "709e20e1dfa7dfea31207aa1"
+ }
+}
