@@ -61,7 +61,7 @@ export function CaseInspector() {
               <div className="text-[0.85rem] text-warn mt-1.5">Missing required facts: {c.missing_facts.map((g) => g[0]).join(", ")}</div>
             )}
             {!!c.legacy_contamination?.length && (
-              <div className="text-[0.85rem] text-fail mt-1">Used ORBIT-6 values: {c.legacy_contamination.map((g) => g[0]).join(", ")}</div>
+              <div className="text-[0.85rem] text-fail mt-1">Used superseded 2025 values: {c.legacy_contamination.map((g) => g[0]).join(", ")}</div>
             )}
           </div>
 

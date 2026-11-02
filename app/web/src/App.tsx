@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { BookOpen, FlaskConical, Gauge, KeyRound, Moon, Orbit, ShieldCheck, Sun, Telescope, TriangleAlert, MessageSquareText } from "lucide-react";
+import { BookOpen, FlaskConical, Gauge, KeyRound, Moon, Building2, ShieldCheck, Sun, Telescope, TriangleAlert, MessageSquareText } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Mode } from "./api";
 import { Button, Modal, Segmented } from "./components/ui";
@@ -14,7 +14,7 @@ import GatePage from "./pages/Gate";
 import OpsPage from "./pages/Ops";
 
 const TABS: { id: TabId; label: string; act: string; icon: ReactNode }[] = [
-  { id: "ask", label: "Ask ORBIT-7", act: "Act 1", icon: <MessageSquareText size={17} /> },
+  { id: "ask", label: "Ask HR", act: "Act 1", icon: <MessageSquareText size={17} /> },
   { id: "evaluate", label: "Evaluate", act: "Act 2", icon: <FlaskConical size={17} /> },
   { id: "experiments", label: "Experiments", act: "Act 3", icon: <Gauge size={17} /> },
   { id: "gate", label: "Release Gate", act: "Act 4", icon: <ShieldCheck size={17} /> },
@@ -128,11 +128,11 @@ export default function App() {
               animate={{ rotate: [0, 8, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Orbit size={20} />
+              <Building2 size={20} />
             </motion.div>
             <div className="leading-tight">
               <div className="font-bold tracking-tight text-ink whitespace-nowrap">RAGOps Lab</div>
-              <div className="text-[0.72rem] text-muted hidden 2xl:block whitespace-nowrap">ORBIT-7 Mission Control</div>
+              <div className="text-[0.72rem] text-muted hidden 2xl:block whitespace-nowrap">Nimbus HR Assistant</div>
             </div>
           </div>
 
@@ -174,7 +174,7 @@ export default function App() {
             >
               <KeyRound size={17} />
             </span>
-            <button onClick={() => openManual(null)} className="p-2 rounded-xl text-muted hover:text-ink hover:bg-surface-2 cursor-pointer" title="Open the ORBIT-7 manual" aria-label="Open the ORBIT-7 manual">
+            <button onClick={() => openManual(null)} className="p-2 rounded-xl text-muted hover:text-ink hover:bg-surface-2 cursor-pointer" title="Open the employee handbook" aria-label="Open the employee handbook">
               <BookOpen size={19} />
             </button>
             <button onClick={toggleTheme} className="p-2 rounded-xl text-muted hover:text-ink hover:bg-surface-2 cursor-pointer" title="Toggle light / dark" aria-label="Toggle light or dark theme">
@@ -210,7 +210,7 @@ export default function App() {
       <footer className="border-t border-line">
         <div className="mx-auto max-w-[1680px] px-6 py-2.5 flex items-center gap-2 text-[0.78rem] text-warn">
           <TriangleAlert size={14} />
-          <span>{meta?.disclaimer ?? "FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional."}</span>
+          <span>{meta?.disclaimer ?? "FICTIONAL TRAINING EXAMPLE — Nimbus Technologies is fictional."}</span>
           {meta && (
             <span className="ml-auto text-muted font-mono hidden md:inline">
               gen {meta.models.generator.model} · judge {meta.models.judge.model} · dataset {meta.dataset.version} ({meta.dataset.cases} cases)

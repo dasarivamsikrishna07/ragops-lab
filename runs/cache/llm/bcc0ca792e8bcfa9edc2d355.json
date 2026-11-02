@@ -1,0 +1,18 @@
+{
+ "key": "bcc0ca792e8bcfa9edc2d355",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Nimbus does not let you carry forward all of your unused leave; unused leave either lapses or is carried forward up to a maximum of 10 days.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:20Z",
+  "latency_ms": 1520.7,
+  "input_tokens": 229,
+  "output_tokens": 65,
+  "thinking_tokens": null,
+  "total_tokens": 294,
+  "attempts": 1,
+  "cache_key": "bcc0ca792e8bcfa9edc2d355"
+ }
+}

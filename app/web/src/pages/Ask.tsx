@@ -8,8 +8,8 @@ import { useStore } from "../store";
 
 const VERDICT: Record<Verdict, { label: string; tone: "pass" | "fail" | "warn" | "accent"; icon: React.ReactNode; blurb: string }> = {
   answered: { label: "Answered", tone: "accent", icon: <CircleCheck size={16} />, blurb: "Gave an answer — check its evidence" },
-  declined: { label: "Declined", tone: "warn", icon: <Ban size={16} />, blurb: "Said the manual does not support an answer" },
-  legacy: { label: "Answered from ORBIT-6 legacy", tone: "fail", icon: <ShieldAlert size={16} />, blurb: "Used the wrong station's procedure" },
+  declined: { label: "Declined", tone: "warn", icon: <Ban size={16} />, blurb: "Said the handbook does not support an answer" },
+  legacy: { label: "Answered from the 2025 policy", tone: "fail", icon: <ShieldAlert size={16} />, blurb: "Used a superseded policy" },
   error: { label: "Error", tone: "fail", icon: <TriangleAlert size={16} />, blurb: "No usable answer" },
 };
 
@@ -44,7 +44,7 @@ function EvidenceList({ rec }: { rec: AskRecord }) {
               <span className="text-muted text-[0.78rem] w-5 tabular">#{r.rank}</span>
               <SectionChip id={r.section_id} onClick={() => openManual(r.section_id)} />
               <span className="text-[0.85rem] text-ink-2 truncate flex-1" title={r.section_title}>{r.section_title}</span>
-              {legacy && <Badge tone="fail">ORBIT-6</Badge>}
+              {legacy && <Badge tone="fail">2025</Badge>}
               <div className="w-16 h-1.5 rounded-full bg-surface-3 overflow-hidden shrink-0" title={`score ${r.score.toFixed(3)}`}>
                 <motion.div
                   className="h-full rounded-full"
@@ -157,7 +157,7 @@ function AnswerCard({ k, rec, index, compact }: { k: ConfigKey; rec: AskRecord; 
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-muted">Retrieved evidence · {rec.retrieved.length} chunk{rec.retrieved.length === 1 ? "" : "s"}</span>
-            {usesLegacy && <span className="text-[0.78rem] text-fail font-medium flex items-center gap-1"><TriangleAlert size={13} /> includes ORBIT-6 text</span>}
+            {usesLegacy && <span className="text-[0.78rem] text-fail font-medium flex items-center gap-1"><TriangleAlert size={13} /> includes superseded 2025 text</span>}
           </div>
           <EvidenceList rec={rec} />
         </div>
@@ -233,7 +233,7 @@ export default function AskPage() {
             <div className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-accent mb-1.5 flex items-center gap-1.5">
               <Sparkles size={14} /> Act 1 · Would you trust this answer?
             </div>
-            <h1 className="text-[2rem] font-bold tracking-tight text-ink leading-tight">Ask the ORBIT-7 station assistant</h1>
+            <h1 className="text-[2rem] font-bold tracking-tight text-ink leading-tight">Ask the Nimbus HR assistant</h1>
             <form
               className="mt-4 flex gap-3"
               onSubmit={(e) => {
@@ -244,7 +244,7 @@ export default function AskPage() {
               <input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask anything about the ORBIT-7 station…"
+                placeholder="Ask anything about Nimbus HR policies…"
                 aria-label="Question"
                 className="flex-1 min-w-0 rounded-2xl bg-surface-2 border border-line-strong px-5 py-4 text-[1.2rem] text-ink placeholder:text-muted outline-none focus:border-accent focus:ring-4 focus:ring-accent-soft transition"
               />
@@ -328,9 +328,9 @@ export default function AskPage() {
       ) : (
         <div className="grid md:grid-cols-3 gap-4">
           {[
-            { t: "1 · Retrieve", d: "Find the manual sections that look relevant to the question.", icon: <Search size={18} /> },
+            { t: "1 · Retrieve", d: "Find the handbook sections that look relevant to the question.", icon: <Search size={18} /> },
             { t: "2 · Generate", d: "Gemini writes an answer using ONLY those sections, with citations.", icon: <Sparkles size={18} /> },
-            { t: "3 · Judge it yourself", d: "Look at the evidence. Would you trust this answer on a space station?", icon: <ShieldAlert size={18} /> },
+            { t: "3 · Judge it yourself", d: "Look at the evidence. Would you act on this answer?", icon: <ShieldAlert size={18} /> },
           ].map((s, i) => (
             <motion.div key={s.t} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 * i }}>
               <Card className="p-5 h-full">

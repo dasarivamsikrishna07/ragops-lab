@@ -1,0 +1,18 @@
+{
+ "key": "35c39706e4ab0464a5f22b9b",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ay and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,50",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about booking a seat on the company shuttle bus.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:32Z",
+  "latency_ms": 4782.3,
+  "input_tokens": 212,
+  "output_tokens": 45,
+  "thinking_tokens": null,
+  "total_tokens": 257,
+  "attempts": 1,
+  "cache_key": "35c39706e4ab0464a5f22b9b"
+ }
+}

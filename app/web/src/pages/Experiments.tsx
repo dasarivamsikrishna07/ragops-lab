@@ -19,8 +19,8 @@ const QUALITY: { key: string; label: string }[] = [
 
 const TABLE: { key: string; label: string; fmt: (v: number | null) => string; higherBetter: boolean | null }[] = [
   { key: "passed", label: "Cases passed (of 28)", fmt: (v) => num(v), higherBetter: true },
-  { key: "critical_failed", label: "ORBIT-6 traps failed", fmt: (v) => num(v), higherBetter: false },
-  { key: "legacy_contamination_cases", label: "Answers using ORBIT-6 values", fmt: (v) => num(v), higherBetter: false },
+  { key: "critical_failed", label: "Outdated-policy traps failed", fmt: (v) => num(v), higherBetter: false },
+  { key: "legacy_contamination_cases", label: "Answers using 2025 values", fmt: (v) => num(v), higherBetter: false },
   { key: "mrr", label: "MRR", fmt: (v) => (v === null ? "—" : v.toFixed(2)), higherBetter: true },
   { key: "errors", label: "Errors", fmt: (v) => num(v), higherBetter: false },
   { key: "input_tokens_per_case", label: "Input tokens / case", fmt: (v) => num(v), higherBetter: null },

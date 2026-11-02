@@ -47,7 +47,7 @@ def test_pipeline_records_everything(config_b, make_backends):
     assert rec["prompt_version"] == "v2" and rec["error"] is None
     system, user = llm.calls[0]
     assert OUTPUT_CONTRACT in system
-    assert "ORBIT-6 Legacy" in user or "|" in user  # v2 shows section titles
+    assert "2025 Policy (Superseded)" in user or "|" in user  # v2 shows section titles
 
 
 def test_context_formats_differ(config_a, config_b, make_backends):

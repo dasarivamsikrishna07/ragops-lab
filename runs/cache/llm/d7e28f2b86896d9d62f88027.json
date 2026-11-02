@@ -1,0 +1,18 @@
+{
+ "key": "d7e28f2b86896d9d62f88027",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notic",
+ "response": {
+  "text": "{\"faithfulness\": \"supported\", \"relevance\": \"relevant\", \"unsupported_claims\": [], \"reasoning\": \"The answer directly uses the information provided in the passage, which states that the probation period is 6 months for new full-time employees.\"}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:29:51Z",
+  "latency_ms": 2628.0,
+  "input_tokens": 281,
+  "output_tokens": 55,
+  "thinking_tokens": 101,
+  "total_tokens": 437,
+  "attempts": 1,
+  "cache_key": "d7e28f2b86896d9d62f88027"
+ }
+}

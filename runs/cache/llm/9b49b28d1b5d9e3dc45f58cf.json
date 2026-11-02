@@ -1,0 +1,18 @@
+{
+ "key": "9b49b28d1b5d9e3dc45f58cf",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "nse claims must be submitted within 90 days of the expense. Receipts are required for every expense above ₹1,000.\n\nANSWER:\nYou must report a lost or stolen lapt",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The system correctly identified the reporting deadline for the laptop (24 hours) from HR-06 and the expense submission deadline (45 days) from HR-05. It correctly ignored the superseded information in APX-4.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:18Z",
+  "latency_ms": 1344.6,
+  "input_tokens": 504,
+  "output_tokens": 85,
+  "thinking_tokens": 116,
+  "total_tokens": 705,
+  "attempts": 1,
+  "cache_key": "9b49b28d1b5d9e3dc45f58cf"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "98efac7e6b6f367e3cffd435",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " kept in the appendix for reference only and must never be applied today.\n\nChanges in 2026:\n- Paying out unused leave in cash was discontinued on 1 January 2026",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave is now either carried forward (up to 10 days) or lapses, and cannot be encashed.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:23:57Z",
+  "latency_ms": 1213.5,
+  "input_tokens": 843,
+  "output_tokens": 77,
+  "thinking_tokens": null,
+  "total_tokens": 920,
+  "attempts": 1,
+  "cache_key": "98efac7e6b6f367e3cffd435"
+ }
+}

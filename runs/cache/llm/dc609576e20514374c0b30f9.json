@@ -1,0 +1,18 @@
+{
+ "key": "dc609576e20514374c0b30f9",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay.\n\n[APX-2]\nEmployees can work from home for up to 2 days a w",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday is not paid extra. However, with manager approval, working on a public holiday earns you one comp-off under the same rules as weekend work.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:45Z",
+  "latency_ms": 797.2,
+  "input_tokens": 351,
+  "output_tokens": 69,
+  "thinking_tokens": null,
+  "total_tokens": 420,
+  "attempts": 1,
+  "cache_key": "dc609576e20514374c0b30f9"
+ }
+}

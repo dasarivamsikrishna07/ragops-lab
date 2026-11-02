@@ -1,0 +1,18 @@
+{
+ "key": "6a371795bc65f6ee6e43c0f7",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "y and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly addresses the question using information found explicitly in the provided passage.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:53Z",
+  "latency_ms": 8509.0,
+  "input_tokens": 309,
+  "output_tokens": 52,
+  "thinking_tokens": 108,
+  "total_tokens": 469,
+  "attempts": 1,
+  "cache_key": "6a371795bc65f6ee6e43c0f7"
+ }
+}

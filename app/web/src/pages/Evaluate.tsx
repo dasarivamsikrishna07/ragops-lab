@@ -112,7 +112,7 @@ export function RunView({ run }: { run: Run }) {
           tone={s.passed === s.cases ? "pass" : undefined} sub={`${pct(s.pass_rate)} pass rate`} />
         <Stat big label="Correctness" value={<CountUp value={(s.correctness ?? 0) * 100} format={(v) => `${Math.round(v)}%`} />} sub="answer has every required fact" />
         <Stat big label="Abstention accuracy" value={<CountUp value={(s.abstention_accuracy ?? 0) * 100} format={(v) => `${Math.round(v)}%`} />} sub="answered vs declined correctly" />
-        <Stat big label="ORBIT-6 traps failed" value={<>{s.critical_failed}<span className="text-muted text-[1.3rem]">/{s.critical_cases}</span></>}
+        <Stat big label="Outdated-policy traps failed" value={<>{s.critical_failed}<span className="text-muted text-[1.3rem]">/{s.critical_cases}</span></>}
           tone={s.critical_failed > 0 ? "fail" : "pass"} sub="must be 0 to release" />
         <Stat big label="Recall@k" value={<CountUp value={(s.recall_at_k ?? 0) * 100} format={(v) => `${Math.round(v)}%`} />} sub="needed sections retrieved" />
         <Stat big label="MRR" value={s.mrr === null ? "—" : <CountUp value={s.mrr} format={(v) => v.toFixed(2)} />} sub="rank of first relevant hit" />

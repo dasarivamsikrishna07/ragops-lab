@@ -1,0 +1,18 @@
+{
+ "key": "51fec01a30ba81024da89f23",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on you",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Since you are on probation, your notice period for resignation is 15 days. You must return your company laptop and access card on your last working day.\",\n  \"citations\": [\n    \"HR-07\",\n    \"HR-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:24Z",
+  "latency_ms": 3282.4,
+  "input_tokens": 355,
+  "output_tokens": 74,
+  "thinking_tokens": null,
+  "total_tokens": 429,
+  "attempts": 1,
+  "cache_key": "51fec01a30ba81024da89f23"
+ }
+}

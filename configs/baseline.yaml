@@ -12,4 +12,4 @@ retrieval:
 generation:
   prompt_file: prompts/prompt_v1.txt
   prompt_version: v1
-  context_format: ids      # ids = "[ORB-03] text" ; titled = "[ORB-03 | title] text"
+  context_format: ids      # ids = "[HR-03] text" ; titled = "[HR-03 | title] text"

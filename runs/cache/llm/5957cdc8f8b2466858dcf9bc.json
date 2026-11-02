@@ -1,0 +1,18 @@
+{
+ "key": "5957cdc8f8b2466858dcf9bc",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "other hospitals, submit the reimbursement claim within 30 days of discharge.\n\nANSWER:\nThe sum insured of the company health insurance is ₹5 lakh per family per ",
+ "response": {
+  "text": "{\"faithfulness\": \"supported\", \"relevance\": \"relevant\", \"unsupported_claims\": [], \"reasoning\": \"The answer correctly identifies the sum insured from the provided text and accurately states that the text does not contain information regarding the medical certificate requirement.\"}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:56Z",
+  "latency_ms": 1318.6,
+  "input_tokens": 341,
+  "output_tokens": 54,
+  "thinking_tokens": 112,
+  "total_tokens": 507,
+  "attempts": 1,
+  "cache_key": "5957cdc8f8b2466858dcf9bc"
+ }
+}

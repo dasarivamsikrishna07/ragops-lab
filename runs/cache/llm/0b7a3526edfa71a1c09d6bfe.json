@@ -1,0 +1,18 @@
+{
+ "key": "0b7a3526edfa71a1c09d6bfe",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can b",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"After confirmation, the notice period for resignation is 60 days.\",\n  \"citations\": [\n    \"HR-07 | Probation, Confirmation and Notice Period\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:54Z",
+  "latency_ms": 776.3,
+  "input_tokens": 185,
+  "output_tokens": 55,
+  "thinking_tokens": null,
+  "total_tokens": 240,
+  "attempts": 1,
+  "cache_key": "0b7a3526edfa71a1c09d6bfe"
+ }
+}

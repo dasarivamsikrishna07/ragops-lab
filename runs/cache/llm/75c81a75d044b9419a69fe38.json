@@ -1,0 +1,18 @@
+{
+ "key": "75c81a75d044b9419a69fe38",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:04Z",
+  "latency_ms": 1119.5,
+  "input_tokens": 812,
+  "output_tokens": 57,
+  "thinking_tokens": null,
+  "total_tokens": 869,
+  "attempts": 1,
+  "cache_key": "75c81a75d044b9419a69fe38"
+ }
+}

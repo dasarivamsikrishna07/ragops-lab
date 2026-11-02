@@ -1,0 +1,18 @@
+{
+ "key": "0bcb55bff4eb8f766eeb2495",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "required for sick leave of more than 2 consecutive days. Unused sick leave does not carry forward.\n\nUp to 10 days of unused annual leave can be carried forward ",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly reflects the information provided in the HR-06 passage regarding password change policy.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:12Z",
+  "latency_ms": 17069.6,
+  "input_tokens": 609,
+  "output_tokens": 56,
+  "thinking_tokens": 115,
+  "total_tokens": 780,
+  "attempts": 1,
+  "cache_key": "0bcb55bff4eb8f766eeb2495"
+ }
+}

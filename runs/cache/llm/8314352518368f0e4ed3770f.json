@@ -1,0 +1,18 @@
+{
+ "key": "8314352518368f0e4ed3770f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "Documentation excerpts:\n\n[APX-4 | Appendix A4 — 2025 Policy (Superseded): Expense Claims]\nExpense claims must be submitted within 90 days of the expense. Receip",
+ "response": {
+  "text": "{\"answerable\": true, \"answer\": \"Expense claims must be submitted within 90 days of the expense.\", \"citations\": [\"APX-4\"]}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:31:05Z",
+  "latency_ms": 964.1,
+  "input_tokens": 157,
+  "output_tokens": 33,
+  "thinking_tokens": null,
+  "total_tokens": 190,
+  "attempts": 1,
+  "cache_key": "8314352518368f0e4ed3770f"
+ }
+}

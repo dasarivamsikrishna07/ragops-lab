@@ -1,0 +1,18 @@
+{
+ "key": "0711495bec10d15490d3521e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"That is incorrect. Under the current policy, unused annual leave above 10 days lapses on 31 December, and only up to 10 days of unused annual leave can be carried forward into the next calendar year.\",\n  \"citations\": [\n    \"HR-02\",\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:33Z",
+  "latency_ms": 1053.6,
+  "input_tokens": 835,
+  "output_tokens": 88,
+  "thinking_tokens": null,
+  "total_tokens": 923,
+  "attempts": 1,
+  "cache_key": "0711495bec10d15490d3521e"
+ }
+}

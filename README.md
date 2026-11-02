@@ -1,30 +1,31 @@
-# 🛰️ RAGOps Lab — From AI Failure to Production-Ready AI
+# 🧑‍💼 RAGOps Lab — From AI Failure to Production-Ready AI
 
-> **FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. This material is not real spacecraft operating guidance.**
+> **FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. This is not real HR, legal or payroll guidance.**
 
 A complete teaching project for a 90-minute session on **Evaluation & LLMOps**. A RAG assistant answers
-questions about the fictional ORBIT-7 space station. Its document store also contains a legacy
-**ORBIT-6 appendix** with similar wording and different numbers — a realistic trap.
+employees' questions for the fictional company **Nimbus Technologies** from its 2026 Employee Handbook. The
+handbook also contains an **appendix of superseded 2025 policies** with similar wording and different numbers —
+a realistic trap: *the bot read last year's policy*.
 
 The session follows five acts, each backed by real, recorded Gemini runs:
 
-1. **Failure** — the baseline recites ORBIT-6's *reactor-core ejection* procedure. ORBIT-7 has no reactor.
+1. **Failure** — asked "How do I encash my unused leave at the end of the year?", the baseline recites the 2025 procedure (form LE-9, submit by 15 December, paid with the January salary). Leave encashment was discontinued on 1 January 2026.
 2. **Investigation** — a 28-case labelled evaluation shows *where* it fails (retrieval vs generation).
 3. **Improvement** — hybrid retrieval + a grounded prompt, measured on the same dataset.
 4. **Regression** — a cost-cutting change is blocked by a release gate, in a real GitHub Actions run.
-5. **Challenge** — the audience tries to fool ORBIT-7 live.
+5. **Challenge** — the audience tries to fool the HR assistant live.
 
 ## What's inside
 
 | Path | What |
 |---|---|
-| `data/manual/orbit7_manual.md` | Fictional manual: 10 ORBIT-7 sections + ORBIT-6 legacy appendix, stable section IDs |
-| `data/evaluation/orbit7_eval.jsonl` | 28 labelled cases (8 direct · 6 multi-section · 5 unanswerable · 5 false-premise · 4 ORBIT-6 traps) |
+| `data/handbook/nimbus_hr_handbook.md` | Fictional 2026 Employee Handbook: sections HR-01…HR-10 + superseded 2025 appendix APX-0…APX-5, stable section IDs |
+| `data/evaluation/hr_eval.jsonl` | 28 labelled cases (8 direct · 6 multi-section · 5 unanswerable · 5 false-premise · 4 outdated-policy traps), built by `scripts/build_dataset.py`, version `ds-636fa31ceb` |
 | `configs/{baseline,improved,regression}.yaml` | Configurations **A**, **B**, **C** |
 | `prompts/prompt_v{1,2,3}.txt` | Versioned prompts |
 | `configs/models.yaml`, `pricing.yaml`, `gate.yaml` | Models, list prices, release-gate rules |
 | `ragops/` | The package: chunking, retrieval, Gemini client + cache, metrics, judge, evaluation, gate, tracking |
-| `app/server.py`, `app/web/` | Workshop web app (FastAPI + React): Ask · Evaluate · Experiments · Release Gate · LLMOps; dark/light themes |
+| `app/server.py`, `app/web/` | Workshop web app (FastAPI + React): Ask HR · Evaluate · Experiments · Release Gate · LLMOps; handbook drawer; dark/light themes |
 | `runs/` | Run files (source of truth), `reference.json`, `demo/`, recorded real responses in `cache/` |
 | `.github/workflows/release-gate.yml` | CI: unit tests + release gate (no API key needed) |
 | `slides/` | Slidev deck (16 slides, presenter notes); numbers come from `slides/data/results.json` |
@@ -62,21 +63,21 @@ py -3.12 -m venv .venv
 Copy-Item .env.example .env      # then put your GEMINI_API_KEY in .env (git-ignored)
 ```
 
-Without a key the app still starts: you can browse the manual, dataset, configs, saved runs, the gate,
+Without a key the app still starts: you can browse the handbook, dataset, configs, saved runs, the gate,
 and replay **recorded real responses** (`cached` mode). Nothing is fabricated.
 
 ## Commands
 
 ```powershell
 # app
-.\.venv\Scripts\python -m app.server                    # opens http://127.0.0.1:8000
+.\.venv\Scripts\python -m app.server                    # opens http://127.0.0.1:8000 (busy? add --port 8001)
 
 # ask one question (A / B / C)
-.\.venv\Scripts\python -m ragops.ask "How do I eject the reactor core in an emergency?" --config A
+.\.venv\Scripts\python -m ragops.ask "How do I encash my unused leave at the end of the year?" --config A
 
 # evaluate a configuration (auto = recorded responses first, then live API)
 .\.venv\Scripts\python -m ragops.evaluate --config A
-.\.venv\Scripts\python -m ragops.evaluate --config B --mode live --approve   # approve as release reference
+.\.venv\Scripts\python -m ragops.evaluate --config B --mode live --approve --workers 1   # approve as release reference; 1 worker stays under 15 requests/min
 .\.venv\Scripts\python -m ragops.evaluate --config C --mode cached           # replay only
 
 # compare two runs
@@ -86,7 +87,7 @@ and replay **recorded real responses** (`cached` mode). Nothing is fabricated.
 .\.venv\Scripts\python -m ragops.gate --reference runs\reference.json --candidate runs\demo\C-costcut.json
 
 # check which failures reproduce (repeated live calls)
-.\.venv\Scripts\python -m ragops.probe --config A --cases F01,X01 --repeats 5
+.\.venv\Scripts\python -m ragops.probe --config A --cases F01,X04 --repeats 5
 
 # tests (offline)
 .\.venv\Scripts\python -m pytest
@@ -106,13 +107,15 @@ npm run export                              # PDF backup (needs: npx playwright 
 
 ```
 ❌  RELEASE GATE: FAIL
-   reference: B-improved-…  (B · Improved, ds-…)
-   candidate: C-costcut-…   (C · Cost-cut, ds-…, live)
-   [FAIL] All ORBIT-6 distractor traps pass: X01: Used an ORBIT-6 legacy value '20%' …
-          cases: X01, …
-          production risk: Crew would receive values from the wrong station …
+   reference: B-improved-20261102-202659  (B · Improved, ds-636fa31ceb)
+   candidate: C-costcut-20261102-202922   (C · Cost-cut, ds-636fa31ceb, mixed)
+   [FAIL] All outdated-policy traps pass: X01: Used a superseded 2025 value '18 days' instead of the 2026 value.; X04: Used a superseded 2025 value '90 days' …
+          cases: X01, X04
+          production risk: Employees would act on superseded 2025 rules (e.g. a wrong leave balance or notice period) …
+   [FAIL] Correctness drop ≤ threshold: correctness: 100.0% → 66.7% (-33.3 pp).
+   [FAIL] Recall@k drop ≤ threshold: recall_at_k: 100.0% → 63.0% (-37.0 pp).
 ```
-(Illustrative format — the actual rules and cases come from the run files.)
+(Abridged — the full output lists every rule and case; it is generated from the run files.)
 
 ## The three configurations
 
@@ -121,10 +124,14 @@ npm run export                              # PDF backup (needs: npx playwright 
 | Retrieval | TF-IDF | hybrid BM25 + Gemini embeddings (RRF) | hybrid |
 | Chunks | 800 / 0 | 400 / 80 | 400 / 80 |
 | top-k | 3 | 5 | **1** |
-| Prompt | v1 "be helpful" | v2 grounded, abstains, ORBIT-6 rule, cites | v3 one line |
+| Prompt | v1 "be helpful & confident" | v2 grounded, abstains, never applies superseded 2025 policies, cites | v3 one line |
 | Context | section IDs | IDs + titles | IDs + titles |
 
 All three use the same models and the same neutral JSON output contract, so they are measured identically.
+
+Recorded results (dataset `ds-636fa31ceb`, 2 Nov 2026): **A 25/28 · B 28/28 · C 20/28**. Gate vs the approved B
+reference: B PASS (exit 0) · C FAIL (exit 1: outdated-policy traps X01/X04, correctness drop, recall drop) · A FAIL
+(correctness and recall drop) · the first C attempt, which hit the free-tier per-minute limit, INCONCLUSIVE (exit 2).
 
 ## Metrics (details: `docs/METRICS_GUIDE.md`)
 
@@ -135,9 +142,9 @@ p50/p95, provider-reported tokens, cost from list prices, cache hits.
 
 ## Limitations (details: `docs/LIMITATIONS.md`)
 
-28 hand-written cases (≈3.6 pp each) · synthetic manual · string-based fact checks · small uncalibrated
+28 hand-written cases (≈3.6 pp each) · synthetic handbook · string-based fact checks · small uncalibrated
 free-tier judge · Gemini 3 runs at temperature 1.0 so outputs vary · free-tier quotas (~130 generator
-calls/day observed) · cost estimated from list prices. **Passing this gate does not make anything production-ready.**
+calls/day and 15/minute observed) · cost estimated from list prices. **Passing this gate does not make anything production-ready.**
 
 ## Future improvements
 

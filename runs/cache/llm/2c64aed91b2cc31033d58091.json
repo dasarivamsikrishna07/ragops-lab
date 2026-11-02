@@ -1,0 +1,18 @@
+{
+ "key": "2c64aed91b2cc31033d58091",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "Hub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manag",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. They must be applied for at least 3 days in advance.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:15Z",
+  "latency_ms": 916.2,
+  "input_tokens": 357,
+  "output_tokens": 68,
+  "thinking_tokens": null,
+  "total_tokens": 425,
+  "attempts": 1,
+  "cache_key": "2c64aed91b2cc31033d58091"
+ }
+}

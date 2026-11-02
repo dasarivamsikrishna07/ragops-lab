@@ -28,7 +28,7 @@ function TraceRow({ t }: { t: AskRecord & { config?: string } }) {
         <SeriesDot k={k} />
         <span className="font-mono text-[0.78rem] text-muted w-24 shrink-0">{t.trace_id}</span>
         <span className="text-ink text-[0.9rem] truncate flex-1">{t.question}</span>
-        <Badge tone={v === "legacy" || v === "error" ? "fail" : v === "declined" ? "warn" : "accent"}>{v === "legacy" ? "ORBIT-6 answer" : v}</Badge>
+        <Badge tone={v === "legacy" || v === "error" ? "fail" : v === "declined" ? "warn" : "accent"}>{v === "legacy" ? "2025-policy answer" : v}</Badge>
         <Badge tone={t.llm?.source === "live" ? "pass" : "info"}>{t.llm?.source ?? "—"}</Badge>
         <span className="text-[0.8rem] text-muted tabular w-16 text-right">{ms(t.total_latency_ms)}</span>
         <ChevronDown size={16} className={cx("text-muted transition-transform", open && "rotate-180")} />

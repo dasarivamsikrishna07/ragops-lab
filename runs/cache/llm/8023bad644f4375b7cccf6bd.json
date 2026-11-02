@@ -1,0 +1,18 @@
+{
+ "key": "8023bad644f4375b7cccf6bd",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ilable at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge.\n\n[HR-06 | Laptops and IT Security]\na ticket. The c",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:30Z",
+  "latency_ms": 3709.8,
+  "input_tokens": 833,
+  "output_tokens": 43,
+  "thinking_tokens": null,
+  "total_tokens": 876,
+  "attempts": 1,
+  "cache_key": "8023bad644f4375b7cccf6bd"
+ }
+}

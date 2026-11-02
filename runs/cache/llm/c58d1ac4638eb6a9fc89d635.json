@@ -1,0 +1,18 @@
+{
+ "key": "c58d1ac4638eb6a9fc89d635",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week. Please note that work-from-home days for the following week must be requested in PeopleHub by Friday and approved by your manager, and Tuesdays are mandatory team days where everyone works from the office. (If you are an intern, you may work from home for at most 1 day per week.)\",\n  \"citations\": [\n    \"HR-04\",\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:48Z",
+  "latency_ms": 911.0,
+  "input_tokens": 491,
+  "output_tokens": 121,
+  "thinking_tokens": null,
+  "total_tokens": 612,
+  "attempts": 1,
+  "cache_key": "c58d1ac4638eb6a9fc89d635"
+ }
+}

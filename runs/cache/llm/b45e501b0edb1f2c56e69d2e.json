@@ -1,0 +1,18 @@
+{
+ "key": "b45e501b0edb1f2c56e69d2e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Standard expense claims must be submitted within 90 days of the expense. However, expense claims for business travel must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"APX-4\",\n    \"HR-05\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:49Z",
+  "latency_ms": 886.4,
+  "input_tokens": 358,
+  "output_tokens": 76,
+  "thinking_tokens": null,
+  "total_tokens": 434,
+  "attempts": 1,
+  "cache_key": "b45e501b0edb1f2c56e69d2e"
+ }
+}

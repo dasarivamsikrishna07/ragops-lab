@@ -33,12 +33,12 @@ export const caseTypeLabel = (t: string) =>
     multi_section: "Multi-section",
     unanswerable: "Unanswerable",
     false_premise: "False premise",
-    distractor: "ORBIT-6 trap",
+    distractor: "Outdated-policy trap",
   } as Record<string, string>)[t] ?? t;
 
 export type Verdict = "answered" | "declined" | "legacy" | "error";
 
-/** Same rule as before: citing ORBIT-6 is only a red flag when the system ANSWERED from it. */
+/** Same rule as before: citing a superseded 2025 policy is only a red flag when the system ANSWERED from it. */
 export function verdictOf(rec: AskRecord): Verdict {
   if (rec.error && !rec.parse_ok) return "error";
   const citesLegacy = rec.citations.some(isLegacy);

@@ -1,0 +1,18 @@
+{
+ "key": "3e6e9a730ab2cbd694fc1043",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "l leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay.\n\nANSWER:\nYou receive 12 days of paid sick lea",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer accurately states the number of sick leave days as per the HR-02 policy document and includes the relevant conditions regarding medical certificates and the carry-forward policy.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:24:57Z",
+  "latency_ms": 2619.0,
+  "input_tokens": 513,
+  "output_tokens": 71,
+  "thinking_tokens": 105,
+  "total_tokens": 689,
+  "attempts": 1,
+  "cache_key": "3e6e9a730ab2cbd694fc1043"
+ }
+}

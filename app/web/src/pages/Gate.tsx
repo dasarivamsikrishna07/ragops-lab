@@ -199,7 +199,7 @@ export default function GatePage() {
                 <div className="font-semibold text-ink mt-4 mb-1.5">Rules · configs/gate.yaml</div>
                 <ul className="text-[0.86rem] text-ink-2 space-y-1">
                   <li>• FAIL if abstention accuracy &lt; <b className="text-ink">{pct(Number(rules.min_abstention_accuracy))}</b></li>
-                  <li>• FAIL if <b className="text-ink">any</b> ORBIT-6 trap fails</li>
+                  <li>• FAIL if <b className="text-ink">any</b> outdated-policy trap fails</li>
                   <li>• FAIL if correctness drops &gt; <b className="text-ink">{String(rules.max_correctness_drop_pp)} pp</b></li>
                   <li>• FAIL if Recall@k drops &gt; <b className="text-ink">{String(rules.max_recall_drop_pp)} pp</b></li>
                   <li>• FAIL if error rate &gt; <b className="text-ink">{pct(Number(rules.max_error_rate))}</b></li>

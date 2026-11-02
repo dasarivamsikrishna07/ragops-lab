@@ -56,7 +56,7 @@ def test_cheat_sheet_numbers_match_run_files():
     s = {k: run(n)["summary"] for k, n in zip("ABC", ("A-baseline", "B-improved", "C-costcut"))}
     expected = {
         "Passed / 28": [str(s[k]["passed"]) for k in "ABC"],
-        "ORBIT-6 traps failed / 4": [str(s[k]["critical_failed"]) for k in "ABC"],
+        "Outdated-policy traps failed / 4": [str(s[k]["critical_failed"]) for k in "ABC"],
         "Correctness": [pct(s[k]["correctness"]) for k in "ABC"],
         "Abstention accuracy": [pct(s[k]["abstention_accuracy"]) for k in "ABC"],
         "Recall@k": [pct(s[k]["recall_at_k"]) for k in "ABC"],
@@ -100,7 +100,7 @@ def test_itr_deck_has_notes_and_expected_slides():
     alltext = " ".join(sh.text_frame.text for sl in slides for sh in sl.shapes if sh.has_text_frame)
     a, b = run("A-baseline")["summary"], run("B-improved")["summary"]
     assert f"{a['passed']} → {b['passed']}" in alltext
-    assert "ORBIT-7 has" in alltext and "RELEASE GATE: FAIL" in alltext
+    assert "was discontinued" in alltext and "RELEASE GATE: FAIL" in alltext
 
 
 def test_itr_deck_titles_match_the_speaker_script():

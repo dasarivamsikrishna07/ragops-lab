@@ -1,0 +1,18 @@
+{
+ "key": "0f474bb2072a8389223d6128",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "e on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must\n\nANSWER:\nFull-time ",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer correctly addresses both parts of the question. It identifies the internet allowance amount directly from the text and correctly states that the passage does not contain information regarding mandatory online hours.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:09Z",
+  "latency_ms": 2003.5,
+  "input_tokens": 339,
+  "output_tokens": 72,
+  "thinking_tokens": 108,
+  "total_tokens": 519,
+  "attempts": 1,
+  "cache_key": "0f474bb2072a8389223d6128"
+ }
+}

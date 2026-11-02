@@ -16,7 +16,7 @@ await page.pdf({
   displayHeaderFooter: true,
   headerTemplate: '<div></div>',
   footerTemplate: `<div style="font-size:7.5px;width:100%;padding:0 14mm;color:#6b6b80;display:flex;justify-content:space-between;font-family:Segoe UI,Arial">
-    <span>${title} · © 2026 IT Resonance, Inc. · FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional</span>
+    <span>${title} · © 2026 IT Resonance, Inc. · FICTIONAL TRAINING EXAMPLE — Nimbus Technologies is fictional</span>
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
 })
 await browser.close()

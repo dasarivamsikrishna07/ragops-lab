@@ -1,0 +1,18 @@
+{
+ "key": "d631abf56a6f8912b5604987",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " annual leave above 10 days lapses on 31 December.\n\nANSWER:\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. R",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly addresses the question using information found in the document [HR-08], specifying both the amount and the conditions for the budget.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:14Z",
+  "latency_ms": 4141.9,
+  "input_tokens": 523,
+  "output_tokens": 66,
+  "thinking_tokens": 109,
+  "total_tokens": 698,
+  "attempts": 1,
+  "cache_key": "d631abf56a6f8912b5604987"
+ }
+}

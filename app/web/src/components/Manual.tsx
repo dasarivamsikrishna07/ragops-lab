@@ -22,7 +22,7 @@ export function ManualDrawer() {
       width={720}
       title={
         <span className="flex items-center gap-2">
-          <BookOpen size={19} /> ORBIT-7 operations manual
+          <BookOpen size={19} /> Nimbus Employee Handbook 2026
           <span className="text-muted font-normal text-[0.85rem]">· the knowledge base the assistant retrieves from</span>
         </span>
       }
@@ -45,7 +45,7 @@ export function ManualDrawer() {
               <div className="flex items-center gap-2 mb-1.5">
                 <span className={cx("font-mono font-semibold text-[0.85rem]", s.legacy ? "text-fail" : "text-accent")}>{s.section_id}</span>
                 <span className="font-semibold text-ink">{s.title}</span>
-                {s.legacy && <Badge tone="fail">ORBIT-6 legacy</Badge>}
+                {s.legacy && <Badge tone="fail">2025 · superseded</Badge>}
               </div>
               <p className="text-ink-2 text-[0.92rem] leading-relaxed whitespace-pre-line">{s.text}</p>
             </div>

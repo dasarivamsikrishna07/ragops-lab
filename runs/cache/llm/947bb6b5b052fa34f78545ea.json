@@ -1,0 +1,18 @@
+{
+ "key": "947bb6b5b052fa34f78545ea",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an interne",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week.\",\n  \"citations\": [\n    \"HR-04 | Hybrid Work and Work From Home\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:45Z",
+  "latency_ms": 833.1,
+  "input_tokens": 208,
+  "output_tokens": 58,
+  "thinking_tokens": null,
+  "total_tokens": 266,
+  "attempts": 1,
+  "cache_key": "947bb6b5b052fa34f78545ea"
+ }
+}

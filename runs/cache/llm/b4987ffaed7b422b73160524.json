@@ -1,0 +1,18 @@
+{
+ "key": "b4987ffaed7b422b73160524",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " unused leave at the end of the year: open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 Decem",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:24:11Z",
+  "latency_ms": 7455.6,
+  "input_tokens": 797,
+  "output_tokens": 60,
+  "thinking_tokens": null,
+  "total_tokens": 857,
+  "attempts": 1,
+  "cache_key": "b4987ffaed7b422b73160524"
+ }
+}

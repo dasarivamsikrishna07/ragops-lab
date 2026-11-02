@@ -12,7 +12,7 @@ SECTIONS = {s.section_id for s in load_document(MANUAL_PATH)}
 
 def good_case(**over):
     c = {"id": "T1", "case_type": "direct", "question": "Q?", "expected_answerable": True,
-         "required_facts": [["35%"]], "correction_facts": [], "forbidden_facts": [], "relevant_sections": ["ORB-03"],
+         "required_facts": [["24 days"]], "correction_facts": [], "forbidden_facts": [], "relevant_sections": ["HR-02"],
          "retrieval_match": "any", "misleading_sections": [], "gate_critical": False,
          "expected_behavior": "x", "failure_mode": "y"}
     c.update(over)
@@ -43,8 +43,8 @@ def test_valid_case_has_no_problems():
     (lambda c: c.update(question="   "), "empty question"),
     (lambda c: c.update(case_type="weird"), "invalid case_type"),
     (lambda c: c.update(expected_answerable="yes"), "should be bool"),
-    (lambda c: c.update(relevant_sections=["ORB-99"]), "unknown section 'ORB-99'"),
-    (lambda c: c.update(relevant_sections=["ORB-03#2"]), "unknown section"),
+    (lambda c: c.update(relevant_sections=["HR-99"]), "unknown section 'HR-99'"),
+    (lambda c: c.update(relevant_sections=["HR-02#2"]), "unknown section"),
     (lambda c: c.update(retrieval_match="some"), "retrieval_match"),
     (lambda c: c.update(required_facts=[]), "needs at least one required fact"),
     (lambda c: c.update(case_type="unanswerable"), "must have expected_answerable=false"),

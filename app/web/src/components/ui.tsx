@@ -238,7 +238,7 @@ export function SectionChip({ id, onClick, tag }: { id: string; onClick?: () => 
   return (
     <button
       onClick={onClick}
-      title={legacy ? "ORBIT-6 legacy appendix — open in the manual" : "Open this section in the manual"}
+      title={legacy ? "Superseded 2025 policy — open in the handbook" : "Open this section in the handbook"}
       className={cx(
         "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[0.8rem] font-medium cursor-pointer transition-colors",
         legacy ? "border-fail/50 bg-fail-soft text-fail hover:border-fail" : "border-line bg-surface-2 text-ink hover:border-accent",

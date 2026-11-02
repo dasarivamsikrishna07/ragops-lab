@@ -3,7 +3,7 @@
     python -m app.server            # http://127.0.0.1:8000, opens the browser
     python -m app.server --port 8010 --no-browser
 
-FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. Not real spacecraft guidance.
+FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional.
 
 The server is a thin layer over the `ragops` package: every number it returns comes from a
 real evaluation run file or a real (live or recorded) model response. It adds no scoring logic.
@@ -41,7 +41,7 @@ from ragops.traces import append_trace, read_traces
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = Path(__file__).resolve().parent / "web" / "dist"
-DEMO_CASE_IDS = ("F01", "X01", "X02", "X04", "U01", "F02", "M02")
+DEMO_CASE_IDS = ("F01", "X01", "X04", "M03", "M02", "F05", "U04")
 MODES = ("cached", "auto", "live")
 
 app = FastAPI(title="RAGOps Lab", docs_url="/api/docs", openapi_url="/api/openapi.json")

@@ -32,8 +32,8 @@ async function tab(name) {
 }
 const chip = (caseText) => page.locator("button[title^='Dataset case']").filter({ hasText: caseText }).first()
 
-// 1. Ask: cold open on config A (F01 — reactor question)
-await chip('eject the reactor core').click()
+// 1. Ask: cold open on config A (F01 — leave encashment question)
+await chip('encash my unused leave').click()
 await page.getByRole('button', { name: 'Ask', exact: true }).click()
 await page.getByText('Retrieved evidence ·').first().waitFor({ timeout: 60000 })
 await page.waitForTimeout(1400)

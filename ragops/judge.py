@@ -1,8 +1,8 @@
 """LLM-as-a-judge for the two qualities that string checks cannot measure.
 
 * Faithfulness — is every claim in the answer supported by the RETRIEVED passages?
-  (Note: an answer can be faithful to a retrieved ORBIT-6 passage and still be wrong
-  for ORBIT-7. Faithfulness is not correctness — that is why we also keep labelled facts.)
+  (Note: an answer can be faithful to a retrieved superseded 2025 policy and still be wrong
+  in 2026. Faithfulness is not correctness — that is why we also keep labelled facts.)
 * Relevance — does the answer address the question that was asked?
 
 The judge is a different model from the generator. Its scores are informative only:

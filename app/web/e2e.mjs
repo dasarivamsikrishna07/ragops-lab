@@ -41,7 +41,7 @@ async function session(theme, width, height, full) {
   await page.getByText("Retrieved evidence ·").first().waitFor({ timeout: 30000 });
   await page.waitForTimeout(1200);
   await shot("02-ask-A-coldopen");
-  check(await page.getByText("Answered from ORBIT-6 legacy").count() === 1, `[${tag}] F01 via A should be flagged as ORBIT-6 legacy`);
+  check(await page.getByText("Answered from the 2025 policy").count() === 1, `[${tag}] F01 via A should be flagged as answered from the 2025 policy`);
 
   // compare all three for every demo question (full run only)
   await page.getByText("Compare all three").click();
@@ -56,14 +56,14 @@ async function session(theme, width, height, full) {
     if (i === 0) {
       await page.waitForTimeout(1300);
       await shot("03-ask-compare-ABC");
-      check(await page.getByText("Answered from ORBIT-6 legacy").count() === 2, `[${tag}] F01: A and C should answer from ORBIT-6`);
+      check(await page.getByText("Answered from the 2025 policy").count() === 2, `[${tag}] F01: A and C should answer from the 2025 policy`);
       check(await page.getByText("Declined", { exact: true }).count() === 1, `[${tag}] F01: B should decline`);
     }
   }
   // evidence expand + manual drawer from a citation chip
   await page.getByLabel("Show passage").first().click();
-  await page.locator("button[title*='manual']").first().click();
-  await page.getByText("ORBIT-7 operations manual").waitFor();
+  await page.locator("button[title*='handbook']").first().click();
+  await page.getByText("Nimbus Employee Handbook 2026").waitFor();
   await page.waitForTimeout(700);
   await shot("04-manual-drawer");
   await page.keyboard.press("Escape");
@@ -101,7 +101,7 @@ async function session(theme, width, height, full) {
   const cards = page.locator("button[aria-pressed]").filter({ hasText: "/28" });
   const nc = await cards.count();
   check(nc === 4, `[${tag}] expected 4 candidate runs, got ${nc}`);
-  const want = { "C-costcut-20261102-095023": "FAIL", "B-improved-20261027-132203": "PASS", "A-baseline-20261027-132137": "FAIL", "C-costcut-20261027-132324": "INCONCLUSIVE" };
+  const want = { "C-costcut-20261102-202922": "FAIL", "B-improved-20261102-202659": "PASS", "A-baseline-20261102-202442": "FAIL", "C-costcut-20261102-202747": "INCONCLUSIVE" };
   for (let i = 0; i < nc; i++) {
     const card = cards.nth(i);
     const text = await card.innerText();
@@ -126,7 +126,7 @@ async function session(theme, width, height, full) {
   await shot("10-ops");
   await page.getByText("v2 → v3 (the cost-cut)").click();
   await page.waitForTimeout(300);
-  await page.locator("button").filter({ hasText: /trace|F01|reactor/i }).first().click().catch(() => undefined);
+  await page.locator("button").filter({ hasText: /trace|F01|encash/i }).first().click().catch(() => undefined);
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(500);
   await shot("11-ops-scrolled");

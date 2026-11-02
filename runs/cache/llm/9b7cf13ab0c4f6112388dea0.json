@@ -1,0 +1,18 @@
+{
+ "key": "9b7cf13ab0c4f6112388dea0",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "de a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the\n\nANSWER:\nA lost or stolen laptop",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer accurately states the reporting deadline for a lost laptop (24 hours) as per policy HR-06 and the expense submission deadline (45 days) as per policy HR-05, correctly ignoring the superseded policy in APX-4 and adhering to the instruction in HR-10 to use values in HR-01 to HR-09.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:26Z",
+  "latency_ms": 7932.8,
+  "input_tokens": 652,
+  "output_tokens": 112,
+  "thinking_tokens": 110,
+  "total_tokens": 874,
+  "attempts": 2,
+  "cache_key": "9b7cf13ab0c4f6112388dea0"
+ }
+}

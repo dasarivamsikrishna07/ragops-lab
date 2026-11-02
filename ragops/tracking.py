@@ -15,7 +15,7 @@ from typing import Any
 
 from .config import ROOT
 
-EXPERIMENT_NAME = "RAGOps Lab — ORBIT-7"
+EXPERIMENT_NAME = "RAGOps Lab — Nimbus HR"
 _state = {"ready": None, "last_trace": None}
 _lock = threading.Lock()
 

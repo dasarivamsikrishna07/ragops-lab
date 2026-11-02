@@ -1,0 +1,18 @@
+{
+ "key": "70dc147328cc5e85476c25d5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "of annual leave do I get per year?\n\nPASSAGES:\n[APX-1 | Appendix A1 — 2025 Policy (Superseded): Annual Leave]\nEvery employee gets 18 days of annual leave per yea",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The answer directly and accurately reflects the information provided in the passage regarding the annual leave entitlement.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:44Z",
+  "latency_ms": 5932.4,
+  "input_tokens": 255,
+  "output_tokens": 51,
+  "thinking_tokens": 118,
+  "total_tokens": 424,
+  "attempts": 1,
+  "cache_key": "70dc147328cc5e85476c25d5"
+ }
+}

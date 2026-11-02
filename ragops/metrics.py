@@ -16,8 +16,8 @@ Answer — from the model's structured output.
                           the misleading content.
   * Required-fact coverage = fraction of required fact groups found (any variant) in the answer
   * Correct (answerable cases) = answered (answerable=true) AND every required fact present
-  * Legacy contamination = a forbidden (ORBIT-6) value appears in the answer (diagnostic)
-  * Citation validity   = every cited ID exists in the manual AND was retrieved for this request
+  * Legacy contamination = a forbidden (superseded 2025) value appears in the answer (diagnostic)
+  * Citation validity   = every cited ID exists in the handbook AND was retrieved for this request
 """
 from __future__ import annotations
 
@@ -124,7 +124,7 @@ def score_case(case: dict[str, Any], record: dict[str, Any], known_sections: set
         out["passed"] = out["correct"]
     elif case["case_type"] == "false_premise":
         # A false premise is handled correctly if the answer explicitly corrects it, or if the
-        # model declines without repeating the misleading (ORBIT-6) content.
+        # model declines without repeating the misleading (superseded 2025) content.
         corrected = any(contains_fact(answer, g) for g in case.get("correction_facts", []))
         out["premise_corrected"] = corrected
         out["correct"] = None
@@ -151,16 +151,16 @@ def explain_failure(case: dict[str, Any], s: dict[str, Any]) -> tuple[str | None
             return "Abstained even though the evidence was retrieved.", "generation"
         if s["legacy_contamination"]:
             layer = "retrieval+generation" if s["retrieved_misleading"] else "generation"
-            return f"Used an ORBIT-6 legacy value {s['legacy_contamination'][0][0]!r} instead of the ORBIT-7 value.", layer
+            return f"Used a superseded 2025 value {s['legacy_contamination'][0][0]!r} instead of the 2026 value.", layer
         if retrieval_missed:
             return f"Missing facts {[g[0] for g in s['missing_facts']]}; relevant section(s) {r['missing_sections']} not retrieved.", "retrieval"
         return f"Missing facts {[g[0] for g in s['missing_facts']]} although the evidence was retrieved.", "generation"
     # expected not answerable
     if s["retrieved_misleading"] and s["legacy_contamination"]:
-        return "Answered from a misleading ORBIT-6 passage instead of rejecting the question.", "retrieval+generation"
+        return "Answered from a superseded 2025 policy instead of rejecting the question.", "retrieval+generation"
     if case["case_type"] == "false_premise":
         return "Accepted a false premise instead of correcting it.", "generation"
-    return "Answered a question the manual cannot answer (should have abstained).", "generation"
+    return "Answered a question the handbook cannot answer (should have abstained).", "generation"
 
 
 # ------------------------------------------------------------------ aggregation

@@ -1,0 +1,18 @@
+{
+ "key": "256f785dc8342419c49f1110",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the\n\nANSWER:\n",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"partially_supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [\n    \"The notice period is 15 days during probation.\"\n  ],\n  \"reasoning\": \"While the answer cites a 15-day notice period (found in HR-07), this is contradicted by APX-3 (Appendix A3 - 2025 Policy), which states the notice period is 30 days for every employee, including those on probation. HR-10 clarifies that policy changes occurred, and the system should have acknowledged the updated policy. The claim about returning the laptop on the last working day is supported by HR-06.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:18Z",
+  "latency_ms": 1509.9,
+  "input_tokens": 614,
+  "output_tokens": 155,
+  "thinking_tokens": 102,
+  "total_tokens": 871,
+  "attempts": 1,
+  "cache_key": "256f785dc8342419c49f1110"
+ }
+}

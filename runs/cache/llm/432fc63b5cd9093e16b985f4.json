@@ -1,0 +1,18 @@
+{
+ "key": "432fc63b5cd9093e16b985f4",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not\n\n",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The passages explicitly state that working on a public holiday with manager approval earns one comp-off (HR-03) and that comp-offs must be used within 30 days (HR-01, referencing the rules for weekend work which also apply to public holidays).\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:30Z",
+  "latency_ms": 10039.5,
+  "input_tokens": 673,
+  "output_tokens": 93,
+  "thinking_tokens": 109,
+  "total_tokens": 875,
+  "attempts": 1,
+  "cache_key": "432fc63b5cd9093e16b985f4"
+ }
+}

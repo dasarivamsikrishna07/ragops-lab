@@ -1,0 +1,18 @@
+{
+ "key": "2ea77163d55065654e6e2cd4",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "imbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the\n\nQuestion: I",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. Travel expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\",\n    \"HR-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:15Z",
+  "latency_ms": 948.7,
+  "input_tokens": 810,
+  "output_tokens": 80,
+  "thinking_tokens": null,
+  "total_tokens": 890,
+  "attempts": 1,
+  "cache_key": "2ea77163d55065654e6e2cd4"
+ }
+}

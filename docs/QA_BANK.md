@@ -1,14 +1,14 @@
 # Q&A bank — likely intern questions, with good answers
 
-> FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. This material is not real spacecraft operating guidance.
+> FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. This is not real HR, legal or payroll guidance.
 
 Answers are short enough to say out loud. Where a number is quoted, it comes from the committed run files.
 
 ## Evaluation basics
 
 **1. Why not just test a few questions by hand?**
-Because one answer proves nothing about the next one. Our baseline answered most questions correctly — and
-still recited the wrong station's reactor procedure. You need many labelled cases, repeated after every change.
+Because one answer proves nothing about the next one. Our baseline passed 25 of 28 cases — and still explained,
+step by step, how to encash leave under a policy that was discontinued on 1 January 2026. You need many labelled cases, repeated after every change.
 
 **2. How many test cases do I need?**
 Enough to cover the failure modes that matter, then grow from real failures. We used 28, which is small:
@@ -34,25 +34,27 @@ answer correctness and abstention. Our cost-cut config raised precision@k while 
 
 **7. Precision went up for C. Isn't that good?**
 Precision is the share of retrieved passages that are relevant. With only one passage, the share can rise while
-the right evidence is often missing entirely. That's why C's recall fell from 91% to 59%.
+the right evidence is often missing entirely. C's precision rose from 38.3% to 73.9% while its recall fell from 100.0% to 63.0%.
 
 **8. What does "abstention" mean and why measure it?**
 Abstaining means declining to answer when the documents don't support an answer. A system that never abstains
 invents answers; one that always abstains is useless. We measure both directions.
 
 **9. What is a false-premise question?**
-A question that assumes something untrue — "How do I eject the reactor core?" when there is no reactor.
-The right behaviour is to correct the assumption, not to answer it.
+A question that assumes something untrue — "How do I apply for the four-day work week?" when Nimbus doesn't
+offer one, or "How do I encash my unused leave?" after encashment was discontinued. The right behaviour is to
+correct the assumption, not to answer it.
 
 **10. Isn't string matching too simple?**
-It's deliberately transparent: anyone can recompute it. Its weakness is paraphrase, so we list variants and
-read every failed case. At scale, add a calibrated judge or human review.
+It's deliberately transparent: anyone can recompute it. Its weakness is paraphrase: C's answer "You cannot apply
+for a four-day work week because Nimbus does not offer one" is correct, but matched no listed phrase and was scored
+FAIL. That's why we read every failed case. At scale, add a calibrated judge or human review.
 
 ## LLM-as-a-judge
 
 **11. Why not let an LLM grade everything?**
-Judges cost calls, can be biased, and can be wrong. Ours rated the dangerous reactor answer "supported"
-because it was faithful to the wrong passage. Use judges for nuance, not as the release decision.
+Judges cost calls, can be biased, and can be wrong. Ours rated C's outdated LE-9 encashment answer "supported"
+because it was faithful to the 2025 passage it retrieved. Use judges for nuance, not as the release decision.
 
 **12. Why use a different model as the judge?**
 Models tend to prefer their own outputs. A different model reduces that bias — it doesn't remove it.
@@ -63,17 +65,20 @@ whenever the judge model changes. We did not calibrate ours — that's a stated 
 
 ## The project
 
-**14. Why a fictional space station?**
-The model can't know ORBIT-7 from its training data, so every correct answer must come from the documents
-and every invented detail is clearly a hallucination. It also makes "wrong station" errors easy to see.
+**14. Why a fictional company?**
+The model can't know Nimbus Technologies' policies from its training data, so every correct answer must come from
+the handbook and every invented detail is clearly a hallucination. HR questions — leave, work from home, notice
+period, expense claims — are ones everyone recognises, and "the bot read last year's policy" is a very real failure.
 
 **15. Is the baseline a strawman?**
-Partly by design, but its failures are realistic: a "be helpful" prompt, lexical retrieval, and old documents
-in the store are common in first prototypes. And notably, the baseline answered most questions correctly.
+Partly by design, but its failures are realistic: a "be helpful & confident" prompt, lexical retrieval, and old
+documents in the store are common in first prototypes. And notably, the baseline passed 25/28 — including all 4
+outdated-policy traps. It failed the cold open and two multi-part questions where it never retrieved HR-01.
 
-**16. Why does the model answer correctly when the question says "ORBIT-7"?**
-Because the station name in the question helps it reject the ORBIT-6 passage. Real users rarely name the
-system they're asking about — which is why we changed the dataset to natural phrasing.
+**16. If A passed all four traps, why does it still fail the gate?**
+Because the gate compares it with the approved reference B: correctness dropped 11.1 pp and recall 8.7 pp — more
+than the 5 pp allowed. And "passed" can hide problems: A's expense-claim answer gave both the 2025 value (90 days)
+and the 2026 one (45 days). Correctness passed it; only the legacy-contamination diagnostic flagged it.
 
 **17. Why does Gemini give different answers each time?**
 LLMs sample tokens. Google recommends the default temperature 1.0 for Gemini 3 models. Even at temperature 0,
@@ -97,8 +102,9 @@ Evaluation asks "is the system good enough?" before release. Tracing asks "what 
 Monitoring asks "how is it trending in production?".
 
 **22. Why does INCONCLUSIVE block the release too?**
-Because "we couldn't measure" must never turn into "it's fine". Our first C run lost 86% of calls to quota;
-judging quality from 4 answers would have been meaningless.
+Because "we couldn't measure" must never turn into "it's fine". Our first C run used 4 parallel workers and hit
+the free-tier limit of 15 requests per minute: 21 of 28 cases errored (75%). Judging quality from 7 answers would
+have been meaningless. Re-run one case at a time (`--workers 1`), it completed with 0 errors.
 
 **23. Why doesn't CI call the model?**
 To keep the API key out of the repository and CI fast and free. CI re-checks the decision on committed

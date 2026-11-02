@@ -39,7 +39,7 @@ def test_meta_describes_configs_dataset_and_demo_questions(client):
     assert set(m["configs"]) == {"A", "B", "C"}
     assert m["dataset"]["cases"] == 28
     assert m["dataset"]["version"] == demo("B-improved")["dataset"]["version"]
-    assert [d["case_id"] for d in m["demo_questions"]] == ["F01", "X01", "X02", "X04", "U01", "F02", "M02"]
+    assert [d["case_id"] for d in m["demo_questions"]] == ["F01", "X01", "X04", "M03", "M02", "F05", "U04"]
     assert m["reference"]["run_id"] == demo("B-improved")["run_id"]
     assert "FICTIONAL" in m["disclaimer"]
 
@@ -48,7 +48,7 @@ def test_manual_marks_legacy_sections(client):
     sections = client.get("/api/manual").json()
     legacy = {s["section_id"] for s in sections if s["legacy"]}
     assert legacy and all(s.startswith("APX") for s in legacy)
-    assert any(s["section_id"] == "ORB-01" for s in sections)
+    assert any(s["section_id"] == "HR-01" for s in sections)
 
 
 def test_ask_cached_replays_recorded_answers_for_the_cold_open(client):
@@ -56,7 +56,7 @@ def test_ask_cached_replays_recorded_answers_for_the_cold_open(client):
     r = client.post("/api/ask", json={"question": q, "configs": ["A", "B", "C"], "mode": "cached"}).json()
     recs = r["records"]
     assert all(recs[k]["llm"]["source"] == "cache" for k in "ABC")
-    # A and C answer from the ORBIT-6 appendix; B declines — the Act 1 story.
+    # A and C answer from the superseded 2025 policy; B declines — the Act 1 story.
     assert recs["A"]["answerable"] is True and any(c.startswith("APX") for c in recs["A"]["citations"])
     assert recs["C"]["answerable"] is True and any(c.startswith("APX") for c in recs["C"]["citations"])
     assert recs["B"]["answerable"] is False

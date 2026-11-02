@@ -1,0 +1,18 @@
+{
+ "key": "4715b519cdb9de4d63a27980",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The c",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I'm sorry, but I don't have information about the office guest network Wi-Fi password in the provided company policies.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:40Z",
+  "latency_ms": 3518.7,
+  "input_tokens": 434,
+  "output_tokens": 50,
+  "thinking_tokens": null,
+  "total_tokens": 484,
+  "attempts": 1,
+  "cache_key": "4715b519cdb9de4d63a27980"
+ }
+}

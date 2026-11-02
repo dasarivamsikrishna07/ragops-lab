@@ -1,0 +1,18 @@
+{
+ "key": "81ca83fe7305486e468f171a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "r month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensator",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:32Z",
+  "latency_ms": 1266.3,
+  "input_tokens": 856,
+  "output_tokens": 39,
+  "thinking_tokens": null,
+  "total_tokens": 895,
+  "attempts": 1,
+  "cache_key": "81ca83fe7305486e468f171a"
+ }
+}

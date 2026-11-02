@@ -1,0 +1,18 @@
+{
+ "key": "d2ee94f859912436da6efcb8",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "s must I submit an expense claim?\n\nPASSAGES:\n[APX-4 | Appendix A4 — 2025 Policy (Superseded): Expense Claims]\nExpense claims must be submitted within 90 days of",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly addresses the question using the exact information provided in the passage.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:31:06Z",
+  "latency_ms": 1504.9,
+  "input_tokens": 255,
+  "output_tokens": 52,
+  "thinking_tokens": 107,
+  "total_tokens": 414,
+  "attempts": 1,
+  "cache_key": "d2ee94f859912436da6efcb8"
+ }
+}

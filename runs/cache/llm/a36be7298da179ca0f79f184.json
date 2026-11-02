@@ -1,0 +1,18 @@
+{
+ "key": "a36be7298da179ca0f79f184",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "to 15 days of unused annual leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay.\n\nANSWER:\nTo encash ",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The answer accurately reflects the instructions provided in the passage, capturing all necessary steps to encash unused leave.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:18Z",
+  "latency_ms": 4610.2,
+  "input_tokens": 325,
+  "output_tokens": 54,
+  "thinking_tokens": 113,
+  "total_tokens": 492,
+  "attempts": 1,
+  "cache_key": "a36be7298da179ca0f79f184"
+ }
+}
