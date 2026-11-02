@@ -33,8 +33,8 @@ def test_demo_runs_are_real_and_share_one_dataset():
 def test_reference_is_the_approved_b_run():
     ref = json.loads((ROOT / "runs" / "reference.json").read_text(encoding="utf-8"))
     assert ref["approval"]["source_run_id"] == run("B-improved")["run_id"]
-    cand = json.loads((ROOT / "release" / "candidate.json").read_text(encoding="utf-8"))
-    assert cand["run_id"] == ref["run_id"]  # default branch must stay green
+    # NOTE: whether release/candidate.json may ship is decided by the release-gate CI job,
+    # not by unit tests — otherwise a bad candidate shows up as "tests failed" instead of "gate failed".
 
 
 def test_gate_decisions_match_the_story():

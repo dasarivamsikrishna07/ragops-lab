@@ -20,3 +20,4 @@ slides/.slidev/
 # build intermediates (regenerable)
 presentation/build/
 docs/pdf/html/
+runs/usage.jsonl
