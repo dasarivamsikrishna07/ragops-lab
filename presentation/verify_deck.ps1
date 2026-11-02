@@ -7,6 +7,7 @@ param([string]$Deck, [string]$PngDir, [string]$Report)
 $ErrorActionPreference = "Stop"
 $Deck = [System.IO.Path]::GetFullPath($Deck)
 New-Item -ItemType Directory -Force $PngDir | Out-Null
+$PngDir = (Resolve-Path $PngDir).Path   # PowerPoint resolves relative paths against its own working dir
 $app = New-Object -ComObject PowerPoint.Application
 $results = @()
 try {
