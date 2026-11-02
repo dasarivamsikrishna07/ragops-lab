@@ -33,6 +33,8 @@ If you see `quota` errors: sidebar → **cached** and say so — recorded respon
 
 ## Pre-session checklist (morning of 3 Nov)
 
+- [ ] `.\.venv\Scripts\python -m ragops.quota` → shows calls used since the last reset (13:30 IST) and ≈ calls left
+
 - [ ] `.\.venv\Scripts\python -m pytest` → all tests pass
 - [ ] `.\.venv\Scripts\python -m ragops.gate --candidate runs\demo\C-costcut.json` → **FAIL**, exit code 1
 - [ ] `.\.venv\Scripts\python -m ragops.ask "What is the emergency battery reserve threshold?" --config B --mode live` → prints a LIVE answer (1 quota call)

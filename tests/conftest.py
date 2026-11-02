@@ -82,3 +82,10 @@ def config_a():
 @pytest.fixture
 def config_b():
     return resolve_config("B")
+
+
+@pytest.fixture(autouse=True)
+def _isolated_usage_log(tmp_path, monkeypatch):
+    """Tests must never write fake API calls into the real quota log (runs/usage.jsonl)."""
+    from ragops import quota
+    monkeypatch.setattr(quota, "USAGE_LOG", tmp_path / "usage.jsonl")

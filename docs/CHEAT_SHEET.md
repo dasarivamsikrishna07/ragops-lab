@@ -32,6 +32,7 @@ INCONCLUSIVE: datasets differ · > 25% calls failed · missing metrics. Exit cod
 
 ## Commands
 ```powershell
+.\.venv\Scripts\python -m ragops.quota                                     # free-tier calls left today
 .\.venv\Scripts\streamlit run app\streamlit_app.py
 .\.venv\Scripts\mlflow ui --backend-store-uri "sqlite:///C:/Users/dasari/Documents/Evaluation and LLMOps/ragops-lab/mlflow.db" --port 5000
 .\.venv\Scripts\python -m ragops.gate --candidate runs\demo\C-costcut.json        # FAIL, exit 1

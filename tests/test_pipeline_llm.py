@@ -167,3 +167,21 @@ def test_cache_files_are_plain_json(tmp_path):
     CachedLLM("live", CountingClient(), cache).generate("s", "u", SETTINGS)
     rec = json.loads(next(cache.root.glob("*.json")).read_text(encoding="utf-8"))
     assert rec["response"]["source"] == "live" and "Genuine API response" in rec["note"]
+
+
+def test_live_calls_are_logged_for_quota_tracking(tmp_path, monkeypatch):
+    from ragops import quota
+    monkeypatch.setattr(quota, "USAGE_LOG", tmp_path / "usage.jsonl")
+    CachedLLM("live", CountingClient(), ResponseCache(tmp_path)).generate("s", "u", SETTINGS)
+    CachedLLM("cached", None, ResponseCache(tmp_path)).generate("s", "u", SETTINGS)  # replay: not logged
+    logged, _, _ = quota.count_since(quota.last_reset())
+    assert logged["gemini-3.5-flash-lite"] == 1
+
+
+def test_quota_reset_is_midnight_pacific():
+    from datetime import datetime, timezone
+    from ragops.quota import last_reset
+    # 2 Nov 2026 10:00 UTC (after US DST ended) -> reset at 08:00 UTC = 13:30 IST
+    assert last_reset(datetime(2026, 11, 2, 10, 0, tzinfo=timezone.utc)) == datetime(2026, 11, 2, 8, 0, tzinfo=timezone.utc)
+    # 27 Oct 2026 (DST) -> reset at 07:00 UTC = 12:30 IST
+    assert last_reset(datetime(2026, 10, 27, 13, 0, tzinfo=timezone.utc)) == datetime(2026, 10, 27, 7, 0, tzinfo=timezone.utc)

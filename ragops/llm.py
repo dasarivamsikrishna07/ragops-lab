@@ -284,6 +284,8 @@ class CachedLLM:
         if self.client is None:
             raise LLMError("missing_credentials", "Live inference unavailable: no GEMINI_API_KEY configured.")
         resp = self.client.generate(system, user, settings, json_schema)
+        from .quota import log_call
+        log_call(settings.model, "generate")
         resp.cache_key = key
         self.cache.put(key, resp, user_preview=user[-300:])
         return resp
@@ -322,6 +324,8 @@ class EmbeddingStore:
             if self.client is None:
                 raise LLMError("missing_credentials", "Embeddings need GEMINI_API_KEY (or recorded embeddings).")
             vecs = self.client.embed([texts[i] for i in missing], task_type, self.model, self.dimensions)
+            from .quota import log_call
+            log_call(self.model, "embed", (len(missing) + 49) // 50)
             self.live_calls += len(missing)
             for i, v in zip(missing, vecs):
                 self._data[keys[i]] = [round(x, 6) for x in v]
