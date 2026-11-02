@@ -1,6 +1,6 @@
-"""Ask ORBIT-7 a single question from the terminal.
+"""Ask the Nimbus HR Assistant a single question from the terminal.
 
-    python -m ragops.ask "How do I eject ORBIT-7's reactor core in an emergency?" --config A
+    python -m ragops.ask "How do I encash my unused leave at the end of the year?" --config A
 """
 from __future__ import annotations
 

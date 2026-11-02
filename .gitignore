@@ -21,3 +21,8 @@ slides/.slidev/
 presentation/build/
 docs/pdf/html/
 runs/usage.jsonl
+
+# web UI
+app/web/node_modules/
+# Office lock files
+~$*

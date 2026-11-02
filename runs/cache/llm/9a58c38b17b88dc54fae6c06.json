@@ -1,0 +1,18 @@
+{
+ "key": "9a58c38b17b88dc54fae6c06",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the\n\n[HR-06 | Laptops and IT Security]\na ",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The provided answer accurately cites the password change frequency stated in the passage HR-06.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:05Z",
+  "latency_ms": 1503.2,
+  "input_tokens": 650,
+  "output_tokens": 55,
+  "thinking_tokens": 112,
+  "total_tokens": 817,
+  "attempts": 1,
+  "cache_key": "9a58c38b17b88dc54fae6c06"
+ }
+}

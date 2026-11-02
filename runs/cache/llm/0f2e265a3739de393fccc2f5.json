@@ -1,0 +1,18 @@
+{
+ "key": "0f2e265a3739de393fccc2f5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "re team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When wor",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but I cannot answer your question because the company policy states that Nimbus does not provide a shuttle bus or any commute transport.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:47Z",
+  "latency_ms": 2629.8,
+  "input_tokens": 553,
+  "output_tokens": 62,
+  "thinking_tokens": null,
+  "total_tokens": 615,
+  "attempts": 1,
+  "cache_key": "0f2e265a3739de393fccc2f5"
+ }
+}

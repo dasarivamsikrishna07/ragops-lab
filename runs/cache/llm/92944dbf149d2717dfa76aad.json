@@ -1,0 +1,18 @@
+{
+ "key": "92944dbf149d2717dfa76aad",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "st be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last working day.\n\nANSWER:\nCo",
+ "response": {
+  "text": "{\"faithfulness\": \"supported\", \"relevance\": \"relevant\", \"unsupported_claims\": [], \"reasoning\": \"The answer directly addresses the question using information found in the first passage, stating both the core hours and the flexibility provided for start times.\"}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:26:04Z",
+  "latency_ms": 65699.4,
+  "input_tokens": 616,
+  "output_tokens": 54,
+  "thinking_tokens": 138,
+  "total_tokens": 808,
+  "attempts": 2,
+  "cache_key": "92944dbf149d2717dfa76aad"
+ }
+}

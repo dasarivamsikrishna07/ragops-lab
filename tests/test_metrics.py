@@ -85,7 +85,7 @@ def test_legacy_value_fails_and_is_attributed():
     assert not s["passed"]
     assert s["legacy_contamination"] == [["20%"]]
     assert s["failure_layer"] == "retrieval+generation"
-    assert "ORBIT-6" in s["failure_reason"]
+    assert "superseded 2025" in s["failure_reason"]
 
 
 def test_abstaining_on_answerable_case_fails():
@@ -140,4 +140,4 @@ def test_false_premise_accepted_fails_with_legacy_procedure():
     s = score_case(FALSE_PREMISE, rec("Insert the key into the RX-EJECT switch and arm it.", True,
                                       retrieved=("APX-5",), citations=("APX-5",)), KNOWN | {"APX-5"}, 3)
     assert not s["passed"] and s["abstention_correct"] is False
-    assert s["failure_reason"].startswith("Answered from a misleading ORBIT-6 passage")
+    assert s["failure_reason"].startswith("Answered from a superseded 2025 policy")

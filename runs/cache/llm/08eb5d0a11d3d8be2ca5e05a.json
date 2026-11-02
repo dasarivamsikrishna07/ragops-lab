@@ -1,0 +1,18 @@
+{
+ "key": "08eb5d0a11d3d8be2ca5e05a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,\n\nANSWER:\nYes, a medical certificate ",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer accurately states that a medical certificate is required for more than 2 consecutive days of sick leave (as per HR-02) and correctly identifies the sum insured as ₹5 lakh per family per year (as per HR-09).\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:30Z",
+  "latency_ms": 9860.7,
+  "input_tokens": 682,
+  "output_tokens": 87,
+  "thinking_tokens": 95,
+  "total_tokens": 864,
+  "attempts": 1,
+  "cache_key": "08eb5d0a11d3d8be2ca5e05a"
+ }
+}

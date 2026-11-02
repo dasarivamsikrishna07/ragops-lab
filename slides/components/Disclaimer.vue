@@ -1,3 +1,3 @@
 <template>
-  <div class="disclaimer">FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. Not real spacecraft operating guidance.</div>
+  <div class="disclaimer">FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. Not real HR, legal or payroll guidance.</div>
 </template>

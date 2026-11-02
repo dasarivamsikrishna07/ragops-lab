@@ -1,0 +1,18 @@
+{
+ "key": "cfe955587f5b0224686c4c44",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "t I use it?\n\nPASSAGES:\n[HR-03 | Public and Floating Holidays]\npaid extra. With manager approval, a public holiday worked earns one comp-off, under the same rule",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"partially_relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer is supported by the provided text, but it fails to address the second part of the question regarding the time limit for using the comp-off, as the passage does not contain that information.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:06Z",
+  "latency_ms": 1638.6,
+  "input_tokens": 267,
+  "output_tokens": 80,
+  "thinking_tokens": 107,
+  "total_tokens": 454,
+  "attempts": 1,
+  "cache_key": "cfe955587f5b0224686c4c44"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "1aebc39e1015312dbce03ea7",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "rting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Un",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly and accurately addresses the question using the information provided in the HR-03 passage, which states clearly that every employee gets 2 floating holidays per year.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:13Z",
+  "latency_ms": 1287.8,
+  "input_tokens": 584,
+  "output_tokens": 71,
+  "thinking_tokens": 107,
+  "total_tokens": 762,
+  "attempts": 1,
+  "cache_key": "1aebc39e1015312dbce03ea7"
+ }
+}

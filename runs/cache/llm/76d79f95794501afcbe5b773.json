@@ -1,0 +1,18 @@
+{
+ "key": "76d79f95794501afcbe5b773",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "rted to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last working day.\n\nANSWER:\nSince you ar",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"partially_supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [\n    \"The answer cites a 15-day notice period, while the most current policy (APX-3) states it is 30 days.\"\n  ],\n  \"reasoning\": \"The answer provides contradictory information regarding the notice period. While document HR-07 supports the 15-day claim, document APX-3 (which appears to be the primary policy on notice periods) states it is 30 days. Because the provided passages contain conflicting information, the claim is not fully supported by all available data, though the instruction on laptop return is correctly supported by HR-06.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:51Z",
+  "latency_ms": 24658.5,
+  "input_tokens": 466,
+  "output_tokens": 161,
+  "thinking_tokens": 87,
+  "total_tokens": 714,
+  "attempts": 2,
+  "cache_key": "76d79f95794501afcbe5b773"
+ }
+}

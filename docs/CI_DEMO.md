@@ -1,6 +1,6 @@
 # CI demo — a real GitHub Actions run that goes red
 
-> FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. This material is not real spacecraft operating guidance.
+> FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. This is not real HR, legal or payroll guidance.
 
 The workflow [`.github/workflows/release-gate.yml`](../.github/workflows/release-gate.yml) runs on every
 push and pull request, and on demand:
@@ -19,20 +19,23 @@ That is a deliberate design choice: the CI job verifies the *decision*, the loca
 
 | File | Content |
 |---|---|
-| `runs/reference.json` | the approved B run (real, live) |
+| `runs/reference.json` | the approved B run `B-improved-20261102-202659` (real; 28/28) |
 | `release/candidate.json` | the currently released candidate = the approved B run → **PASS** |
-| `runs/demo/C-costcut.json` | the real C run → gates to **FAIL** |
-| `runs/demo/C-costcut-quota-exhausted.json` | the real C run that hit the free-tier quota → **INCONCLUSIVE** |
+| `runs/demo/C-costcut.json` | the real C run `C-costcut-20261102-202922` (20/28) → gates to **FAIL** |
+| `runs/demo/C-costcut-quota-exhausted.json` | the real C run `C-costcut-20261102-202747` that hit the free-tier per-minute limit (21 of 28 cases errored) → **INCONCLUSIVE** |
 
 Regenerate all of these from real runs with `python scripts/prepare_demo_artifacts.py`.
 
-## Already set up (2 Nov 2026) — verified in real GitHub Actions
+## Already set up — verified in real GitHub Actions
 
 - Repository (private): https://github.com/dasarivamsikrishna07/ragops-lab
 - `main`: **Unit tests ✅ · Release gate ✅ PASS**
 - Pull request **#1 "Reduce LLM spend"** (branch `teammate/cost-cut`, which sets
   `release/candidate.json` = the real C run): https://github.com/dasarivamsikrishna07/ragops-lab/pull/1
-  → **Unit tests ✅ · Release gate ❌ FAIL** (exit code 1; abstention, ORBIT-6 traps, correctness drop, recall drop)
+  → **Unit tests ✅ · Release gate ❌ FAIL** (exit code 1; outdated-policy traps X01/X04, correctness drop 33.3 pp, recall drop 37.0 pp)
+
+Because the example domain moved to the Nimbus HR handbook, push the regenerated run files to `main` and to
+`teammate/cost-cut` before the session and check that the latest PR run shows the outdated-policy rule failing.
 
 ## Option 1 — show the pull request (most realistic)
 
@@ -64,7 +67,11 @@ Run it again with `runs/demo/B-improved.json` to show a green run for contrast.
 
 - *Unit tests* job: green (the code is fine).
 - *Release gate* job: red, with `RELEASE GATE: FAIL` in the log and a table in the run summary naming
-  the failed rules and case IDs (verify the exact rules on the day from `runs/demo/gate-C-costcut.json`).
+  the failed rules and case IDs: **All outdated-policy traps pass** (X01 answered the 2025 value "18 days",
+  X04 "90 days"), **Correctness drop** (100.0% → 66.7%) and **Recall@k drop** (100.0% → 63.0%).
+  Abstention (92.9%) and error rate (0%) pass. Source: `runs/demo/gate-C-costcut.json`.
+- Talking point: C is cheaper (197 vs 820 input tokens per case) and its Precision@k even *rose* (38.3% → 73.9%) —
+  the gate still blocks it, because with top-1 the 2025 appendix section was often the only thing the model saw.
 
 ## Troubleshooting
 

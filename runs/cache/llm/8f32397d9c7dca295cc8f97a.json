@@ -1,0 +1,18 @@
+{
+ "key": "8f32397d9c7dca295cc8f97a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "m the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must be onlin",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The passage explicitly states that a lost or stolen laptop must be reported within 24 hours, which matches the answer provided.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:20Z",
+  "latency_ms": 4269.3,
+  "input_tokens": 596,
+  "output_tokens": 62,
+  "thinking_tokens": 116,
+  "total_tokens": 774,
+  "attempts": 4,
+  "cache_key": "8f32397d9c7dca295cc8f97a"
+ }
+}

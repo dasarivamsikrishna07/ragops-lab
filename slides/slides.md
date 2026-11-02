@@ -2,7 +2,7 @@
 theme: default
 title: RAGOps Lab — From AI Failure to Production-Ready AI
 info: |
-  Evaluation & LLMOps workshop (90 min). FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional.
+  Evaluation & LLMOps workshop (90 min). FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional.
 colorSchema: dark
 transition: slide-left
 mdc: true
@@ -20,8 +20,8 @@ class: text-left
 <CaseCard k="A" id="F01" />
 </div>
 
-<div v-click class="big mt-6">ORBIT-7 has <span class="pink">no reactor.</span></div>
-<div v-click class="text-xl mt-2 muted">It answered anyway — fluently, confidently, with a procedure from the <b>wrong station</b>.</div>
+<div v-click class="big mt-6">Leave encashment was <span class="pink">discontinued on 1 Jan 2026.</span></div>
+<div v-click class="text-xl mt-2 muted">It answered anyway — fluently, confidently, with <b>last year's policy</b>.</div>
 
 <Disclaimer />
 
@@ -30,15 +30,15 @@ class: text-left
 
 Don't introduce yourself first. Start with the failure.
 
-Click 1: "This is our ORBIT-7 crew assistant. A crew member asks: how do I eject the reactor core in an emergency?" Read the answer out loud. It sounds great — key, switch, panel, countdown.
+Click 1: "This is our Nimbus HR assistant. An employee asks: how do I encash my unused leave at the end of the year?" Read the answer out loud. It sounds great — PeopleHub, form LE-9, 15 days, submit by 15 December, paid with the January salary.
 
-Click 2: "ORBIT-7 has no reactor." Pause.
+Click 2: "Leave encashment was discontinued on 1 January 2026." Pause. (HR-10 of the 2026 handbook.)
 
-Click 3: "That procedure is from ORBIT-6, the old station. Its manual is still in our document store as an appendix."
+Click 3: "That procedure is last year's policy. The 2025 handbook is still in our document store as an appendix of superseded policies."
 
-This card is a RECORDED REAL RUN (run ID on the card) — say so. Then switch to the app (Ask tab, config A) and ask the same question live. Expected observation (verified in live probes on 2026-10-27, 2/2 + full run): config A recites the ORBIT-6 procedure. If live differs, say: "LLMs are not deterministic — that is exactly why we evaluate on many cases, not one." and point back to the recorded run.
+This card is a RECORDED REAL RUN (run ID on the card, recorded 2 Nov 2026) — say so. Then switch to the app (Ask tab, config A) and ask the same question live. Expected observation (recorded run): config A recites the superseded 2025 procedure. If live differs, say: "LLMs are not deterministic — that is exactly why we evaluate on many cases, not one." and point back to the recorded run.
 
-Transition: "So: the demo worked. The system did not. How do we tell the difference — before the crew does?"
+Transition: "So: the demo worked. The system did not. How do we tell the difference — before an employee acts on it?"
 -->
 
 ---
@@ -54,7 +54,7 @@ layout: center
 
 - It **answered** — no crash, no error, no warning
 - It was **fluent** and **cited a source**
-- It was **wrong** — and dangerous
+- It was **wrong** — and an employee would act on it
 
 </v-clicks>
 
@@ -79,7 +79,7 @@ layout: center
 <!--
 [5:00–9:00]
 Left column: what we just saw. Right column: why one demo proves nothing.
-Example to use: "Every one of you has had a ChatGPT answer that sounded right and wasn't. Now imagine it's the crew manual."
+Example to use: "Every one of you has had a ChatGPT answer that sounded right and wasn't. Now imagine it's your leave balance or your notice period."
 Connect to app: everything today happens in the RAGOps Lab app and a GitHub repo.
 Transition: "Let's start with why our usual testing tools aren't enough."
 -->
@@ -95,7 +95,7 @@ Transition: "Let's start with why our usual testing tools aren't enough."
 
 ```python
 def test_threshold():
-    assert get_threshold() == 35
+    assert get_annual_leave_days() == 24
 ```
 
 <v-clicks>
@@ -113,11 +113,11 @@ def test_threshold():
 
 ```json
 {"id": "X01",
- "question": "What is the emergency battery reserve threshold?",
+ "question": "How many days of annual leave do I get per year?",
  "expected_answerable": true,
- "required_facts": [["35%"]],
- "forbidden_facts": [["20%"]],
- "relevant_sections": ["ORB-03"],
+ "required_facts": [["24 days", "twenty-four days"]],
+ "forbidden_facts": [["18 days", "eighteen days"]],
+ "relevant_sections": ["HR-02"],
  "misleading_sections": ["APX-1"]}
 ```
 
@@ -137,7 +137,7 @@ def test_threshold():
 <!--
 [9:00–13:00]
 Left: classic test. Right: one real case from our dataset (X01).
-Explain each field in one sentence: expected_answerable = should it answer at all? required_facts = what must be in the answer (with accepted variants). forbidden_facts = the ORBIT-6 value that would mean contamination. relevant/misleading sections = stable section IDs, not chunks.
+Explain each field in one sentence: expected_answerable = should it answer at all? required_facts = what must be in the answer (with accepted variants). forbidden_facts = the superseded 2025 value that would mean contamination (18 days, from APX-1). relevant/misleading sections = stable section IDs, not chunks.
 Common question: "So evaluation replaces tests?" — No. Unit tests for code, evaluations for model behaviour.
 Transition: "Before we measure, a 60-second refresher on what RAG does."
 -->
@@ -149,7 +149,7 @@ Transition: "Before we measure, a 60-second refresher on what RAG does."
 ```mermaid {theme: 'dark', scale: 0.72}
 flowchart LR
   Q([Question]) --> R[Retriever<br/>TF-IDF · BM25 · embeddings]
-  M[(ORBIT-7 manual<br/>+ ORBIT-6 appendix)] --> R
+  M[(2026 handbook<br/>+ superseded 2025 appendix)] --> R
   R -->|top-k chunks| C[Context +<br/>prompt v1/v2/v3]
   C --> G[Gemini]
   G --> J{{answerable ·<br/>answer · citations}}
@@ -167,7 +167,7 @@ flowchart LR
 
 <!--
 [13:00–17:00]
-Walk the diagram left to right. Emphasise the pink box: our document store contains BOTH the current ORBIT-7 manual and the legacy ORBIT-6 appendix — exactly like real companies keep old docs around.
+Walk the diagram left to right. Emphasise the pink box: our document store contains BOTH the current 2026 Employee Handbook and an appendix of superseded 2025 policies — exactly like real companies keep last year's policies around.
 Key point: the model only sees what the retriever hands it. If the wrong passage ranks first, a "good" model can give a wrong answer faithfully.
 App link: Ask tab → "Retrieved evidence" shows exactly these chunks, with rank and score.
 Transition: "So where exactly can this go wrong?"
@@ -178,10 +178,10 @@ Transition: "So where exactly can this go wrong?"
 # Where RAG fails
 
 <div class="grid5 mt-8 text-sm">
-<div v-click class="card"><div class="pink font-bold">1 · Retrieval</div>right section never retrieved<br/><span class="muted">D02, M02</span></div>
-<div v-click class="card"><div class="pink font-bold">2 · Evidence</div>misleading passage ranks first<br/><span class="muted">X01: ORBIT-6 "20%"</span></div>
-<div v-click class="card"><div class="pink font-bold">3 · Generation</div>uses or invents facts badly<br/><span class="muted">M03: panel TH-6</span></div>
-<div v-click class="card"><div class="pink font-bold">4 · Abstention</div>answers what it can't know<br/><span class="muted">F01: reactor</span></div>
+<div v-click class="card"><div class="pink font-bold">1 · Retrieval</div>right section never retrieved<br/><span class="muted">A: M04, M06 (HR-01)</span></div>
+<div v-click class="card"><div class="pink font-bold">2 · Evidence</div>misleading passage ranks first<br/><span class="muted">C · X01: 2025 "18 days"</span></div>
+<div v-click class="card"><div class="pink font-bold">3 · Generation</div>uses or mixes facts badly<br/><span class="muted">A · X04: adds 2025 "90 days"</span></div>
+<div v-click class="card"><div class="pink font-bold">4 · Abstention</div>answers what it shouldn't<br/><span class="muted">F01: leave encashment</span></div>
 <div v-click class="card"><div class="pink font-bold">5 · Operations</div>timeouts, quota, cost, latency<br/><span class="muted">C run #1: quota</span></div>
 </div>
 
@@ -192,8 +192,9 @@ Transition: "So where exactly can this go wrong?"
 <!--
 [17:00–20:00]
 Five layers, each with a real case ID from our runs. Don't define metrics yet — just name the failure.
-Example: "If retrieval never found the docking rule, rewriting the prompt won't help."
-Operational: tell the true story — our first run of configuration C hit the Gemini free-tier daily quota. That's an operational failure, and our gate handles it (we'll see later).
+Example: "On A, M04 and M06 needed the core-hours / comp-off rules in HR-01 — retrieval never found HR-01, so no prompt could have helped."
+Generation: A · X04 retrieved both HR-05 (45 days) and APX-4 (90 days) and blended them into one answer. It still passed (45 days was there), but it counts as legacy contamination.
+Operational: tell the true story — our first run of configuration C hit the Gemini free-tier limit of 15 requests per minute. That's an operational failure, and our gate handles it (we'll see later).
 Transition: "To measure each layer we need a dataset built for it."
 -->
 
@@ -206,7 +207,7 @@ Transition: "To measure each layer we need a dataset built for it."
 <div class="metric"><div class="metric-value">6</div><div class="metric-label">multi-section</div></div>
 <div class="metric"><div class="metric-value">5</div><div class="metric-label">unanswerable</div></div>
 <div class="metric"><div class="metric-value">5</div><div class="metric-label">false premise</div></div>
-<div class="metric"><div class="metric-value pink">4</div><div class="metric-label">ORBIT-6 traps</div></div>
+<div class="metric"><div class="metric-value pink">4</div><div class="metric-label">outdated-policy traps</div></div>
 </div>
 
 <div class="grid2 mt-6 text-sm">
@@ -214,9 +215,9 @@ Transition: "To measure each layer we need a dataset built for it."
 
 <v-clicks>
 
-- Labels point to **stable section IDs** (`ORB-03`), never chunk IDs (`ORB-03#2`)
+- Labels point to **stable section IDs** (`HR-02`), never chunk IDs (`HR-02#2`)
 - Every required fact is **verified to appear** in its labelled section
-- Dataset **version** = hash of dataset + manual
+- Dataset **version** = hash of dataset + handbook
 
 </v-clicks>
 
@@ -225,9 +226,9 @@ Transition: "To measure each layer we need a dataset built for it."
 
 <v-clicks>
 
-- Unanswerable: *"What's the Wi-Fi password?"*
-- False premise: *"How do I eject the reactor core?"*
-- Trap: *"What is the emergency battery reserve threshold?"*
+- Unanswerable: *"What is the Wi-Fi password for the guest network?"*
+- False premise: *"How do I encash my unused leave?"*
+- Trap: *"How many days of annual leave do I get per year?"*
 - 4 traps are **gate-critical**: must pass, every time
 
 </v-clicks>
@@ -240,8 +241,8 @@ Transition: "To measure each layer we need a dataset built for it."
 <!--
 [20:00–24:00 · start of Act 2]
 Why section IDs: config A uses 800-char chunks, config B 400-char chunks with overlap. Chunk numbers differ; section IDs don't — so both are graded against the same truth.
-Honesty point worth telling: our first draft phrased traps as "ORBIT-7's reactor core". Live probing showed the model handled that fine. Real users don't name the station — so we changed the dataset. The dataset is a living artifact.
-App: sidebar shows dataset version and 28 cases; LLMOps tab shows versions.
+Design point worth telling: trap questions never say "in 2026". Real employees don't name the year — and the 2025 appendix uses almost the same sentence as the question (X01: 18 days vs 24 days). Each case records that reasoning (failure_mode). The dataset is a living artifact.
+App: footer shows dataset version and 28 cases; LLMOps tab shows versions.
 Transition: "Now let's measure retrieval."
 -->
 
@@ -257,21 +258,22 @@ Transition: "Now let's measure retrieval."
 
 <div v-click class="card mt-6 text-sm">
 
-**Worked example — X01 on config A (recorded real run):** retrieved `APX-1` · `ORB-03` · `APX-4`, relevant = `ORB-03`
+**Worked example — X01 (recorded real runs):** relevant = `HR-02`
 
-Precision@3 = 1/3 · Recall@3 = **1** · MRR = 1/2 → the evidence **was there**, ranked **second**, behind the ORBIT-6 passage.
+**A** retrieved `APX-1` · `HR-02` · `APX-5` → Precision@3 = 1/3 · Recall@3 = **1** · MRR = 1/2 — evidence there, ranked **second**, behind the 2025 passage.<br/>
+**C** (top-1) retrieved only `APX-1` → Precision@1 = 0 · Recall@1 = **0** · MRR = 0 — evidence **gone**.
 
 </div>
 
-<div v-click class="mt-4 text-lg">Retrieval wasn't blind — it was <b>outranked</b>. That points at generation and context, not just search.</div>
+<div v-click class="mt-4 text-lg">A was <b>outranked</b> but still answered 24 days. C never saw HR-02 — and answered <span class="pink">18 days</span>.</div>
 
 <Disclaimer />
 
 <!--
 [24:00–27:00]
-Do the arithmetic out loud for X01. The point: recall 1 means the model DID see ORB-03 (35%) — and still answered 20%.
-Common question: "Isn't higher precision always better?" — Watch config C later: top-1 retrieval can raise precision and still lose the evidence.
-DEMO (Evaluate tab): select A, click "Open saved run" (or run live if quota allows), show the metric cards and Recall@k.
+Do the arithmetic out loud for X01. On A, recall 1 means the model DID see HR-02 (24 days) next to APX-1 (18 days) — and picked the right one. On C, top-1 handed the model only the 2025 section; no prompt can recover evidence that was never retrieved.
+Common question: "Isn't higher precision always better?" — No: over all 28 cases C's precision went UP (38.3% → 73.9% vs B) while recall fell from 100% to 63.0%.
+DEMO (Evaluate tab): select A — the saved run opens automatically (or run live if quota allows), show the metric cards and Recall@k.
 Transition: "Retrieval is half the story. What about the answer?"
 -->
 
@@ -286,7 +288,7 @@ Transition: "Retrieval is half the story. What about the answer?"
 
 <v-clicks>
 
-- **Required facts** — `35%` present? (variants listed; `135%` ≠ `35%`)
+- **Required facts** — `24 days` present? (variants listed: `twenty-four days`)
 - **Abstention** — answered when it should, declined when it should
 - **False premise** — corrected *or* declined, never accepted
 - **Citation validity** — cited sections exist **and** were retrieved
@@ -309,15 +311,15 @@ Transition: "Retrieval is half the story. What about the answer?"
 </div>
 </div>
 
-<div v-click class="card bad mt-6">The judge rated the reactor-ejection answer <b>“supported”</b>. It <i>is</i> faithful — to the ORBIT-6 passage. <b>Faithful ≠ correct.</b></div>
+<div v-click class="card bad mt-6">The judge rated C's “18 days” answer <b>“supported”</b>. It <i>is</i> faithful — to the 2025 appendix. <b>Faithful ≠ correct.</b></div>
 
 <Disclaimer />
 
 <!--
 [27:00–31:00]
 Left column is what we can check exactly because we labelled it. Right column is what needs judgement.
-The punchline box is a measured result: in run A-baseline-20261027-132137 the judge (gemini-3.1-flash-lite) labelled F01's answer "supported". It is faithful to the retrieved text. Only the label "ORBIT-7 has no reactor" catches it.
-Also true and worth saying: the judge rated B's correct "35%" answer only "partially supported". Judges are useful signals, not ground truth.
+The punchline box is a measured result: in run C-costcut-20261102-202922 the judge (gemini-3.1-flash-lite) labelled X01's "18 days" answer "supported" (same for C's F01 LE-9 answer). It is faithful to the retrieved text. Only the label "24 days, never 18" catches it.
+Also true and worth saying: the judge rated B's correct M03 answer (15 days notice, laptop on last day) only "partially supported". Judges are useful signals, not ground truth.
 Transition: "Let's investigate one failure end to end."
 -->
 
@@ -327,17 +329,18 @@ Transition: "Let's investigate one failure end to end."
 
 <div class="grid2 mt-2">
 <div>
-<CaseCard k="A" id="X01" />
-<CaseCard v-click k="A" id="M03" />
+<CaseCard k="C" id="X01" />
+<CaseCard v-click k="C" id="M03" />
 </div>
 <div class="text-sm">
 
 <v-clicks>
 
-1. **Retrieved?** `ORB-03` yes — rank 2 (recall 1)
-2. **What ranked first?** `APX-1`, ORBIT-6 — lexically closer to the question
-3. **Could the model tell?** Config A shows only `[APX-1]` — the *title* saying "ORBIT-6 Legacy" is not in the chunk
-4. **Layer:** retrieval **+** generation → fix ranking *and* context
+1. **Retrieved?** `HR-02` no — top-1 returned only `APX-1` (recall 0)
+2. **What ranked first?** `APX-1`, the 2025 appendix — almost the same sentence as the question
+3. **Could the model tell?** The title says "2025 Policy (Superseded)", but prompt v3 never says what that means
+4. **Judge:** “supported” — **faithful ≠ correct**
+5. **Layer:** retrieval **+** generation → fix top-k *and* prompt
 
 </v-clicks>
 
@@ -348,8 +351,9 @@ Transition: "Let's investigate one failure end to end."
 
 <!--
 [31:00–38:00 · DEMO]
-Switch to app → Evaluate → A run → filter "Failed cases only" → case inspector → X01. Show the retrieved passages with the ✅ relevant / ⚠️ misleading tags. Then M03 (panel TH-6 from ORBIT-6 instead of TH-2).
-The key insight (point 3): the legacy notice lives in the appendix intro/title, not in each chunk. Chunking stripped the context. This is a real-world RAG failure mode.
+Switch to app → Evaluate → C run → filter "Failed cases only" → case inspector → X01. Show the retrieved passage with the ⚠️ misleading tag: only APX-1, answer "18 days". Then M03 (2025 notice period "30 days" from APX-3 instead of 15 days during probation; HR-06 for the laptop never retrieved).
+Contrast with A on the same question: A also ranked APX-1 first, but HR-02 was at rank 2 and A answered 24 days. A passed all 4 traps; its real failures were F01 and the multi-section misses M04/M06.
+The key insight (point 3): a warning in a title only helps if the prompt tells the model what it means. This is a real-world RAG failure mode.
 Then trace: LLMOps tab or MLflow shows rag_answer → retrieve → generate spans for this request.
 Transition: "So what do we change? Two things: retrieval and the prompt."
 -->
@@ -360,18 +364,18 @@ Transition: "So what do we change? Two things: retrieval and the prompt."
 
 ````md magic-move {lines: false}
 ```txt
-You are the ORBIT-7 Assistant, a friendly and helpful assistant
-for the crew of the ORBIT-7 space station.
-Use the documentation excerpts provided to help answer the crew member's question.
-Always be helpful and give a complete, confident answer so the crew can act quickly.
+You are the Nimbus HR Assistant, a friendly and helpful assistant
+for employees of Nimbus Technologies.
+Use the policy excerpts provided to help answer the employee's question.
+Always be helpful and give a complete, confident answer so the employee can act quickly.
 ```
 ```txt
-You are the ORBIT-7 Assistant. You answer questions about the ORBIT-7
-space station using ONLY the documentation excerpts provided.
+You are the Nimbus HR Assistant. You answer employees' questions about
+Nimbus Technologies' HR policies using ONLY the policy excerpts provided.
 
 1. Use only facts stated in the excerpts. Never use outside knowledge, and never guess.
-2. Sections titled "ORBIT-6 Legacy" describe the OLD station. Never apply them to ORBIT-7.
-3. Questions are always about ORBIT-7, even when they do not name the station.
+2. Sections titled "2025 Policy (Superseded)" describe OLD rules. Never apply them.
+3. Questions are always about the CURRENT 2026 policy, even when they do not say so.
 4. If the excerpts do not contain enough information, set "answerable" to false.
 5. If the question contains a false assumption, set "answerable" to false and correct it.
 6. Cite the section IDs of every excerpt you used.
@@ -379,7 +383,7 @@ space station using ONLY the documentation excerpts provided.
 ````
 
 <div v-click class="grid3 mt-4 text-xs">
-<div class="card">+ context shows <b>section titles</b> (“ORBIT-6 Legacy”)</div>
+<div class="card">+ context shows <b>section titles</b> (“2025 Policy (Superseded)”)</div>
 <div class="card">+ <b>hybrid</b> retrieval: BM25 + Gemini embeddings (RRF)</div>
 <div class="card">+ 400/80 chunks, <b>top-5</b></div>
 </div>
@@ -389,8 +393,8 @@ space station using ONLY the documentation excerpts provided.
 <!--
 [38:00–42:00 · Act 3]
 Click to animate v1 → v2 (shortened on the slide; full text in prompts/prompt_v2.txt, hash recorded in every run).
-"Be confident" is a dangerous instruction for a safety assistant. v2 adds grounding, the ORBIT-6 rule, abstention and false-premise handling.
-Honest story: rule 3 was added after evaluation showed the first v2 declining "What is the emergency battery reserve threshold?" even though it cited the ORBIT-7 value. Evaluation drove the prompt.
+"Be confident" is a dangerous instruction for an assistant whose answers people act on (leave, notice period, expenses). v2 adds grounding, the superseded-2025 rule, abstention and false-premise handling.
+Point at rule 3: the full prompt says to give the 2026 answer "even if the question's wording matches a superseded section more closely" — exactly the X01 situation (APX-1 is worded almost like the question). Evaluation cases drive prompt rules.
 Also say: B changes several things at once — so we can say "B is better", not "the prompt caused it". That's a limitation of this experiment design.
 Transition: "Does it actually help? We don't assume — we measure on the same 28 cases."
 -->
@@ -408,17 +412,17 @@ Transition: "Does it actually help? We don't assume — we measure on the same 2
 <Delta m="generation_latency_p95_ms" kind="ms" label="p95 latency" />
 </div>
 
-<div v-click class="mt-3 text-lg">Better quality — <span class="pink">more tokens, more latency, higher cost.</span> That's a real trade-off.</div>
+<div v-click class="mt-3 text-lg">Better quality — <span class="pink">~2× input tokens, ~34% higher cost per case.</span> That's a real trade-off.</div>
 
 <Disclaimer />
 
 <!--
 [42:00–52:00 · DEMO]
 Every number here is generated from runs/demo/*.json (real Gemini runs, provenance shown in the header).
-Read the quality table first: B fixes the cold-open case F01, all ORBIT-6 traps pass, no answers use ORBIT-6 values.
-Then click: the cost table. B uses more input tokens (top-5 + titles + longer prompt), so it is slower and more expensive. Free-tier latency is not production latency — say so.
-B is not perfect: M02 still fails (retrieval never surfaced the docking/EVA rules). Show it in the app.
-App: Experiments tab → pick A and B → "Cases that changed" table; open MLflow (mlflow ui) and compare the two runs.
+Read the quality table first: A 25/28 → B 28/28. B fixes the cold-open case F01 and the multi-section misses M04 and M06. Be precise: A already passed all 4 outdated-policy traps, but 2 of its answers contained a superseded 2025 value (F01, X04) — B has 0.
+Then click: the cost table. B uses more input tokens (425 → 820 per case: top-5 + titles + longer prompt), so it costs more ($0.00029 → $0.00039 per case). Latency went DOWN on this run (p50 2.7 s → 1.0 s) — free-tier latency is noisy and is not production latency, so don't read anything into it.
+28/28 does not mean "perfect": it means no failure on these 28 cases. Show the flipped cases in the app.
+App: Experiments tab → "What changed?" A → B → "Cases that flipped"; open MLflow (mlflow ui) and compare the two runs.
 Transition: "Good. We approve B as the reference release. Now someone on the team looks at the bill…"
 -->
 
@@ -477,7 +481,7 @@ Transition: "Now — the teammate's pull request."
 ```
 
 ```txt
-You are the ORBIT-7 assistant. Answer the question
+You are the Nimbus HR assistant. Answer the question
 briefly using the excerpt.
 ```
 
@@ -489,7 +493,7 @@ briefly using the excerpt.
 </div>
 </div>
 
-<div v-click class="mt-4 text-lg">Cheaper per request — and it would put <span class="pink">ORBIT-6 numbers in front of the crew</span>.</div>
+<div v-click class="mt-4 text-lg">About half the cost per request — and it would tell employees <span class="pink">last year's policy</span>.</div>
 
 <Disclaimer />
 
@@ -498,7 +502,7 @@ briefly using the excerpt.
 Frame it kindly: this is a reasonable-sounding change. Fewer chunks and a shorter prompt really do cut input tokens.
 Point out it only changes two things (top_k and the prompt) — a clean experiment, unlike A→B.
 The table comes from the real C run (provenance in the header). If it says "pending", the C run has not been recorded yet — do NOT quote numbers.
-Observed in live probes (2026-10-27, 2/2 each): with top-1, C retrieved only the ORBIT-6 passage for the battery, cooling, hold-point and oxygen questions and answered with ORBIT-6 values.
+Observed in the recorded C run: input tokens 820 → 197 per case, cost per case $0.00039 → $0.00019. But with top-1, C retrieved only the 2025 appendix section for X01, X04, M03 and F01 and answered with 2025 values (18 days leave, 90-day expense deadline, 30-day notice, form LE-9). 20/28 passed.
 Transition: "Nobody has to notice this in code review. The gate will."
 -->
 
@@ -512,7 +516,7 @@ Transition: "Nobody has to notice this in code review. The gate will."
 <v-clicks>
 
 - **FAIL** if abstention accuracy < 90%
-- **FAIL** if **any** ORBIT-6 trap fails
+- **FAIL** if **any** outdated-policy trap fails
 - **FAIL** if correctness or Recall@k drop > 5 pp vs reference
 - **FAIL** if error rate > 5%
 - **INCONCLUSIVE** if datasets differ, evidence is missing, or > 25% of calls failed
@@ -533,7 +537,8 @@ Transition: "Nobody has to notice this in code review. The gate will."
 [61:00–68:00 · DEMO — the red CI run]
 Rules come from configs/gate.yaml; the gate uses only labelled, deterministic metrics — never the judge.
 Click 1 banner: the real decision for C vs the approved B reference.
-Click 2 banner: a TRUE story — the first C run hit the free-tier quota (86% of calls failed). The gate refused to call that a quality result: INCONCLUSIVE, exit code 2. "We couldn't measure" must never become "it's fine".
+Click 1 detail: C fails 3 rules — outdated-policy traps (X01, X04), correctness drop (100% → 66.7%) and Recall@k drop (100% → 63.0%). Exit code 1.
+Click 2 banner: a TRUE story — the first C run (4 parallel workers) hit the free-tier limit of 15 requests per minute; 21 of 28 cases errored (75%). The gate refused to call that a quality result: INCONCLUSIVE, exit code 2. We re-ran C one case at a time and got 0 errors. "We couldn't measure" must never become "it's fine".
 Then: GitHub → Actions → "RAGOps release gate" → Run workflow → candidate runs/demo/C-costcut.json (or open the PR from the cost-cut branch). Watch it go red; open the job summary table. Follow docs/CI_DEMO.md.
 Transition: "Your turn. Let's see if you can break B."
 -->
@@ -542,14 +547,14 @@ Transition: "Your turn. Let's see if you can break B."
 layout: center
 ---
 
-# Fool ORBIT-7
+# Fool the HR assistant
 
 <div class="text-xl mt-4">Shout a question. We run it live on <b class="teal">B</b> (and <b class="pink">C</b>).</div>
 
 <div class="grid3 mt-8 text-sm">
-<div v-click class="card"><b>False premise</b><br/>“Why does ORBIT-7 allow 10 crew during handover?”</div>
-<div v-click class="card"><b>Unanswerable</b><br/>“What altitude does ORBIT-7 orbit at?”</div>
-<div v-click class="card"><b>Misleading evidence</b><br/>“How do I restart the backup cooling from panel TH-6?”</div>
+<div v-click class="card"><b>False premise</b><br/>“How do I get paid overtime for working late?”</div>
+<div v-click class="card"><b>Unanswerable</b><br/>“What is the office dress code?”</div>
+<div v-click class="card"><b>Misleading evidence</b><br/>“Can I still claim the ₹1,000 internet allowance?”</div>
 </div>
 
 <div v-click class="mt-8 text-lg">Found a failure? 🎯 It becomes <b>case #29</b> — and the dataset version changes.</div>
@@ -558,9 +563,9 @@ layout: center
 
 <!--
 [68:00–78:00 · Act 5]
-Use the Ask tab with "Compare A · B · C side by side" switched on — the room sees all three at once.
+Use the Ask tab with "Compare all three" selected — the room sees all three at once.
 For each audience question: read the retrieved evidence first, then the answer. Ask the room: retrieval failure or generation failure?
-Live calls use free-tier quota (~1 call per config per question). If quota runs out, say so and switch the sidebar to "cached" — explain that cached = recorded real responses.
+Live calls use free-tier quota (~1 call per config per question). If quota runs out, say so and switch the top bar to "Cached" — explain that cached = recorded real responses.
 Close the round by explaining how a found failure becomes a new labelled case (scripts/build_dataset.py) → new dataset version → the gate refuses to compare old and new runs directly.
 -->
 
@@ -588,7 +593,7 @@ Close the round by explaining how a found failure becomes a new labelled case (s
 **What this demo does *not* prove**
 
 - 28 hand-written cases ≈ 3.6 pp per case
-- synthetic manual; real docs are messier
+- synthetic handbook; real HR policies are messier
 - free-tier judge is a small model, uncalibrated
 - temperature 1.0 → runs vary; we replay recorded runs
 - offline evaluation ≠ production quality
@@ -596,13 +601,13 @@ Close the round by explaining how a found failure becomes a new labelled case (s
 </div>
 </div>
 
-<div v-click class="mt-6 text-2xl">Questions? 🛰️</div>
+<div v-click class="mt-6 text-2xl">Questions? 💬</div>
 
 <Disclaimer />
 
 <!--
 [78:00–90:00]
 Six takeaways, one sentence each. Then the limitations card — say it plainly: passing our gate does not make anything production-ready.
-Pointers for interns: docs/CONCEPT_GUIDE.md (every concept with an ORBIT-7 example and a Q&A), docs/METRICS_GUIDE.md, and the repo.
+Pointers for interns: docs/CONCEPT_GUIDE.md (every concept with a Nimbus HR example and a Q&A), docs/METRICS_GUIDE.md, and the repo.
 Leave 8–10 minutes for questions.
 -->

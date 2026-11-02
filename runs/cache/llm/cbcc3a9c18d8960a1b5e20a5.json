@@ -1,0 +1,18 @@
+{
+ "key": "cbcc3a9c18d8960a1b5e20a5",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "1 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are no",
+ "response": {
+  "text": "{\n\"faithfulness\": \"supported\",\n\"relevance\": \"relevant\",\n\"unsupported_claims\": [],\n\"reasoning\": \"The answer directly uses the information provided in HR-10, which explicitly states that interns are restricted to at most 1 day of remote work per week and are not eligible for the internet allowance.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:23Z",
+  "latency_ms": 6548.2,
+  "input_tokens": 598,
+  "output_tokens": 73,
+  "thinking_tokens": 102,
+  "total_tokens": 773,
+  "attempts": 1,
+  "cache_key": "cbcc3a9c18d8960a1b5e20a5"
+ }
+}

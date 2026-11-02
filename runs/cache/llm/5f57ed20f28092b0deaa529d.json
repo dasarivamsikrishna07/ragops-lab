@@ -1,0 +1,18 @@
+{
+ "key": "5f57ed20f28092b0deaa529d",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "me employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08 | Performance Reviews and Learning\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:29:47Z",
+  "latency_ms": 880.7,
+  "input_tokens": 194,
+  "output_tokens": 63,
+  "thinking_tokens": null,
+  "total_tokens": 257,
+  "attempts": 1,
+  "cache_key": "5f57ed20f28092b0deaa529d"
+ }
+}

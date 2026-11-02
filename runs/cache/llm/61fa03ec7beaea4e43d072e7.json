@@ -1,0 +1,18 @@
+{
+ "key": "61fa03ec7beaea4e43d072e7",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "tion excerpts:\n\n[APX-3 | Appendix A3 — 2025 Policy (Superseded): Notice Period]\nWhen you resign, the notice period is 30 days for every employee, including empl",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"When you resign while on probation, the notice period is 30 days. The provided excerpt does not mention when you have to return your laptop.\",\n  \"citations\": [\n    \"APX-3\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:01Z",
+  "latency_ms": 775.6,
+  "input_tokens": 165,
+  "output_tokens": 64,
+  "thinking_tokens": null,
+  "total_tokens": 229,
+  "attempts": 1,
+  "cache_key": "61fa03ec7beaea4e43d072e7"
+ }
+}

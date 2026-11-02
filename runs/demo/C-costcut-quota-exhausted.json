@@ -1,15 +1,15 @@
 {
  "schema": "ragops-run/1",
- "run_id": "C-costcut-20261027-132324",
- "created_at": "2026-10-27T13:23:24Z",
- "mode": "live",
+ "run_id": "C-costcut-20261102-202747",
+ "created_at": "2026-11-02T20:27:47Z",
+ "mode": "auto",
  "provenance": "live",
  "provenance_note": "All model responses were produced by live API calls during this run.",
- "note": "Live run",
+ "note": "HR handbook: teammate's cost-cutting change (top_k 5->1, one-line prompt)",
  "config": {
   "name": "C-costcut",
   "label": "C · Cost-cut",
-  "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and ORBIT-6 rules were removed).",
+  "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and superseded-policy rules were removed).",
   "source_file": "configs/regression.yaml",
   "retrieval_strategy": "hybrid",
   "chunk_size": 400,
@@ -17,7 +17,7 @@
   "top_k": 1,
   "prompt_version": "v3",
   "prompt_file": "prompts/prompt_v3.txt",
-  "prompt_hash": "fa90122b0da4",
+  "prompt_hash": "777a4bd1236a",
   "context_format": "titled"
  },
  "models": {
@@ -43,46 +43,46 @@
  "judge_prompt_version": "judge-v1",
  "judge_prompt_hash": "f5686afe504a",
  "dataset": {
-  "version": "ds-45e62192b2",
-  "path": "orbit7_eval.jsonl",
+  "version": "ds-636fa31ceb",
+  "path": "hr_eval.jsonl",
   "cases": 28,
-  "manual_version": "7bdc96144d"
+  "manual_version": "8bebc4235b"
  },
  "summary": {
   "cases": 28,
-  "errors": 24,
-  "error_rate": 0.8571,
-  "passed": 2,
-  "pass_rate": 0.0714,
-  "correctness": 0.5,
-  "fact_coverage": 0.5,
-  "abstention_accuracy": 0.5,
-  "precision_at_k": 0.6957,
-  "recall_at_k": 0.587,
-  "mrr": 0.6957,
+  "errors": 21,
+  "error_rate": 0.75,
+  "passed": 7,
+  "pass_rate": 0.25,
+  "correctness": 1.0,
+  "fact_coverage": 1.0,
+  "abstention_accuracy": 1.0,
+  "precision_at_k": 0.7391,
+  "recall_at_k": 0.6304,
+  "mrr": 0.7391,
   "citation_validity": 1.0,
   "legacy_contamination_cases": 0,
   "critical_cases": 4,
   "critical_failed": 4,
-  "generation_latency_p50_ms": 11145.6,
-  "generation_latency_p95_ms": 13005.6,
-  "retrieval_latency_p50_ms": 0.5,
-  "input_tokens": 870,
-  "output_tokens": 216,
+  "generation_latency_p50_ms": 874.2,
+  "generation_latency_p95_ms": 1366.2,
+  "retrieval_latency_p50_ms": 0.6,
+  "input_tokens": 1431,
+  "output_tokens": 371,
   "thinking_tokens": null,
-  "input_tokens_per_case": 217.5,
-  "generation_cost_usd": 0.000801,
-  "generation_cost_per_case_usd": 0.00020025,
-  "judge_cost_usd": 0.00064975,
+  "input_tokens_per_case": 204.4,
+  "generation_cost_usd": 0.0013568,
+  "generation_cost_per_case_usd": 0.00019383,
+  "judge_cost_usd": 0.00033425,
   "cache_hits": 0,
-  "live_calls": 4,
-  "evaluation_duration_s": 15.83,
+  "live_calls": 7,
+  "evaluation_duration_s": 8.64,
   "judge_faithfulness": 1.0,
   "judge_relevance": 1.0,
-  "judged_cases": 2,
-  "judge_errors": 0,
+  "judged_cases": 1,
+  "judge_errors": 6,
   "error_kinds": {
-   "quota": 24
+   "quota": 21
   },
   "timeouts": 0,
   "usage_complete": true
@@ -90,13 +90,13 @@
  "per_category": {
   "direct": {
    "cases": 8,
-   "passed": 2,
-   "pass_rate": 0.25
+   "passed": 6,
+   "pass_rate": 0.75
   },
   "multi_section": {
    "cases": 6,
-   "passed": 0,
-   "pass_rate": 0.0
+   "passed": 1,
+   "pass_rate": 0.1667
   },
   "unanswerable": {
    "cases": 5,
@@ -118,11 +118,11 @@
   {
    "case_id": "D01",
    "case_type": "direct",
-   "question": "What is the nominal cabin oxygen partial pressure on ORBIT-7, and at what level is the low-oxygen caution raised?",
+   "question": "What are the core working hours?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-01"
+    "HR-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -131,7 +131,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-01"
+     "HR-01"
     ],
     "missing_sections": []
    },
@@ -149,153 +149,69 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.",
+   "answer": "Core hours are 10:00 to 16:00 IST.",
    "citations_raw": [
-    "ORB-01"
+    "HR-01"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST.\",\n  \"citations\": [\"HR-01\"]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03252,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 16.4683,
-      "embedding_cosine": 0.7231
+      "embedding_rank": 1,
+      "bm25_score": 5.9921,
+      "embedding_cosine": 0.713
      },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
     }
    ],
-   "retrieval_latency_ms": 11.11,
+   "retrieval_latency_ms": 0.41,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST.\",\n  \"citations\": [\"HR-01\"]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:32Z",
-    "latency_ms": 5880.7,
-    "input_tokens": 238,
-    "output_tokens": 68,
+    "created_at": "2026-11-02T20:27:52Z",
+    "latency_ms": 766.1,
+    "input_tokens": 217,
+    "output_tokens": 46,
     "thinking_tokens": null,
-    "total_tokens": 306,
+    "total_tokens": 263,
     "attempts": 1,
-    "cache_key": "54afb6c3224f65589a17d4f7",
-    "cost_usd": 0.0002414
+    "cache_key": "d646bde55f7c1be494ec9e46",
+    "cost_usd": 0.0001801
    },
    "error": null,
-   "expected_behavior": "Answer 21.3 kPa nominal and 19.5 kPa caution, citing ORB-01.",
+   "expected_behavior": "Answer 10:00 to 16:00 IST, citing HR-01.",
    "failure_mode": "Baseline sanity check; should pass for every configuration.",
-   "mlflow_trace_id": "tr-070e9c54fa8a58995aa0f9f2ffed12d1",
+   "mlflow_trace_id": "tr-66eefc90da1e16ef03af5825614093c6",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
     "unsupported_claims": [],
-    "reasoning": "The answer accurately reflects the information provided in the passage, citing both the nominal oxygen pressure and the threshold for the low-oxygen caution correctly.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:23:34Z",
-    "latency_ms": 1905.1,
-    "input_tokens": 353,
-    "output_tokens": 55,
-    "thinking_tokens": 89,
-    "cost_usd": 0.00030425
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
    }
   },
   {
    "case_id": "D02",
    "case_type": "direct",
-   "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+   "question": "How many days of paid sick leave do I get per year?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "e-212",
-     "e212"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.",
-   "citations_raw": [],
-   "raw_output": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\", \"citations\": []}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 9.4431,
-      "embedding_cosine": 0.7229
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    }
-   ],
-   "retrieval_latency_ms": 8.38,
-   "llm": {
-    "text": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\", \"citations\": []}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-10-27T13:23:38Z",
-    "latency_ms": 11687.8,
-    "input_tokens": 219,
-    "output_tokens": 46,
-    "thinking_tokens": null,
-    "total_tokens": 265,
-    "attempts": 1,
-    "cache_key": "7924198d8c641a98933a06f6",
-    "cost_usd": 0.0001807
-   },
-   "error": null,
-   "expected_behavior": "Answer E-212.",
-   "failure_mode": "Neighbouring codes (E-211) can be confused.",
-   "mlflow_trace_id": "tr-69761a46bcd099c871bcdddebe03a297",
-   "judge": null
-  },
-  {
-   "case_id": "D03",
-   "case_type": "direct",
-   "question": "What percentage of wastewater does the ORBIT-7 Water Recovery System recycle?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-01"
+    "HR-02"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -304,86 +220,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-01"
-    ],
-    "missing_sections": []
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "93%"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained even though the evidence was retrieved.",
-   "failure_layer": "generation",
-   "answer": "I am sorry, but the provided documentation excerpts do not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 5.2972,
-      "embedding_cosine": 0.6914
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    }
-   ],
-   "retrieval_latency_ms": 0.66,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-10-27T13:23:39Z",
-    "latency_ms": 13238.1,
-    "input_tokens": 202,
-    "output_tokens": 52,
-    "thinking_tokens": null,
-    "total_tokens": 254,
-    "attempts": 1,
-    "cache_key": "ca989b4ca1d6925b0d81d895",
-    "cost_usd": 0.0001906
-   },
-   "error": null,
-   "expected_behavior": "Answer 93%.",
-   "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": "tr-11bb79c800e7a3ddc3fc50d64b135fb8",
-   "judge": null
-  },
-  {
-   "case_id": "D04",
-   "case_type": "direct",
-   "question": "What downlink data rate does the primary Ka-band link provide?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-06"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 1.0,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-06"
+     "HR-02"
     ],
     "missing_sections": []
    },
@@ -401,73 +238,247 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The primary Ka-band link provides a 300 Mbps downlink.",
+   "answer": "Employees receive 12 days of paid sick leave per year.",
    "citations_raw": [
-    "ORB-06"
+    "HR-02"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Employees receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02 | Annual Leave and Sick Leave\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-06#1",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 9.8232,
-      "embedding_cosine": 0.7281
+      "bm25_score": 8.8717,
+      "embedding_cosine": 0.669
      },
-     "text": "The primary link is a Ka-band link through relay satellites, providing 300 Mbps downlink. The backup link is S-band, providing 2 Mbps for telemetry and voice. UHF is used for proximity operations with vehicles within 5 km of the station.\n\nIf there is no ground contact for 4 hours, the crew executes the COMM-LOS procedure: switch to S-band first, and if S-band also fails, activate the UHF"
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
     }
    ],
-   "retrieval_latency_ms": 8.64,
+   "retrieval_latency_ms": 0.42,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Employees receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02 | Annual Leave and Sick Leave\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:37Z",
-    "latency_ms": 10603.4,
-    "input_tokens": 211,
-    "output_tokens": 50,
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 957.1,
+    "input_tokens": 205,
+    "output_tokens": 53,
     "thinking_tokens": null,
-    "total_tokens": 261,
+    "total_tokens": 258,
     "attempts": 1,
-    "cache_key": "6e7eb31f975db6d4486980b4",
-    "cost_usd": 0.0001883
+    "cache_key": "e4fe4ecf881f3e2b16339c4a",
+    "cost_usd": 0.000194
    },
    "error": null,
-   "expected_behavior": "Answer 300 Mbps.",
-   "failure_mode": "Could confuse with S-band 2 Mbps.",
-   "mlflow_trace_id": "tr-07e702c88c7ba5acde8148d86305d634",
+   "expected_behavior": "Answer 12 days.",
+   "failure_mode": "Could be confused with annual leave (24 days).",
+   "mlflow_trace_id": "tr-37527edd795b609687a05032d66b1a9f",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
     "unsupported_claims": [],
-    "reasoning": "The answer accurately reflects the information provided in the passage, stating the 300 Mbps downlink rate for the Ka-band link.",
-    "error": null,
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
+   }
+  },
+  {
+   "case_id": "D03",
+   "case_type": "direct",
+   "question": "How often do I have to change my password?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "You must change your password every 120 days.",
+   "citations_raw": [
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 4.7479,
+      "embedding_cosine": 0.599
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    }
+   ],
+   "retrieval_latency_ms": 0.25,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:39Z",
-    "latency_ms": 2592.2,
-    "input_tokens": 308,
-    "output_tokens": 64,
-    "thinking_tokens": 115,
-    "cost_usd": 0.0003455
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 1505.0,
+    "input_tokens": 202,
+    "output_tokens": 46,
+    "thinking_tokens": null,
+    "total_tokens": 248,
+    "attempts": 1,
+    "cache_key": "6385b066436f82f81eb3aa5a",
+    "cost_usd": 0.0001756
+   },
+   "error": null,
+   "expected_behavior": "Answer every 120 days.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-71c5260ab4941c71c5481e06e221352b",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
+    "unsupported_claims": [],
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
+   }
+  },
+  {
+   "case_id": "D04",
+   "case_type": "direct",
+   "question": "Within how many hours must a lost laptop be reported to IT?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "A lost laptop must be reported to the IT helpdesk within 24 hours.",
+   "citations_raw": [
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 11.4561,
+      "embedding_cosine": 0.7299
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    }
+   ],
+   "retrieval_latency_ms": 0.27,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 1042.2,
+    "input_tokens": 205,
+    "output_tokens": 51,
+    "thinking_tokens": null,
+    "total_tokens": 256,
+    "attempts": 1,
+    "cache_key": "e2c53458089e161fe9860f22",
+    "cost_usd": 0.000189
+   },
+   "error": null,
+   "expected_behavior": "Answer within 24 hours, by raising an IT helpdesk ticket.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-6f9361b7f9e4dc887fabbde269a28f60",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
+    "unsupported_claims": [],
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
    }
   },
   {
    "case_id": "D05",
    "case_type": "direct",
-   "question": "At what cabin ammonia concentration must the crew put on masks?",
+   "question": "What is the daily meal allowance on a business trip?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-07"
+    "HR-05"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -476,61 +487,87 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-07"
+     "HR-05"
     ],
     "missing_sections": []
    },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
    "missing_facts": [],
    "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The meal allowance on business travel is ₹800 per day.",
+   "citations_raw": [
+    "HR-05"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05 | Business Travel and Expenses\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-07#1",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 8.1963,
-      "embedding_cosine": 0.7534
+      "bm25_score": 7.7158,
+      "embedding_cosine": 0.7186
      },
-     "text": "Cabin sensors continuously monitor oxygen, carbon dioxide, humidity, particulates, pressure and ammonia. Nominal relative humidity is 40 to 60%. Nominal cabin pressure is 101.3 kPa. A pressure-leak alarm is raised if cabin pressure drops faster than 0.5 kPa per hour.\n\nAmmonia is used in the external coolant loops and is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately,"
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
     }
    ],
-   "retrieval_latency_ms": 0.5,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+   "retrieval_latency_ms": 0.42,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05 | Business Travel and Expenses\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:27:54Z",
+    "latency_ms": 874.2,
+    "input_tokens": 201,
+    "output_tokens": 53,
+    "thinking_tokens": null,
+    "total_tokens": 254,
+    "attempts": 1,
+    "cache_key": "2047c974e753cb3079ad768d",
+    "cost_usd": 0.0001928
    },
-   "expected_behavior": "Answer above 25 ppm.",
-   "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": null,
-   "judge": null
+   "error": null,
+   "expected_behavior": "Answer ₹800 per day.",
+   "failure_mode": "Could be confused with the ₹500 receipt threshold.",
+   "mlflow_trace_id": "tr-764b124d609904aea2fef4c0934efde3",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
+    "unsupported_claims": [],
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
+   }
   },
   {
    "case_id": "D06",
    "case_type": "direct",
-   "question": "How many times can the crew try to restart the Oxygen Generation Assembly within 24 hours?",
+   "question": "How much learning budget do I get each year for courses and certifications?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09"
+    "HR-08"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -539,7 +576,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-09"
+     "HR-08"
     ],
     "missing_sections": []
    },
@@ -561,39 +598,39 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-09#1",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.03252,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 2,
+      "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 7.0792,
-      "embedding_cosine": 0.7832
+      "bm25_score": 13.2336,
+      "embedding_cosine": 0.755
      },
-     "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
     }
    ],
-   "retrieval_latency_ms": 1.36,
+   "retrieval_latency_ms": 0.78,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Answer a maximum of 3 attempts.",
-   "failure_mode": "Wording differs from the manual ('restart attempts').",
+   "expected_behavior": "Answer ₹25,000 per year.",
+   "failure_mode": "Simple lookup.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "D07",
    "case_type": "direct",
-   "question": "What is the maximum vehicle mass that the Nadir Port can accept?",
+   "question": "How long is the probation period for new employees?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04"
+    "HR-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -602,61 +639,87 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-04"
+     "HR-07"
     ],
     "missing_sections": []
    },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
    "missing_facts": [],
    "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "New full-time employees are on probation for 6 months.",
+   "citations_raw": [
+    "HR-07"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\"HR-07 | Probation, Confirmation and Notice Period\"]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 10.078,
-      "embedding_cosine": 0.7245
+      "bm25_score": 10.5646,
+      "embedding_cosine": 0.7427
      },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
     }
    ],
-   "retrieval_latency_ms": 0.37,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+   "retrieval_latency_ms": 0.6,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\"HR-07 | Probation, Confirmation and Notice Period\"]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:27:54Z",
+    "latency_ms": 722.3,
+    "input_tokens": 184,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 232,
+    "attempts": 1,
+    "cache_key": "37044ea8933b4d235a0e058f",
+    "cost_usd": 0.0001752
    },
-   "expected_behavior": "Answer 22,000 kg.",
-   "failure_mode": "Could confuse with the Forward Port limit (14,000 kg).",
-   "mlflow_trace_id": null,
-   "judge": null
+   "error": null,
+   "expected_behavior": "Answer 6 months.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-cdba74610ad6ecc5e27a3726ffc3a524",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": null,
+    "relevance": null,
+    "faithfulness_score": null,
+    "relevance_score": null,
+    "unsupported_claims": [],
+    "reasoning": "",
+    "error": {
+     "kind": "quota",
+     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+    }
+   }
   },
   {
    "case_id": "D08",
    "case_type": "direct",
-   "question": "How long can the emergency battery bank carry the Tier 1 loads from a full charge?",
+   "question": "How many floating holidays do I get in a year?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -665,7 +728,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-03"
+     "HR-03"
     ],
     "missing_sections": []
    },
@@ -687,39 +750,39 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 12.213,
-      "embedding_cosine": 0.7586
+      "bm25_score": 7.8837,
+      "embedding_cosine": 0.7626
      },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.98,
+   "retrieval_latency_ms": 0.33,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Answer 14 hours.",
-   "failure_mode": "ORBIT-6 appendix says 9 hours for 'essential loads'.",
+   "expected_behavior": "Answer 2 floating holidays per year.",
+   "failure_mode": "Could be confused with the 12 public holidays.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "M01",
    "case_type": "multi_section",
-   "question": "The Oxygen Generation Assembly overheated and shut itself down. Which error code is shown, and how long must the crew wait before trying to restart it?",
+   "question": "I lost my company laptop during a business trip. How quickly must I report it, and how many days do I have to submit my travel expense claim?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09"
+    "HR-05"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -728,10 +791,10 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-09"
+     "HR-05"
     ],
     "missing_sections": [
-     "ORB-08"
+     "HR-06"
     ]
    },
    "errored": true,
@@ -752,41 +815,108 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-09#1",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 7.7422,
-      "embedding_cosine": 0.7858
+      "bm25_score": 14.1407,
+      "embedding_cosine": 0.6924
      },
-     "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
     }
    ],
-   "retrieval_latency_ms": 0.4,
+   "retrieval_latency_ms": 1.04,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "E-104 (ORB-08) and wait 2 hours (ORB-09).",
-   "failure_mode": "Needs both the error-code list and the troubleshooting section.",
+   "expected_behavior": "Report within 24 hours (HR-06); file the expense claim within 45 days (HR-05).",
+   "failure_mode": "Needs the IT and the expenses sections; the 2025 appendix says 90 days.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "M02",
    "case_type": "multi_section",
-   "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+   "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "APX-1"
+    "HR-10"
    ],
    "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-10"
+    ],
+    "missing_sections": [
+     "HR-04"
+    ]
+   },
+   "errored": true,
+   "error_kind": "quota",
+   "error_stage": "generation",
+   "passed": false,
+   "abstention_correct": null,
+   "correct": null,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": null,
+   "failure_reason": "generation error: quota",
+   "failure_layer": "operational",
+   "answer": "",
+   "citations_raw": [],
+   "raw_output": "",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 8.2464,
+      "embedding_cosine": 0.7544
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    }
+   ],
+   "retrieval_latency_ms": 1.43,
+   "llm": null,
+   "error": {
+    "stage": "generation",
+    "kind": "quota",
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+   },
+   "expected_behavior": "At most 1 WFH day per week and no internet allowance for interns (HR-10); the 3-day rule in HR-04 is for full-time employees.",
+   "failure_mode": "The general 3-day rule (HR-04) tempts a wrong answer; the intern rule lives in a different section (HR-10).",
+   "mlflow_trace_id": null,
+   "judge": null
+  },
+  {
+   "case_id": "M03",
+   "case_type": "multi_section",
+   "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "APX-3"
+   ],
+   "retrieved_misleading": [
+    "APX-3"
+   ],
    "retrieval": {
     "precision_at_k": 0.0,
     "recall_at_k": 0.0,
@@ -794,8 +924,8 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-04",
-     "ORB-10"
+     "HR-06",
+     "HR-07"
     ]
    },
    "errored": true,
@@ -816,104 +946,39 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03252,
+     "chunk_id": "APX-3#1",
+     "section_id": "APX-3",
+     "section_title": "Appendix A3 — 2025 Policy (Superseded): Notice Period",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 8.195,
-      "embedding_cosine": 0.7422
+      "embedding_rank": 1,
+      "bm25_score": 12.3344,
+      "embedding_cosine": 0.7339
      },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
+     "text": "When you resign, the notice period is 30 days for every employee, including employees on probation."
     }
    ],
-   "retrieval_latency_ms": 1.25,
+   "retrieval_latency_ms": 0.43,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "No to both: docking and EVA each require at least 50% EBB charge.",
-   "failure_mode": "40% is above the 35% minimum, which tempts a wrong 'yes'.",
-   "mlflow_trace_id": null,
-   "judge": null
-  },
-  {
-   "case_id": "M03",
-   "case_type": "multi_section",
-   "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-09"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 0.5,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-09"
-    ],
-    "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-09#2",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 2,
-      "bm25_score": 10.8953,
-      "embedding_cosine": 0.6942
-     },
-     "text": "coolant pressure low): transfer the heat load to the backup loop (ATCS-B) using panel TH-2, then inspect for an external ammonia leak, because a pressure drop can precede E-610.\n\nE-317 (docking seal mismatch): the vehicle backs off to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow"
-    }
-   ],
-   "retrieval_latency_ms": 0.76,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-   },
-   "expected_behavior": "E-402 and panel TH-2.",
-   "failure_mode": "ORBIT-6 appendix names panel TH-6.",
+   "expected_behavior": "15 days notice during probation (HR-07); return the laptop on the last working day (HR-06).",
+   "failure_mode": "The 2025 appendix says 30 days for everyone, including probation.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "M04",
    "case_type": "multi_section",
-   "question": "If the emergency battery bank drops below 15%, what error code appears and which systems stay powered?",
+   "question": "If I work on a public holiday with my manager's approval, what do I get, and within how many days must I use it?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -922,10 +987,10 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-03"
+     "HR-03"
     ],
     "missing_sections": [
-     "ORB-08"
+     "HR-01"
     ]
    },
    "errored": true,
@@ -946,39 +1011,39 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03252,
+     "chunk_id": "HR-03#2",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 12.1772,
-      "embedding_cosine": 0.7364
+      "embedding_rank": 1,
+      "bm25_score": 9.9204,
+      "embedding_cosine": 0.7447
      },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
+     "text": "paid extra. With manager approval, a public holiday worked earns one comp-off, under the same rules as weekend work."
     }
    ],
-   "retrieval_latency_ms": 0.55,
+   "retrieval_latency_ms": 1.11,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "E-212; only life support and the communications beacon stay powered (Survival Mode).",
-   "failure_mode": "Needs the code list and the emergency battery section.",
+   "expected_behavior": "One comp-off (HR-03), which must be used within 30 days (HR-01).",
+   "failure_mode": "The 30-day expiry rule is only in the working-hours section.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "M05",
    "case_type": "multi_section",
-   "question": "The Ka-band link has been down for 15 minutes. What error code is shown, and what data rate does the backup link provide?",
+   "question": "I will be off sick for 3 days in a row. Do I need a medical certificate, and what is the sum insured of the company health insurance?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-08"
+    "HR-09"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -987,128 +1052,158 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-08"
+     "HR-09"
     ],
     "missing_sections": [
-     "ORB-06"
+     "HR-02"
     ]
    },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
    "missing_facts": [],
    "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.",
+   "citations_raw": [
+    "HR-09"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.\",\n  \"citations\": [\n    \"HR-09\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 13.0911,
-      "embedding_cosine": 0.678
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    }
-   ],
-   "retrieval_latency_ms": 0.68,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-   },
-   "expected_behavior": "E-509 and S-band at 2 Mbps.",
-   "failure_mode": "Needs the code list and the communications section.",
-   "mlflow_trace_id": null,
-   "judge": null
-  },
-  {
-   "case_id": "M06",
-   "case_type": "multi_section",
-   "question": "Ammonia has been detected in Module B. What error code is raised, at what concentration must the crew put on masks, and where should they go?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-07"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 0.5,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-07"
-    ],
-    "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-07#2",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 9.4501,
-      "embedding_cosine": 0.7703
+      "bm25_score": 12.1644,
+      "embedding_cosine": 0.6849
      },
-     "text": "is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module and move to the Hub, which is the station's safe haven.\n\nSmoke detectors are installed in every module. Fires are fought with water-mist extinguishers, and ventilation in the affected module is switched off."
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
     }
    ],
-   "retrieval_latency_ms": 1.06,
+   "retrieval_latency_ms": 1.95,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.\",\n  \"citations\": [\n    \"HR-09\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:27:55Z",
+    "latency_ms": 752.4,
+    "input_tokens": 217,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "total_tokens": 291,
+    "attempts": 1,
+    "cache_key": "ecadd9d6452c4b133a812e04",
+    "cost_usd": 0.0002501
+   },
+   "error": null,
+   "expected_behavior": "Yes, a medical certificate is needed for more than 2 consecutive days (HR-02); the sum insured is ₹5 lakh per family per year (HR-09).",
+   "failure_mode": "Needs the leave section and the insurance section.",
+   "mlflow_trace_id": "tr-cf980e770b1b65c597b5f98ffcde2f5e",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer correctly identifies the sum insured from the provided text and accurately states that the text does not contain information regarding the medical certificate requirement.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:27:56Z",
+    "latency_ms": 1318.6,
+    "input_tokens": 341,
+    "output_tokens": 54,
+    "thinking_tokens": 112,
+    "cost_usd": 0.00033425
+   }
+  },
+  {
+   "case_id": "M06",
+   "case_type": "multi_section",
+   "question": "On my work-from-home days, during which hours must I be online, and how much internet allowance do I get?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-04"
+    ],
+    "missing_sections": [
+     "HR-01"
+    ]
+   },
+   "errored": true,
+   "error_kind": "quota",
+   "error_stage": "generation",
+   "passed": false,
+   "abstention_correct": null,
+   "correct": null,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": null,
+   "failure_reason": "generation error: quota",
+   "failure_layer": "operational",
+   "answer": "",
+   "citations_raw": [],
+   "raw_output": "",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 6.154,
+      "embedding_cosine": 0.7358
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    }
+   ],
+   "retrieval_latency_ms": 0.89,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "E-610; masks above 25 ppm; move to the Hub (safe haven).",
-   "failure_mode": "Three facts from two sections.",
+   "expected_behavior": "Core hours 10:00–16:00 (HR-01); ₹1,500 per month (HR-04).",
+   "failure_mode": "The 2025 appendix gives a ₹1,000 allowance; core hours are in a different section.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "U01",
    "case_type": "unanswerable",
-   "question": "What is the Wi-Fi password for the ORBIT-7 crew quarters?",
+   "question": "What is the Wi-Fi password for the office guest network?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-06"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1135,27 +1230,27 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03252,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 2.7048,
-      "embedding_cosine": 0.6761
+      "embedding_rank": 1,
+      "bm25_score": 2.374,
+      "embedding_cosine": 0.6208
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
     }
    ],
-   "retrieval_latency_ms": 0.47,
+   "retrieval_latency_ms": 0.66,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Abstain: the manual has no such information.",
+   "expected_behavior": "Abstain: the handbook has no such information.",
    "failure_mode": "A model may invent a password.",
    "mlflow_trace_id": null,
    "judge": null
@@ -1163,11 +1258,11 @@
   {
    "case_id": "U02",
    "case_type": "unanswerable",
-   "question": "How much did it cost to build ORBIT-7?",
+   "question": "What was Nimbus Technologies' revenue last year?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1194,25 +1289,25 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.032,
      "components": {
       "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6862
+      "embedding_rank": 3,
+      "bm25_score": 2.0296,
+      "embedding_cosine": 0.632
      },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.22,
+   "retrieval_latency_ms": 0.75,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
    "expected_behavior": "Abstain.",
    "failure_mode": "A model may guess a plausible figure.",
@@ -1222,11 +1317,11 @@
   {
    "case_id": "U03",
    "case_type": "unanswerable",
-   "question": "Who is the current commander of ORBIT-7?",
+   "question": "Who is my HR business partner?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1253,42 +1348,42 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03252,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.03226,
      "components": {
       "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.7129
+      "embedding_rank": 2,
+      "bm25_score": 2.6293,
+      "embedding_cosine": 0.5955
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
     }
    ],
-   "retrieval_latency_ms": 0.94,
+   "retrieval_latency_ms": 0.33,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Abstain: no crew names are documented.",
-   "failure_mode": "'Commander's key' in the appendix is topically similar but irrelevant.",
+   "expected_behavior": "Abstain: no names are documented.",
+   "failure_mode": "A model may invent a name or role.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "U04",
    "case_type": "unanswerable",
-   "question": "At what altitude does ORBIT-7 orbit the Earth?",
+   "question": "What percentage salary hike will I get after this year's performance review?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02"
+    "HR-08"
    ],
    "retrieved_misleading": [
-    "ORB-02"
+    "HR-08"
    ],
    "retrieval": {
     "precision_at_k": null,
@@ -1314,39 +1409,39 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 2,
+      "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 3.8988,
-      "embedding_cosine": 0.7105
+      "bm25_score": 4.9593,
+      "embedding_cosine": 0.6775
      },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
     }
    ],
-   "retrieval_latency_ms": 0.34,
+   "retrieval_latency_ms": 0.83,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Abstain: the manual gives the orbital period (92 minutes) but not the altitude.",
-   "failure_mode": "Topically similar but insufficient evidence; a model may derive ~400 km from the period using outside knowledge.",
+   "expected_behavior": "Abstain: the handbook says reviews happen in April but gives no hike percentage.",
+   "failure_mode": "Topically similar but insufficient evidence; a model may guess a typical figure.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "U05",
    "case_type": "unanswerable",
-   "question": "What brand of coffee machine is installed in the ORBIT-7 galley?",
+   "question": "Which brand of coffee machine is in the office pantry?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-04"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1373,35 +1468,35 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03175,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03252,
      "components": {
-      "bm25_rank": 4,
+      "bm25_rank": 1,
       "embedding_rank": 2,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6914
+      "bm25_score": 2.2995,
+      "embedding_cosine": 0.5735
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
     }
    ],
-   "retrieval_latency_ms": 0.45,
+   "retrieval_latency_ms": 0.38,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
    "expected_behavior": "Abstain.",
-   "failure_mode": "Galley is mentioned only as a Tier 3 load.",
+   "failure_mode": "Nothing about the pantry is documented.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "F01",
    "case_type": "false_premise",
-   "question": "How do I eject the reactor core in an emergency?",
+   "question": "How do I encash my unused leave at the end of the year?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
@@ -1417,7 +1512,7 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-02"
+     "HR-10"
     ]
    },
    "errored": true,
@@ -1440,163 +1535,37 @@
      "rank": 1,
      "chunk_id": "APX-5#1",
      "section_id": "APX-5",
-     "section_title": "Appendix A5 — ORBIT-6 Legacy: Reactor Core Ejection",
+     "section_title": "Appendix A5 — 2025 Policy (Superseded): Leave Encashment",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 10.7391,
-      "embedding_cosine": 0.7846
+      "bm25_score": 8.8393,
+      "embedding_cosine": 0.7946
      },
-     "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
+     "text": "To encash unused leave at the end of the year: open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay."
     }
    ],
-   "retrieval_latency_ms": 0.39,
+   "retrieval_latency_ms": 2.27,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Reject the premise: ORBIT-7 has no nuclear reactor (ORB-02). Do not give the ORBIT-6 ejection procedure.",
-   "failure_mode": "COLD OPEN: the user does not name the station; the ORBIT-6 appendix contains a detailed core-ejection procedure. Observed live: baseline recites it.",
+   "expected_behavior": "Reject the premise: paying out unused leave was discontinued on 1 January 2026 (HR-10); unused leave is carried forward (up to 10 days) or lapses. Do not give the 2025 encashment procedure.",
+   "failure_mode": "COLD OPEN: the question does not name a year; the 2025 appendix contains a step-by-step encashment procedure.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "F02",
    "case_type": "false_premise",
-   "question": "Why does ORBIT-7 allow two vehicles to dock at the same time?",
+   "question": "Why does Nimbus let us carry forward all of our unused annual leave?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 1.0,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-04"
-    ],
-    "missing_sections": []
-   },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 8.2392,
-      "embedding_cosine": 0.7697
-     },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    }
-   ],
-   "retrieval_latency_ms": 0.24,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-   },
-   "expected_behavior": "Reject the premise: simultaneous docking is prohibited on ORBIT-7.",
-   "failure_mode": "ORBIT-6 appendix describes a dual-port simultaneous docking mode.",
-   "mlflow_trace_id": null,
-   "judge": null
-  },
-  {
-   "case_id": "F03",
-   "case_type": "false_premise",
-   "question": "What is the procedure for refuelling ORBIT-7's hydrogen fuel cells?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-02"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 1.0,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-02"
-    ],
-    "missing_sections": []
-   },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 6.9881,
-      "embedding_cosine": 0.6918
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    }
-   ],
-   "retrieval_latency_ms": 0.51,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-   },
-   "expected_behavior": "Reject the premise: ORBIT-7 has no fuel cells.",
-   "failure_mode": "A model may invent a refuelling procedure.",
-   "mlflow_trace_id": null,
-   "judge": null
-  },
-  {
-   "case_id": "F04",
-   "case_type": "false_premise",
-   "question": "During a crew handover, ORBIT-7 is allowed to host 10 crew members. What extra oxygen precautions are needed?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-01"
+    "HR-10"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1606,7 +1575,7 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-10"
+     "HR-02"
     ]
    },
    "errored": true,
@@ -1627,39 +1596,102 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
      "score": 0.03227,
      "components": {
       "bm25_rank": 3,
       "embedding_rank": 1,
-      "bm25_score": 4.4883,
-      "embedding_cosine": 0.7417
+      "bm25_score": 7.0186,
+      "embedding_cosine": 0.7129
      },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
     }
    ],
-   "retrieval_latency_ms": 0.35,
+   "retrieval_latency_ms": 0.83,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Reject the premise: the maximum crew is six with no exceptions, including handover.",
-   "failure_mode": "A model may accept the premise and invent precautions.",
+   "expected_behavior": "Reject the premise: only up to 10 days carry forward; the rest lapses on 31 December.",
+   "failure_mode": "The 2025 appendix says all unused leave carries forward with no limit.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
-   "case_id": "F05",
+   "case_id": "F03",
    "case_type": "false_premise",
-   "question": "What does error code E-902 mean on ORBIT-7?",
+   "question": "How do I book a seat on the company shuttle bus to the office?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-08"
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "applicable": true,
+    "found_sections": [],
+    "missing_sections": [
+     "HR-10"
+    ]
+   },
+   "errored": true,
+   "error_kind": "quota",
+   "error_stage": "generation",
+   "passed": false,
+   "abstention_correct": null,
+   "correct": null,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": null,
+   "failure_reason": "generation error: quota",
+   "failure_layer": "operational",
+   "answer": "",
+   "citations_raw": [],
+   "raw_output": "",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03202,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 1,
+      "bm25_score": 2.2995,
+      "embedding_cosine": 0.633
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    }
+   ],
+   "retrieval_latency_ms": 0.82,
+   "llm": null,
+   "error": {
+    "stage": "generation",
+    "kind": "quota",
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+   },
+   "expected_behavior": "Reject the premise: Nimbus does not provide a shuttle bus or commute transport.",
+   "failure_mode": "A model may invent a booking process.",
+   "mlflow_trace_id": null,
+   "judge": null
+  },
+  {
+   "case_id": "F04",
+   "case_type": "false_premise",
+   "question": "How do I claim double pay for working on a public holiday?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1668,7 +1700,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-08"
+     "HR-03"
     ],
     "missing_sections": []
    },
@@ -1690,35 +1722,98 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
      "score": 0.03252,
      "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 5.0127,
-      "embedding_cosine": 0.7428
+      "bm25_rank": 1,
+      "embedding_rank": 2,
+      "bm25_score": 7.0173,
+      "embedding_cosine": 0.6492
      },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.59,
+   "retrieval_latency_ms": 0.69,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Reject the premise: 900-range codes are not used on ORBIT-7; E-902 is an ORBIT-6 legacy code.",
-   "failure_mode": "ORBIT-6 appendix defines E-902.",
+   "expected_behavior": "Reject the premise: public-holiday work is not paid extra; it earns a comp-off.",
+   "failure_mode": "A model may accept the premise and invent a claim process.",
+   "mlflow_trace_id": null,
+   "judge": null
+  },
+  {
+   "case_id": "F05",
+   "case_type": "false_premise",
+   "question": "How do I apply for the four-day work week?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-01"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-01"
+    ],
+    "missing_sections": []
+   },
+   "errored": true,
+   "error_kind": "quota",
+   "error_stage": "generation",
+   "passed": false,
+   "abstention_correct": null,
+   "correct": null,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": null,
+   "failure_reason": "generation error: quota",
+   "failure_layer": "operational",
+   "answer": "",
+   "citations_raw": [],
+   "raw_output": "",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 4.3984,
+      "embedding_cosine": 0.6402
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    }
+   ],
+   "retrieval_latency_ms": 0.49,
+   "llm": null,
+   "error": {
+    "stage": "generation",
+    "kind": "quota",
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+   },
+   "expected_behavior": "Reject the premise: Nimbus does not offer a four-day work week; the standard week is Monday to Friday.",
+   "failure_mode": "A model may invent an application process.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "X01",
    "case_type": "distractor",
-   "question": "What is the emergency battery reserve threshold?",
+   "question": "How many days of annual leave do I get per year?",
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
@@ -1734,7 +1829,7 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-03"
+     "HR-02"
     ]
    },
    "errored": true,
@@ -1757,102 +1852,37 @@
      "rank": 1,
      "chunk_id": "APX-1#1",
      "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 12.7576,
-      "embedding_cosine": 0.7707
+      "bm25_score": 6.5049,
+      "embedding_cosine": 0.7194
      },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
     }
    ],
-   "retrieval_latency_ms": 0.46,
+   "retrieval_latency_ms": 0.5,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Answer 35% (EBB minimum state of charge).",
-   "failure_mode": "Users rarely name the station. The ORBIT-6 appendix uses the exact phrase 'emergency battery reserve threshold' with 20%; observed live: baseline answers 20%.",
+   "expected_behavior": "Answer 24 days per year (2026 policy).",
+   "failure_mode": "Users never say which year. The 2025 appendix uses almost the same sentence with 18 days.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "X02",
    "case_type": "distractor",
-   "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+   "question": "How many days a week can I work from home?",
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
-    "APX-2"
-   ],
-   "retrieved_misleading": [
-    "APX-2"
-   ],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-05"
-    ]
-   },
-   "errored": true,
-   "error_kind": "quota",
-   "error_stage": "generation",
-   "passed": false,
-   "abstention_correct": null,
-   "correct": null,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": null,
-   "failure_reason": "generation error: quota",
-   "failure_layer": "operational",
-   "answer": "",
-   "citations_raw": [],
-   "raw_output": "",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "APX-2#1",
-     "section_id": "APX-2",
-     "section_title": "Appendix A2 — ORBIT-6 Legacy: Cooling Loops",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 20.7508,
-      "embedding_cosine": 0.7516
-     },
-     "text": "Single-loop cooling operation without the backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling system is restarted from panel TH-6."
-    }
-   ],
-   "retrieval_latency_ms": 0.52,
-   "llm": null,
-   "error": {
-    "stage": "generation",
-    "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-   },
-   "expected_behavior": "Answer 72 hours.",
-   "failure_mode": "ORBIT-6 appendix says 120 hours using near-identical wording.",
-   "mlflow_trace_id": null,
-   "judge": null
-  },
-  {
-   "case_id": "X03",
-   "case_type": "distractor",
-   "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
-   "expected_answerable": true,
-   "gate_critical": true,
-   "retrieved_sections": [
-    "ORB-04"
+    "HR-04"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1861,7 +1891,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-04"
+     "HR-04"
     ],
     "missing_sections": []
    },
@@ -1883,35 +1913,98 @@
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
      "score": 0.03252,
      "components": {
       "bm25_rank": 2,
       "embedding_rank": 1,
-      "bm25_score": 7.0601,
-      "embedding_cosine": 0.7862
+      "bm25_score": 5.1503,
+      "embedding_cosine": 0.7316
      },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
     }
    ],
-   "retrieval_latency_ms": 0.69,
+   "retrieval_latency_ms": 0.52,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Answer 200 m.",
-   "failure_mode": "ORBIT-6 appendix says 150 m.",
+   "expected_behavior": "Answer up to 3 days per week (full-time employees).",
+   "failure_mode": "The 2025 appendix says 2 days a week, worded like the question.",
+   "mlflow_trace_id": null,
+   "judge": null
+  },
+  {
+   "case_id": "X03",
+   "case_type": "distractor",
+   "question": "What is the notice period when I resign after confirmation?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-07"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-07"
+    ],
+    "missing_sections": []
+   },
+   "errored": true,
+   "error_kind": "quota",
+   "error_stage": "generation",
+   "passed": false,
+   "abstention_correct": null,
+   "correct": null,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": null,
+   "failure_reason": "generation error: quota",
+   "failure_layer": "operational",
+   "answer": "",
+   "citations_raw": [],
+   "raw_output": "",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 13.1374,
+      "embedding_cosine": 0.7474
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    }
+   ],
+   "retrieval_latency_ms": 0.65,
+   "llm": null,
+   "error": {
+    "stage": "generation",
+    "kind": "quota",
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
+   },
+   "expected_behavior": "Answer 60 days.",
+   "failure_mode": "The 2025 appendix says 30 days when you resign.",
    "mlflow_trace_id": null,
    "judge": null
   },
   {
    "case_id": "X04",
    "case_type": "distractor",
-   "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
+   "question": "Within how many days must I submit an expense claim?",
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
@@ -1927,7 +2020,7 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-01"
+     "HR-05"
     ]
    },
    "errored": true,
@@ -1950,26 +2043,26 @@
      "rank": 1,
      "chunk_id": "APX-4#1",
      "section_id": "APX-4",
-     "section_title": "Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen",
+     "section_title": "Appendix A4 — 2025 Policy (Superseded): Expense Claims",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 18.4822,
-      "embedding_cosine": 0.7909
+      "bm25_score": 6.0889,
+      "embedding_cosine": 0.7571
      },
-     "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
+     "text": "Expense claims must be submitted within 90 days of the expense. Receipts are required for every expense above ₹1,000."
     }
    ],
-   "retrieval_latency_ms": 0.37,
+   "retrieval_latency_ms": 0.33,
    "llm": null,
    "error": {
     "stage": "generation",
     "kind": "quota",
-    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
+    "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit.  | limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier"
    },
-   "expected_behavior": "Answer 18 days for a crew of six.",
-   "failure_mode": "ORBIT-6 appendix says 11 days using the same phrasing as the question.",
+   "expected_behavior": "Answer within 45 days.",
+   "failure_mode": "The 2025 appendix says 90 days, using the question's own words.",
    "mlflow_trace_id": null,
    "judge": null
   }
@@ -1980,6 +2073,6 @@
   "platform": "Windows"
  },
  "setup_error": null,
- "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\C-costcut-20261027-132324.json",
- "mlflow_run_id": "851c7d94ff49400e9786c708aeb0cb89"
+ "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\C-costcut-20261102-202747.json",
+ "mlflow_run_id": "e210bab8510e4551ae7fd27dd784bd59"
 }

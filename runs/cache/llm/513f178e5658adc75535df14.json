@@ -1,0 +1,18 @@
+{
+ "key": "513f178e5658adc75535df14",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more ",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly cites the 6-month probation period for new full-time employees, which is explicitly stated in HR-07. HR-10 confirms that HR-07 should be used for policy values.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:11Z",
+  "latency_ms": 1006.5,
+  "input_tokens": 669,
+  "output_tokens": 82,
+  "thinking_tokens": 122,
+  "total_tokens": 873,
+  "attempts": 1,
+  "cache_key": "513f178e5658adc75535df14"
+ }
+}

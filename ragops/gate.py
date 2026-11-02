@@ -91,14 +91,14 @@ def evaluate_gate(reference: dict[str, Any] | None, candidate: dict[str, Any] | 
             crit = [c for c in cases if c.get("gate_critical")]
             failed = [c for c in crit if not c["passed"]]
             detail = "; ".join(f"{c['case_id']}: {c.get('failure_reason')}" for c in failed)
-            results.append(_rule("distractor", "All ORBIT-6 distractor traps pass", PASS if not failed else FAIL,
+            results.append(_rule("distractor", "All outdated-policy traps pass", PASS if not failed else FAIL,
                                  f"{len(crit) - len(failed)}/{len(crit)} passed", "all",
                                  "No legacy contamination." if not failed else detail,
                                  [c["case_id"] for c in failed],
-                                 "Crew would receive values from the wrong station (e.g. a battery or "
-                                 "cooling limit) — a safety-relevant error."))
+                                 "Employees would act on superseded 2025 rules (e.g. a wrong leave balance "
+                                 "or notice period) — a compliance-relevant error."))
         else:
-            results.append(_rule("distractor", "All ORBIT-6 distractor traps pass", "not_evaluated", None, "all",
+            results.append(_rule("distractor", "All outdated-policy traps pass", "not_evaluated", None, "all",
                                  "Candidate evidence invalid."))
 
     # ---- R3/R4 regressions vs reference (comparative)

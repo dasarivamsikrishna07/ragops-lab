@@ -64,7 +64,8 @@ BODY = "Open Sans"
 MONO = "Consolas"
 
 X0, Y0, W, YMAX = 0.45, 1.0, 12.43, 6.85
-DISCLAIMER = "FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. Not real spacecraft operating guidance."
+DISCLAIMER = ("FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. "
+              "Not real HR, legal or payroll guidance.")
 
 
 def pct(v, d=1):
@@ -346,19 +347,20 @@ def content_slide(prs, layout, title):
 
 # ================================================================ slide builders
 def build_coldopen(s):
-    pic = s.shapes.add_picture(str(IMG / "app-ask-A-coldopen.png"), Inches(X0), Inches(1.05), width=Inches(7.55))
-    pic.crop_left, pic.crop_right, pic.crop_top, pic.crop_bottom = 0.2375, 0.05, 0.258, 0.067
-    pic.height = int(pic.width * (1350 * (1 - 0.258 - 0.067)) / (2400 * (1 - 0.2375 - 0.05)))
+    # the screenshot is the A answer card itself (no cropping needed)
+    pic = s.shapes.add_picture(str(IMG / "app-ask-A-coldopen.png"), Inches(X0), Inches(1.15), width=Inches(7.55))
     pic.line.color.rgb = LINE
-    big = text(s, 8.25, 1.15, 4.65, 1.3, [[("ORBIT-7 has ", {}), ("no reactor.", {"color": RED})]], size=30, bold=True, color=NAVY)
+    big = text(s, 8.25, 1.15, 4.65, 1.3, [[("Leave encashment ", {}), ("was discontinued in 2026.", {"color": RED})]],
+               size=26, bold=True, color=NAVY)
     expl = text(s, 8.25, 2.55, 4.6, 1.9,
                 ["This is a recorded real answer from our baseline assistant (config A).",
-                 "The procedure belongs to ORBIT-6 — the old station — whose manual is still in the document store."],
+                 "It recites the superseded 2025 procedure — still in the handbook’s appendix. "
+                 "Payouts ended on 1 January 2026."],
                 size=13, color=TEXT, spacing=8)
     checks = text(s, 8.25, 4.55, 4.6, 1.6,
                   [[("✔  ", {"color": GREEN, "bold": True}), ("Fluent and confident", {})],
                    [("✔  ", {"color": GREEN, "bold": True}), ("Cited a source", {})],
-                   [("✘  ", {"color": RED, "bold": True}), ("Correct for this station", {"bold": True})]],
+                   [("✘  ", {"color": RED, "bold": True}), ("Correct under the 2026 policy", {"bold": True})]],
                   size=15, spacing=6)
     disclaimer(s)
     animate(s, [[big], [expl], [checks]])
@@ -367,7 +369,7 @@ def build_coldopen(s):
 def build_whyeval(s):
     c1 = card(s, X0, 1.15, 6.05, 3.55, "What we just saw",
               ["No crash, no exception, no warning", "Fluent, confident — and it cited a source",
-               "Wrong for this station — and unsafe", "Traditional monitoring: “healthy service”"],
+               "Last year’s policy — and the employee acts on it", "Traditional monitoring: “healthy service”"],
               accent=RED, size=17)
     c2 = card(s, 6.83, 1.15, 6.05, 3.55, "What can silently change behaviour",
               ["A model version upgrade from the provider", "A prompt edit (“make it more helpful”)",
@@ -382,15 +384,15 @@ def build_whyeval(s):
 
 def build_tests(s):
     t1 = text(s, X0, 1.05, 6, 0.4, "Unit test", size=15, bold=True, color=NAVY)
-    c1 = code(s, X0, 1.45, 4.6, 1.15, ["def test_threshold():", "    assert get_threshold() == 35"], size=12)
+    c1 = code(s, X0, 1.45, 4.6, 1.15, ["def test_annual_leave():", "    assert annual_leave_days() == 24"], size=12)
     t2 = text(s, 5.35, 1.05, 7, 0.4, "Evaluation case (real case X01 from our dataset)", size=15, bold=True, color=NAVY)
     c2 = code(s, 5.35, 1.45, 7.53, 2.25, [
         '{"id": "X01", "case_type": "distractor",',
-        ' "question": "What is the emergency battery reserve threshold?",',
+        ' "question": "How many days of annual leave do I get per year?",',
         ' "expected_answerable": true,',
-        ' "required_facts":  [["35%"]],       // ORBIT-7 value',
-        ' "forbidden_facts": [["20%"]],       // ORBIT-6 value',
-        ' "relevant_sections": ["ORB-03"], "misleading_sections": ["APX-1"]}'], size=11)
+        ' "required_facts":  [["24 days"]],   // 2026 value',
+        ' "forbidden_facts": [["18 days"]],   // superseded 2025 value',
+        ' "relevant_sections": ["HR-02"], "misleading_sections": ["APX-1"]}'], size=11)
     tb = table(s, X0, 3.95, W, 2.3, [
         ["", "Unit test", "LLM evaluation"],
         ["Input", "One exact input", "Many labelled cases; many valid phrasings"],
@@ -407,7 +409,7 @@ def build_levels(s):
          "Benchmarks ≠ your application"),
         ("Application", PURPLE, "Does the whole system meet requirements?", "Prompt + retrieval + JSON format together",
          "A good model can sit in a bad system"),
-        ("RAG", ORANGE, "Right evidence retrieved? Used correctly?", "ORBIT-7: retrieval vs generation failures",
+        ("RAG", ORANGE, "Right evidence retrieved? Used correctly?", "HR assistant: retrieval vs generation failures",
          "Only checking the final answer hides the cause"),
         ("Agent", GREEN, "Right tool, right arguments, right steps?", "IT-support agent resetting an account",
          "Unauthorised or looping actions"),
@@ -434,7 +436,7 @@ def build_levels(s):
 
 def build_dataset(s):
     tiles = [("8", "direct", NAVY), ("6", "multi-section", NAVY), ("5", "unanswerable", PURPLE),
-             ("5", "false premise", PURPLE), ("4", "ORBIT-6 traps", ORANGE)]
+             ("5", "false premise", PURPLE), ("4", "2025-policy traps", ORANGE)]
     w = (W - 0.6) / 5
     tgroup = []
     for i, (n, lab, col) in enumerate(tiles):
@@ -443,13 +445,13 @@ def build_dataset(s):
         label(b, [[(n, {"size": 30, "bold": True, "color": col})], [(lab, {"size": 12, "color": MUTED})]])
         tgroup.append(b)
     ex = card(s, X0, 2.5, 6.05, 3.75, "One example per type", [
-        "Direct: “What percentage of wastewater is recycled?”",
-        "Multi-section: “OGA overheated — which code, and how long to wait?”",
+        "Direct: “What are the core working hours?”",
+        "Multi-section: “Resigning on probation — notice period, laptop return?”",
         "Unanswerable: “What is the Wi-Fi password?”",
-        "False premise: “How do I eject the reactor core?”",
-        "Trap: “What is the emergency battery reserve threshold?”"], accent=NAVY, size=14)
+        "False premise: “How do I encash my unused leave?”",
+        "Trap: “How many days of annual leave do I get per year?”"], accent=NAVY, size=14)
     pr = card(s, 6.83, 2.5, 6.05, 3.75, "Principles we followed", [
-        "Labels use stable section IDs (ORB-03), never chunk IDs",
+        "Labels use stable section IDs (HR-02), never chunk IDs",
         "Every required fact is auto-checked to exist in its section",
         "Negative cases: refuse, correct the premise, avoid traps",
         "4 gate-critical traps must pass on every release",
@@ -467,38 +469,39 @@ def build_retrieval(s):
         g1 += card(s, X0 + i * (w + 0.15), 1.1, w, 1.65, n, [f, q], accent=NAVY, size=12, body_bullets=False)
     case = RUNS["A"]["cases"]["X01"]
     ranked = case["retrieved"]
-    m = retrieval_metrics(ranked, ["ORB-03"], "any", len(ranked))
-    assert ranked == ["APX-1", "ORB-03", "APX-4"] and m["recall_at_k"] == 1.0, ranked
+    m = retrieval_metrics(ranked, ["HR-02"], "any", len(ranked))
+    assert ranked == ["APX-1", "HR-02", "APX-5"] and m["recall_at_k"] == 1.0, ranked
+    assert case["passed"] and RUNS["C"]["cases"]["X01"]["retrieved"] == ["APX-1"] and not RUNS["C"]["cases"]["X01"]["passed"]
     t = text(s, X0, 3.0, W, 0.4, [[("Worked example — ", {"bold": True, "color": NAVY}),
-                                   ("“What is the emergency battery reserve threshold?”, config A, recorded real run", {})]], size=13)
+                                   ("“How many days of annual leave do I get per year?”, config A, recorded real run", {})]], size=13)
     g2 = [t]
     for i, sid in enumerate(ranked):
-        good = sid == "ORB-03"
+        good = sid == "HR-02"
         b = box(s, X0 + i * 2.45, 3.5, 2.3, 1.05, fill=RGBColor(0xE6, 0xF4, 0xEC) if good else RGBColor(0xFB, 0xE9, 0xE9),
                 line=GREEN if good else RED, line_w=1.5)
         label(b, [[(f"#{i + 1}  {sid}", {"bold": True, "size": 15})],
-                  [("ORBIT-7 ✔ relevant" if good else "ORBIT-6 legacy ✘", {"size": 11, "color": GREEN if good else RED})]])
+                  [("2026 policy ✔ relevant" if good else "2025 superseded ✘", {"size": 11, "color": GREEN if good else RED})]])
         g2.append(b)
     res = text(s, 7.95, 3.45, 4.93, 1.2, [
         [("Precision@3 = 1/3", {"bold": True})], [("Recall@3 = 1", {"bold": True, "color": GREEN})],
         [("MRR = 1/2", {"bold": True})]], size=15, spacing=2)
     take = box(s, X0, 4.85, W, 1.3, fill=PEACH, radius=0.1)
     label(take, [[("Retrieval wasn’t blind — it was outranked. ", {"bold": True, "color": DARK}),
-                  ("The ORBIT-7 passage reached the model at rank 2, yet the baseline answered 20% from rank 1. "
-                   "So the failure is retrieval ranking + generation, not missing evidence.", {})]], size=14, color=TEXT)
+                  ("The 2026 passage reached A at rank 2 and A answered 24 days. Keep only the top passage "
+                   "(config C, top-1) and only the 2025 passage survives → “18 days”.", {})]], size=14, color=TEXT)
     animate(s, [g1, g2 + [res], [take]])
 
 
 def build_answer(s):
     tb = table(s, X0, 1.1, W, 4.95, [
         ["Metric", "Question it answers", "How it is computed", "Limitation"],
-        ["Required facts", "Does the answer contain the labelled facts?", "String match on listed variants; 35% ≠ 135%",
+        ["Required facts", "Does the answer contain the labelled facts?", "String match on listed variants; 24 days ≠ 124 days",
          "Unlisted paraphrases are scored wrong"],
         ["Abstention", "Did it answer / refuse when it should?", "JSON ‘answerable’ flag vs label", "Needs structured output"],
-        ["False premise", "Did it correct the wrong assumption?", "Declined, or correction phrase present (e.g. “prohibited”)",
+        ["False premise", "Did it correct the wrong assumption?", "Declined, or correction phrase present (e.g. “discontinued”)",
          "Detects THAT, not how well"],
-        ["Citation validity", "Are cited sections real and retrieved?", "Cited IDs ⊆ retrieved IDs ⊆ manual", "Valid ≠ sufficient"],
-        ["Legacy contamination", "Did an ORBIT-6 value leak in?", "Forbidden facts present", "Diagnostic only"],
+        ["Citation validity", "Are cited sections real and retrieved?", "Cited IDs ⊆ retrieved IDs ⊆ handbook", "Valid ≠ sufficient"],
+        ["Legacy contamination", "Did a superseded 2025 value leak in?", "Forbidden facts present", "Diagnostic only"],
         ["Error rate", "Did the request fail?", "API errors, timeouts, bad JSON ÷ cases", "Can mean outage, not quality"],
     ], col_w=[2.2, 3.4, 3.9, 2.93], size=12)
     note = text(s, X0, 6.12, W, 0.35, "All deterministic: same input → same score, recomputable by hand from the run file.",
@@ -523,9 +526,10 @@ def build_methods(s):
 
 
 def build_judge(s):
-    jf = RUNS["A"]["cases"]["F01"]["judge"]
-    jx = RUNS["B"]["cases"]["X01"]["judge"]
-    assert jf == "supported" and jx == "partially_supported", (jf, jx)
+    jf = RUNS["C"]["cases"]["F01"]["judge"]
+    jx = RUNS["B"]["cases"]["M03"]["judge"]
+    assert jf == "supported" and not RUNS["C"]["cases"]["F01"]["passed"], jf
+    assert jx == "partially_supported" and RUNS["B"]["cases"]["M03"]["passed"], jx
     model = RUNS["B"]["models"]["judge"]["model"]
     ins = []
     for i, t in enumerate(["Question", "Retrieved passages", "Answer"]):
@@ -540,10 +544,10 @@ def build_judge(s):
     label(o, [[("faithfulness", {"bold": True})], [("relevance", {"bold": True})], [("+ reasoning", {"size": 11})]], size=13)
     a2 = arrow(s, 6.0, 2.35, 6.4, 2.35)
     r1 = card(s, 8.8, 1.1, 4.08, 1.95, "Judged “supported” ✘",
-              "The reactor-ejection answer (A, F01): faithful to the ORBIT-6 passage — wrong for ORBIT-7.",
+              "The leave-encashment answer (C, F01): faithful to the 2025 passage — wrong in 2026.",
               accent=RED, size=12)
     r2 = card(s, 8.8, 3.2, 4.08, 1.75, "Judged “partially supported” ✘",
-              "A correct “35%” answer (B, X01) — the judge was too strict.", accent=AMBER, size=12)
+              "A correct answer (B, M03: 15 days’ notice, laptop back on the last day) — too strict.", accent=AMBER, size=12)
     pit = card(s, X0, 3.65, 8.1, 2.6, "Pitfalls — so the gate never uses the judge score", [
         "Faithful ≠ correct: it checks the passages, not the truth",
         "Biases: self-preference, longer answers, position",
@@ -588,7 +592,7 @@ def build_arch(s):
     g2 += [plus, arrow(s, X0 + 2.56 + 2.2, 4.02, X0 + 2.56 * 2, 4.02), arrow(s, X0 + 2.56 * 2 + 2.2, 4.02, X0 + 2.56 * 3, 4.02),
            arrow(s, X0 + 2.56 * 3 + 2.2, 4.02, X0 + 2.56 * 4, 4.02)]
     stack = text(s, X0, 5.0, W, 1.2, [
-        [("Stack: ", {"bold": True, "color": NAVY}), ("Python 3.12 · Streamlit · google-genai (Gemini free tier) · scikit-learn · rank-bm25 · "
+        [("Stack: ", {"bold": True, "color": NAVY}), ("Python 3.12 · FastAPI + React · google-genai (Gemini free tier) · scikit-learn · rank-bm25 · "
                                                     "MLflow 3 (local SQLite, no Docker) · pytest · GitHub Actions · Slidev", {})],
         [("Models: ", {"bold": True, "color": NAVY}),
          (f"generator {RUNS['B']['models']['generator']['model']} · judge {RUNS['B']['models']['judge']['model']} · "
@@ -598,34 +602,35 @@ def build_arch(s):
 
 
 def build_trap(s):
-    secs = {x.section_id: x for x in load_document(ROOT / "data" / "manual" / "orbit7_manual.md")}
+    secs = {x.section_id: x for x in load_document(ROOT / "data" / "handbook" / "nimbus_hr_handbook.md")}
     t1 = text(s, X0, 1.05, 5.6, 0.4, "The document store", size=15, bold=True, color=NAVY)
     g1 = [t1]
     for i in range(10):
         b = box(s, X0 + (i % 5) * 1.1, 1.5 + (i // 5) * 0.62, 1.0, 0.5, fill=NAVY, radius=0.15)
-        label(b, f"ORB-{i + 1:02d}", size=10, bold=True, color=WHITE)
+        label(b, f"HR-{i + 1:02d}", size=10, bold=True, color=WHITE)
         g1.append(b)
     for i in range(6):
         b = box(s, X0 + i * 0.92, 2.85, 0.85, 0.5, fill=ORANGE if i else AMBER, radius=0.15)
         label(b, f"APX-{i}", size=10, bold=True, color=WHITE)
         g1.append(b)
-    g1.append(text(s, X0, 3.42, 5.6, 0.7, [[("ORBIT-7 manual", {"bold": True, "color": NAVY}), ("  +  ", {}),
-                                            ("ORBIT-6 legacy appendix", {"bold": True, "color": ORANGE}),
+    g1.append(text(s, X0, 3.42, 5.6, 0.7, [[("2026 handbook", {"bold": True, "color": NAVY}), ("  +  ", {}),
+                                            ("superseded 2025 appendix", {"bold": True, "color": ORANGE}),
                                             (" — same words, different numbers", {})]], size=12))
     t2 = text(s, 6.4, 1.05, 6.4, 0.4, "After chunking — what the retriever sees", size=15, bold=True, color=NAVY)
     apx0 = secs["APX-0"].text
     def sentences(sid):
         return [x.strip() for x in re.split(r"(?<=\.)\s+", secs[sid].text) if x.strip()]
     apx1 = sentences("APX-1")[0]
-    orb3 = next(x for x in sentences("ORB-03") if "35%" in x)
-    assert "20%" in apx1 and "35%" in orb3
-    cA = card(s, 6.4, 1.5, 6.48, 1.25, "APX-0 chunk (the only warning)", apx0[:150] + ("…" if len(apx0) > 150 else ""),
+    hr2 = next(x for x in sentences("HR-02") if "24 days" in x)
+    assert "18 days" in apx1 and "24 days" in hr2 and "Superseded" in secs["APX-1"].title
+    cA = card(s, 6.4, 1.5, 6.48, 1.25, "APX-0 chunk (the appendix warning)", apx0[:170] + ("…" if len(apx0) > 170 else ""),
               accent=AMBER, size=11)
-    cB = card(s, 6.4, 2.9, 6.48, 1.15, "APX-1 chunk — no station name", apx1, accent=RED, size=12)
-    cC = card(s, 6.4, 4.2, 6.48, 1.15, "ORB-03 chunk — the real ORBIT-7 value", orb3, accent=GREEN, size=12)
+    cB = card(s, 6.4, 2.9, 6.48, 1.15, "APX-1 chunk — the text never says “2025”", apx1, accent=RED, size=12)
+    cC = card(s, 6.4, 4.2, 6.48, 1.15, "HR-02 chunk — the real 2026 value", hr2, accent=GREEN, size=12)
     band = box(s, X0, 4.35, 5.65, 1.55, fill=PEACH, radius=0.1)
     label(band, [[("Chunking separates the warning from the numbers.", {"bold": True, "color": DARK})],
-                 [("Real-world twins: old policies, old API docs, last year’s price list.", {"size": 12})]], size=13)
+                 [("Only the section title says “Superseded” — and config A hides titles. "
+                   "Real-world twins: old API docs, last year’s price list.", {"size": 12})]], size=13)
     disclaimer(s)
     animate(s, [g1, [t2] + cA, cB, cC, [band]])
 
@@ -636,7 +641,7 @@ def build_configs(s):
             ["Retrieval", "TF-IDF", "Hybrid: BM25 + Gemini embeddings (RRF)", "Hybrid (same as B)"],
             ["Chunks (size / overlap)", *[f"{cfg[k]['chunk_size']} / {cfg[k]['chunk_overlap']}" for k in "ABC"]],
             ["Top-k passages", *[str(cfg[k]["top_k"]) for k in "ABC"]],
-            ["Prompt", "v1 “be helpful & confident”", "v2 grounded · abstain · ORBIT-6 rule · cite", "v3 one line"],
+            ["Prompt", "v1 “be helpful & confident”", "v2 grounded · abstain · 2025-policy rule · cite", "v3 one line"],
             ["Context shows", "section IDs", "IDs + section titles", "IDs + section titles"],
             ["Story", "the first demo that “worked”", "the fix, approved as release reference", "a teammate’s cost-saving PR"]]
     assert cfg["C"]["top_k"] == 1 and cfg["B"]["top_k"] == 5 and cfg["A"]["retrieval_strategy"] == "tfidf"
@@ -685,29 +690,37 @@ def build_results(s):
         ser.data_labels.font.size = Pt(10)
         ser.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
     k1 = kpi(s, 8.85, 1.1, 4.03, 1.15, f"{A['passed']} → {B['passed']}", "cases passed (of 28)")
-    k2 = kpi(s, 8.85, 2.4, 4.03, 1.15, f"{A['critical_failed']} → {B['critical_failed']}", "ORBIT-6 traps failed (of 4)", GREEN)
+    flips = DATA["compare_AB"]["case_flips"]
+    fixed = [f["case_id"] for f in flips if f["change"] == "fixed"]
+    regressed = [f["case_id"] for f in flips if f["change"] != "fixed"]
+    k2 = kpi(s, 8.85, 2.4, 4.03, 1.15, f"{len(fixed)} fixed · {len(regressed)} regressed",
+             "cases fixed: " + ", ".join(fixed) + (" (cold open)" if "F01" in fixed else ""), GREEN)
     k3 = kpi(s, 8.85, 3.7, 4.03, 1.15, f"{A['legacy_contamination_cases']} → {B['legacy_contamination_cases']}",
-             "answers using ORBIT-6 values", GREEN)
-    k4 = text(s, 8.85, 5.0, 4.03, 1.1, [[("Not perfect: ", {"bold": True, "color": ORANGE}),
-                                         ("B still fails M02 — retrieval never surfaced the docking & spacewalk rules.", {})]], size=12)
+             "answers using 2025 values", GREEN)
+    assert A["critical_failed"] == 0 == B["critical_failed"]
+    k4 = text(s, 8.85, 5.0, 4.03, 1.1, [[("Honest: ", {"bold": True, "color": ORANGE}),
+                                         (f"A already passed all 4 traps. B passed {B['passed']}/28 — "
+                                          "perfect on 28 cases ≠ perfect in production.", {})]], size=12)
     source(s, f"Source: runs/demo/A-baseline.json ({RUNS['A']['provenance']} — recorded real Gemini responses) · "
               f"runs/demo/B-improved.json ({RUNS['B']['provenance']}) · dataset {RUNS['B']['dataset']}")
     animate(s, [[gf], [k1, k2, k3], [k4]])
 
 
 def build_investigate(s):
-    c = RUNS["A"]["cases"]["X01"]
-    q = card(s, X0, 1.1, 5.9, 4.0, "Case X01 · config A · FAIL", [
+    c = RUNS["C"]["cases"]["X01"]
+    assert not c["passed"] and c["retrieved"] == ["APX-1"] and c["judge"] == "supported", c
+    assert RUNS["A"]["cases"]["X01"]["retrieved"][:2] == ["APX-1", "HR-02"] == RUNS["B"]["cases"]["X01"]["retrieved"][:2]
+    q = card(s, X0, 1.1, 5.9, 4.0, "Case X01 · config C · FAIL", [
         [("Q: ", {"bold": True}), (c["question"], {"italic": True})],
         [("A: ", {"bold": True}), (c["answer"], {"color": RED, "bold": True})],
         [("Retrieved: ", {"bold": True}), ("  →  ".join(c["retrieved"]), {})],
         [("Cited: ", {"bold": True}), (", ".join(c["citations"]), {"color": RED})],
         [("Judge faithfulness: ", {"bold": True}), (str(c["judge"]), {})],
-        [("Expected: ", {"bold": True}), ("35% (ORB-03)", {"color": GREEN, "bold": True})]], accent=RED, size=15, body_bullets=False)
-    steps = [("1", "Was the evidence retrieved?", "Yes — ORB-03 at rank 2 (recall = 1)"),
-             ("2", "What ranked first?", "APX-1 (ORBIT-6): its wording matches the question"),
-             ("3", "Could the model tell it was legacy?", "No — config A shows only “[APX-1]”, not the title"),
-             ("4", "Which layer failed?", "Retrieval ranking + generation → fix both")]
+        [("Expected: ", {"bold": True}), ("24 days (HR-02)", {"color": GREEN, "bold": True})]], accent=RED, size=15, body_bullets=False)
+    steps = [("1", "Was the evidence retrieved?", "No — top-k = 1 kept only APX-1 (recall = 0)"),
+             ("2", "What ranked first?", "APX-1 (2025) — for A and B too; they survived via HR-02 at rank 2"),
+             ("3", "Did the judge catch it?", "No — “supported”: faithful to the passage ≠ correct"),
+             ("4", "Which layer failed?", "Retrieval (2026 passage cut) + generation (v3 has no 2025 rule)")]
     groups = []
     for i, (n, qq, a) in enumerate(steps):
         y = 1.1 + i * 1.25
@@ -862,7 +875,8 @@ def build_costcut(s):
         " generation:", ("-  prompt_file: prompts/prompt_v2.txt", RGBColor(0xFF, 0x8A, 0x8A)),
         ("+  prompt_file: prompts/prompt_v3.txt", RGBColor(0x8A, 0xE6, 0xA8))], size=12)
     pv3 = text(s, X0, 4.4, 5.4, 0.9, [[("prompt_v3: ", {"bold": True, "color": NAVY}),
-                                      ("“You are the ORBIT-7 assistant. Answer the question briefly using the excerpt.”", {"italic": True})]],
+                                      (f"“{(ROOT / 'prompts' / 'prompt_v3.txt').read_text(encoding='utf-8').strip()}”",
+                                       {"italic": True})]],
                size=12)
     def money(v):
         return f"${v:.5f}"
@@ -871,7 +885,7 @@ def build_costcut(s):
             ["Input tokens / case", f"{B['input_tokens_per_case']:.0f}", f"{C['input_tokens_per_case']:.0f}"],
             ["Gen. cost / case*", money(B["generation_cost_per_case_usd"]), money(C["generation_cost_per_case_usd"])],
             ["Cases passed (of 28)", str(B["passed"]), str(C["passed"])],
-            ["ORBIT-6 traps failed", str(B["critical_failed"]), str(C["critical_failed"])],
+            ["2025-policy traps failed", str(B["critical_failed"]), str(C["critical_failed"])],
             ["Abstention accuracy", pct(B["abstention_accuracy"]), pct(C["abstention_accuracy"])],
             ["Correctness", pct(B["correctness"]), pct(C["correctness"])],
             ["Precision@k", pct(B["precision_at_k"]), pct(C["precision_at_k"]) + "  ↑"],
@@ -892,7 +906,7 @@ def build_gate(s):
     rules = load_gate_rules()
     rl = card(s, X0, 1.1, 5.6, 3.55, "Rules (configs/gate.yaml)", [
         f"FAIL if abstention accuracy < {rules['min_abstention_accuracy'] * 100:.0f}%",
-        "FAIL if ANY ORBIT-6 trap fails",
+        "FAIL if ANY outdated-policy trap fails",
         f"FAIL if correctness drops > {rules['max_correctness_drop_pp']:.0f} pp vs reference",
         f"FAIL if Recall@k drops > {rules['max_recall_drop_pp']:.0f} pp vs reference",
         f"FAIL if error rate > {rules['max_error_rate'] * 100:.0f}%",
@@ -911,8 +925,10 @@ def build_gate(s):
     inc = None
     if q:
         assert q["decision"] == "INCONCLUSIVE"
+        q_err = next(r["observed"] for r in q["rules"] if r["id"] == "error_rate")
         inc = card(s, 6.3, 3.75, 6.58, 1.7, "True story: INCONCLUSIVE",
-                   "C’s first run hit the free-tier quota mid-run. The gate refused to judge quality on missing evidence — "
+                   f"C’s first run hit the free-tier per-minute limit (15 requests/min): {round(q_err * 28)} of 28 cases errored. "
+                   "The gate refused to judge quality on missing evidence — "
                    "“we couldn’t measure” must never become “it’s fine”.", accent=AMBER, size=12)
     note = text(s, X0, 4.85, 5.6, 0.8, "The gate uses only labelled, deterministic metrics — never the judge score.",
                 size=12, bold=True, color=ORANGE)
@@ -982,7 +998,7 @@ def build_practices(s):
 def build_limits(s):
     l1 = card(s, X0, 1.1, 6.05, 4.95, "What this demo does NOT prove", [
         "28 hand-written cases → one case ≈ 3.6 percentage points",
-        "Synthetic manual; real documents are messier",
+        "Fictional handbook; real documents are messier",
         "Free-tier judge is a small, uncalibrated model",
         "Gemini runs at default temperature → results vary; we replay recorded real runs",
         "Offline evaluation ≠ production quality",
@@ -998,7 +1014,7 @@ def build_limits(s):
 
 
 BUILDERS = {
-    "coldopen": ("Our assistant just answered a crew question", build_coldopen),
+    "coldopen": ("Our assistant just answered an employee's question", build_coldopen),
     "whyeval": ("It answered. It was wrong.", build_whyeval),
     "tests": ("Traditional tests vs LLM evaluation", build_tests),
     "levels": ("Four levels of evaluation", build_levels),
@@ -1064,7 +1080,7 @@ def main() -> int:
             shp.text_frame.paragraphs[1].runs[0].text = "GenAI intern session  ·  3 November 2026"
     # agenda
     agenda_items = ["Why evaluate LLM applications?", "How to evaluate: datasets, metrics, judges",
-                    "Live project: break, measure and fix ORBIT-7", "LLMOps: version, trace, monitor, gate",
+                    "Live project: break, measure and fix the HR bot", "LLMOps: version, trace, monitor, gate",
                     "Tools, best practices and Q&A"]
     groups = sorted([g for g in agenda.shapes if g.shape_type == 6 and g.top > Inches(1.5)], key=lambda g: g.top)
     for g, item in zip(groups, agenda_items):
@@ -1082,7 +1098,6 @@ def main() -> int:
         set_heading_pair(next(s for s in sl.placeholders), head, sub)
         pic = next(s for s in sl.shapes if s.shape_type == 13 and s.name == "Picture 4")
         replace_picture(sl, pic, IMG / img)
-        pic.crop_left, pic.crop_bottom = 0.19, 0.19   # drop the app sidebar, keep the 16:9 frame
         pic.line.color.rgb = DARK
         pic.line.width = Pt(2.5)
         slides[key] = sl

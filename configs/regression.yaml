@@ -5,7 +5,7 @@ name: C-costcut
 label: "C · Cost-cut"
 description: >
   Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the
-  prompt shortened to one line (the abstention and ORBIT-6 rules were removed).
+  prompt shortened to one line (the abstention and superseded-policy rules were removed).
 retrieval:
   strategy: hybrid
   chunk_size: 400

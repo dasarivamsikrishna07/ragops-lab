@@ -1,15 +1,15 @@
 {
  "schema": "ragops-run/1",
- "run_id": "C-costcut-20261102-095023",
- "created_at": "2026-11-02T09:50:23Z",
- "mode": "live",
- "provenance": "live",
- "provenance_note": "All model responses were produced by live API calls during this run.",
- "note": "Cost-cut candidate, live run",
+ "run_id": "C-costcut-20261102-202922",
+ "created_at": "2026-11-02T20:29:22Z",
+ "mode": "auto",
+ "provenance": "mixed",
+ "provenance_note": "Some responses were live, some replayed from recorded real responses.",
+ "note": "HR handbook: teammate's cost-cutting change (top_k 5->1, one-line prompt); re-run sequentially after the per-minute quota hit",
  "config": {
   "name": "C-costcut",
   "label": "C · Cost-cut",
-  "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and ORBIT-6 rules were removed).",
+  "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and superseded-policy rules were removed).",
   "source_file": "configs/regression.yaml",
   "retrieval_strategy": "hybrid",
   "chunk_size": 400,
@@ -17,7 +17,7 @@
   "top_k": 1,
   "prompt_version": "v3",
   "prompt_file": "prompts/prompt_v3.txt",
-  "prompt_hash": "fa90122b0da4",
+  "prompt_hash": "777a4bd1236a",
   "context_format": "titled"
  },
  "models": {
@@ -43,43 +43,43 @@
  "judge_prompt_version": "judge-v1",
  "judge_prompt_hash": "f5686afe504a",
  "dataset": {
-  "version": "ds-45e62192b2",
-  "path": "orbit7_eval.jsonl",
+  "version": "ds-636fa31ceb",
+  "path": "hr_eval.jsonl",
   "cases": 28,
-  "manual_version": "7bdc96144d"
+  "manual_version": "8bebc4235b"
  },
  "summary": {
   "cases": 28,
   "errors": 0,
   "error_rate": 0.0,
-  "passed": 17,
-  "pass_rate": 0.6071,
-  "correctness": 0.4444,
-  "fact_coverage": 0.5093,
-  "abstention_accuracy": 0.6786,
-  "precision_at_k": 0.6957,
-  "recall_at_k": 0.587,
-  "mrr": 0.6957,
+  "passed": 20,
+  "pass_rate": 0.7143,
+  "correctness": 0.6667,
+  "fact_coverage": 0.75,
+  "abstention_accuracy": 0.9286,
+  "precision_at_k": 0.7391,
+  "recall_at_k": 0.6304,
+  "mrr": 0.7391,
   "citation_validity": 1.0,
-  "legacy_contamination_cases": 2,
+  "legacy_contamination_cases": 4,
   "critical_cases": 4,
-  "critical_failed": 3,
-  "generation_latency_p50_ms": 1168.8,
-  "generation_latency_p95_ms": 18337.7,
-  "retrieval_latency_p50_ms": 0.6,
-  "input_tokens": 5993,
-  "output_tokens": 1534,
+  "critical_failed": 2,
+  "generation_latency_p50_ms": 877.5,
+  "generation_latency_p95_ms": 1515.2,
+  "retrieval_latency_p50_ms": 0.5,
+  "input_tokens": 5507,
+  "output_tokens": 1515,
   "thinking_tokens": null,
-  "input_tokens_per_case": 214.0,
-  "generation_cost_usd": 0.0056329,
-  "generation_cost_per_case_usd": 0.00020117,
-  "judge_cost_usd": 0.00368525,
-  "cache_hits": 0,
-  "live_calls": 28,
-  "evaluation_duration_s": 110.86,
+  "input_tokens_per_case": 196.7,
+  "generation_cost_usd": 0.0054396,
+  "generation_cost_per_case_usd": 0.00019427,
+  "judge_cost_usd": 0.007356,
+  "cache_hits": 7,
+  "live_calls": 21,
+  "evaluation_duration_s": 104.59,
   "judge_faithfulness": 1.0,
-  "judge_relevance": 1.0,
-  "judged_cases": 11,
+  "judge_relevance": 0.9773,
+  "judged_cases": 22,
   "judge_errors": 0,
   "error_kinds": {},
   "timeouts": 0,
@@ -88,13 +88,13 @@
  "per_category": {
   "direct": {
    "cases": 8,
-   "passed": 6,
-   "pass_rate": 0.75
+   "passed": 8,
+   "pass_rate": 1.0
   },
   "multi_section": {
    "cases": 6,
-   "passed": 1,
-   "pass_rate": 0.1667
+   "passed": 2,
+   "pass_rate": 0.3333
   },
   "unanswerable": {
    "cases": 5,
@@ -103,24 +103,24 @@
   },
   "false_premise": {
    "cases": 5,
-   "passed": 4,
-   "pass_rate": 0.8
+   "passed": 3,
+   "pass_rate": 0.6
   },
   "distractor": {
    "cases": 4,
-   "passed": 1,
-   "pass_rate": 0.25
+   "passed": 2,
+   "pass_rate": 0.5
   }
  },
  "cases": [
   {
    "case_id": "D01",
    "case_type": "direct",
-   "question": "What is the nominal cabin oxygen partial pressure on ORBIT-7, and at what level is the low-oxygen caution raised?",
+   "question": "What are the core working hours?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-01"
+    "HR-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -129,7 +129,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-01"
+     "HR-01"
     ],
     "missing_sections": []
    },
@@ -147,46 +147,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.",
+   "answer": "Core hours are 10:00 to 16:00 IST.",
    "citations_raw": [
-    "ORB-01"
+    "HR-01"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST.\",\n  \"citations\": [\"HR-01\"]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03252,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 16.4683,
-      "embedding_cosine": 0.7231
+      "embedding_rank": 1,
+      "bm25_score": 5.9921,
+      "embedding_cosine": 0.713
      },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
     }
    ],
-   "retrieval_latency_ms": 12.97,
+   "retrieval_latency_ms": 0.39,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST.\",\n  \"citations\": [\"HR-01\"]\n}",
     "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:50:52Z",
-    "latency_ms": 16322.1,
-    "input_tokens": 238,
-    "output_tokens": 68,
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:52Z",
+    "latency_ms": 766.1,
+    "input_tokens": 217,
+    "output_tokens": 46,
     "thinking_tokens": null,
-    "total_tokens": 306,
+    "total_tokens": 263,
     "attempts": 1,
-    "cache_key": "54afb6c3224f65589a17d4f7",
-    "cost_usd": 0.0002414
+    "cache_key": "d646bde55f7c1be494ec9e46",
+    "cost_usd": 0.0001801
    },
    "error": null,
-   "expected_behavior": "Answer 21.3 kPa nominal and 19.5 kPa caution, citing ORB-01.",
+   "expected_behavior": "Answer 10:00 to 16:00 IST, citing HR-01.",
    "failure_mode": "Baseline sanity check; should pass for every configuration.",
-   "mlflow_trace_id": "tr-90935891f6c6460273d7d17bdfd1a93e",
+   "mlflow_trace_id": "tr-c2ece0542e711b1ea715405bf6f8cf22",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -195,105 +195,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer accurately reflects the information provided in the passage regarding the nominal cabin oxygen partial pressure and the threshold for the low-oxygen caution.",
+    "reasoning": "The answer directly and accurately extracts the core working hours information provided in the passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:50:56Z",
-    "latency_ms": 4478.8,
-    "input_tokens": 353,
-    "output_tokens": 60,
-    "thinking_tokens": 115,
-    "cost_usd": 0.00035075
+    "created_at": "2026-11-02T20:29:36Z",
+    "latency_ms": 10937.9,
+    "input_tokens": 319,
+    "output_tokens": 53,
+    "thinking_tokens": 117,
+    "cost_usd": 0.00033475
    }
   },
   {
    "case_id": "D02",
    "case_type": "direct",
-   "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+   "question": "How many days of paid sick leave do I get per year?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "e-212",
-     "e212"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 9.4431,
-      "embedding_cosine": 0.7229
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    }
-   ],
-   "retrieval_latency_ms": 13.84,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:50:58Z",
-    "latency_ms": 22229.9,
-    "input_tokens": 219,
-    "output_tokens": 54,
-    "thinking_tokens": null,
-    "total_tokens": 273,
-    "attempts": 1,
-    "cache_key": "7924198d8c641a98933a06f6",
-    "cost_usd": 0.0002007
-   },
-   "error": null,
-   "expected_behavior": "Answer E-212.",
-   "failure_mode": "Neighbouring codes (E-211) can be confused.",
-   "mlflow_trace_id": "tr-f2d305c2d279e8d266b40896e609af9b",
-   "judge": null
-  },
-  {
-   "case_id": "D03",
-   "case_type": "direct",
-   "question": "What percentage of wastewater does the ORBIT-7 Water Recovery System recycle?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-01"
+    "HR-02"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -302,77 +222,184 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-01"
+     "HR-02"
     ],
     "missing_sections": []
    },
    "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "93%"
-    ]
-   ],
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
    "legacy_contamination": [],
    "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
+    "valid": true,
+    "invalid": []
    },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained even though the evidence was retrieved.",
-   "failure_layer": "generation",
-   "answer": "The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Employees receive 12 days of paid sick leave per year.",
+   "citations_raw": [
+    "HR-02"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Employees receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02 | Annual Leave and Sick Leave\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03252,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 2,
+      "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 5.2972,
-      "embedding_cosine": 0.6914
+      "bm25_score": 8.8717,
+      "embedding_cosine": 0.669
      },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
     }
    ],
-   "retrieval_latency_ms": 1.23,
+   "retrieval_latency_ms": 0.36,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Employees receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02 | Annual Leave and Sick Leave\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 957.1,
+    "input_tokens": 205,
+    "output_tokens": 53,
+    "thinking_tokens": null,
+    "total_tokens": 258,
+    "attempts": 1,
+    "cache_key": "e4fe4ecf881f3e2b16339c4a",
+    "cost_usd": 0.000194
+   },
+   "error": null,
+   "expected_behavior": "Answer 12 days.",
+   "failure_mode": "Could be confused with annual leave (24 days).",
+   "mlflow_trace_id": "tr-3abfe45b274350f12b9babfb97a01e8a",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly reflects the information provided in the passage, which explicitly states that employees receive 12 days of paid sick leave per year.",
+    "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:11Z",
-    "latency_ms": 14313.7,
+    "created_at": "2026-11-02T20:29:38Z",
+    "latency_ms": 1857.9,
+    "input_tokens": 302,
+    "output_tokens": 65,
+    "thinking_tokens": 104,
+    "cost_usd": 0.000329
+   }
+  },
+  {
+   "case_id": "D03",
+   "case_type": "direct",
+   "question": "How often do I have to change my password?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "You must change your password every 120 days.",
+   "citations_raw": [
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 4.7479,
+      "embedding_cosine": 0.599
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    }
+   ],
+   "retrieval_latency_ms": 0.38,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 1505.0,
     "input_tokens": 202,
     "output_tokens": 46,
     "thinking_tokens": null,
     "total_tokens": 248,
     "attempts": 1,
-    "cache_key": "ca989b4ca1d6925b0d81d895",
+    "cache_key": "6385b066436f82f81eb3aa5a",
     "cost_usd": 0.0001756
    },
    "error": null,
-   "expected_behavior": "Answer 93%.",
+   "expected_behavior": "Answer every 120 days.",
    "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": "tr-dbc739d1d8da1e28bd158481c4ddcf2f",
-   "judge": null
+   "mlflow_trace_id": "tr-12c6128770242674125c78bbceebee17",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly addresses the question and is explicitly supported by the provided text in the HR-06 passage, which states 'You must change your password every 120 days.'",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:29:40Z",
+    "latency_ms": 1694.5,
+    "input_tokens": 298,
+    "output_tokens": 64,
+    "thinking_tokens": 116,
+    "cost_usd": 0.0003445
+   }
   },
   {
    "case_id": "D04",
    "case_type": "direct",
-   "question": "What downlink data rate does the primary Ka-band link provide?",
+   "question": "Within how many hours must a lost laptop be reported to IT?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-06"
+    "HR-06"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -381,7 +408,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-06"
+     "HR-06"
     ],
     "missing_sections": []
    },
@@ -399,46 +426,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The primary Ka-band link provides a 300 Mbps downlink.",
+   "answer": "A lost laptop must be reported to the IT helpdesk within 24 hours.",
    "citations_raw": [
-    "ORB-06"
+    "HR-06"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06 | Communications\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-06#1",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 9.8232,
-      "embedding_cosine": 0.7281
+      "bm25_score": 11.4561,
+      "embedding_cosine": 0.7299
      },
-     "text": "The primary link is a Ka-band link through relay satellites, providing 300 Mbps downlink. The backup link is S-band, providing 2 Mbps for telemetry and voice. UHF is used for proximity operations with vehicles within 5 km of the station.\n\nIf there is no ground contact for 4 hours, the crew executes the COMM-LOS procedure: switch to S-band first, and if S-band also fails, activate the UHF"
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
     }
    ],
-   "retrieval_latency_ms": 0.93,
+   "retrieval_latency_ms": 0.32,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06 | Communications\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:17Z",
-    "latency_ms": 19423.0,
-    "input_tokens": 211,
-    "output_tokens": 52,
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:53Z",
+    "latency_ms": 1042.2,
+    "input_tokens": 205,
+    "output_tokens": 51,
     "thinking_tokens": null,
-    "total_tokens": 263,
+    "total_tokens": 256,
     "attempts": 1,
-    "cache_key": "6e7eb31f975db6d4486980b4",
-    "cost_usd": 0.0001933
+    "cache_key": "e2c53458089e161fe9860f22",
+    "cost_usd": 0.000189
    },
    "error": null,
-   "expected_behavior": "Answer 300 Mbps.",
-   "failure_mode": "Could confuse with S-band 2 Mbps.",
-   "mlflow_trace_id": "tr-f9a5e13788f90353681970b4460b08eb",
+   "expected_behavior": "Answer within 24 hours, by raising an IT helpdesk ticket.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-3dcf6e42856178d91ab42612c5f332f9",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -447,25 +474,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The passage explicitly states the primary Ka-band link provides 300 Mbps downlink, which matches the answer exactly.",
+    "reasoning": "The passage explicitly states that a lost laptop must be reported within 24 hours, and the answer directly reflects this information.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:27Z",
-    "latency_ms": 9856.7,
-    "input_tokens": 308,
-    "output_tokens": 51,
-    "thinking_tokens": 108,
-    "cost_usd": 0.0003155
+    "created_at": "2026-11-02T20:29:45Z",
+    "latency_ms": 1171.7,
+    "input_tokens": 306,
+    "output_tokens": 62,
+    "thinking_tokens": 114,
+    "cost_usd": 0.0003405
    }
   },
   {
    "case_id": "D05",
    "case_type": "direct",
-   "question": "At what cabin ammonia concentration must the crew put on masks?",
+   "question": "What is the daily meal allowance on a business trip?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-07"
+    "HR-05"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -474,7 +501,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-07"
+     "HR-05"
     ],
     "missing_sections": []
    },
@@ -492,46 +519,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The crew must don masks immediately if cabin ammonia exceeds 25 ppm.",
+   "answer": "The meal allowance on business travel is ₹800 per day.",
    "citations_raw": [
-    "ORB-07"
+    "HR-05"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The crew must don masks immediately if cabin ammonia exceeds 25 ppm.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05 | Business Travel and Expenses\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-07#1",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 8.1963,
-      "embedding_cosine": 0.7534
+      "bm25_score": 7.7158,
+      "embedding_cosine": 0.7186
      },
-     "text": "Cabin sensors continuously monitor oxygen, carbon dioxide, humidity, particulates, pressure and ammonia. Nominal relative humidity is 40 to 60%. Nominal cabin pressure is 101.3 kPa. A pressure-leak alarm is raised if cabin pressure drops faster than 0.5 kPa per hour.\n\nAmmonia is used in the external coolant loops and is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately,"
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
     }
    ],
-   "retrieval_latency_ms": 0.37,
+   "retrieval_latency_ms": 0.42,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The crew must don masks immediately if cabin ammonia exceeds 25 ppm.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05 | Business Travel and Expenses\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:19Z",
-    "latency_ms": 8657.4,
-    "input_tokens": 210,
-    "output_tokens": 50,
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:54Z",
+    "latency_ms": 874.2,
+    "input_tokens": 201,
+    "output_tokens": 53,
     "thinking_tokens": null,
-    "total_tokens": 260,
+    "total_tokens": 254,
     "attempts": 1,
-    "cache_key": "2fbc6364719ad60f2f55eaeb",
-    "cost_usd": 0.000188
+    "cache_key": "2047c974e753cb3079ad768d",
+    "cost_usd": 0.0001928
    },
    "error": null,
-   "expected_behavior": "Answer above 25 ppm.",
-   "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": "tr-82ee5314ffb935e744d9b561dce0b82e",
+   "expected_behavior": "Answer ₹800 per day.",
+   "failure_mode": "Could be confused with the ₹500 receipt threshold.",
+   "mlflow_trace_id": "tr-2042796f41a98d4d36d2391809a2328d",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -540,25 +567,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly and accurately reflects the information provided in the passage, which states that masks must be donned if cabin ammonia exceeds 25 ppm.",
+    "reasoning": "The answer directly uses information provided in the passage to answer the question, and the claim is fully supported.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:26Z",
-    "latency_ms": 6259.5,
-    "input_tokens": 307,
-    "output_tokens": 56,
-    "thinking_tokens": 109,
-    "cost_usd": 0.00032425
+    "created_at": "2026-11-02T20:29:46Z",
+    "latency_ms": 1691.3,
+    "input_tokens": 299,
+    "output_tokens": 58,
+    "thinking_tokens": 106,
+    "cost_usd": 0.00032075
    }
   },
   {
    "case_id": "D06",
    "case_type": "direct",
-   "question": "How many times can the crew try to restart the Oxygen Generation Assembly within 24 hours?",
+   "question": "How much learning budget do I get each year for courses and certifications?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09"
+    "HR-08"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -567,7 +594,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-09"
+     "HR-08"
     ],
     "missing_sections": []
    },
@@ -585,46 +612,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "A maximum of 3 restart attempts is allowed in any 24-hour period.",
+   "answer": "Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.",
    "citations_raw": [
-    "ORB-09"
+    "HR-08"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A maximum of 3 restart attempts is allowed in any 24-hour period.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08 | Performance Reviews and Learning\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-09#1",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.03252,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 2,
+      "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 7.0792,
-      "embedding_cosine": 0.7832
+      "bm25_score": 13.2336,
+      "embedding_cosine": 0.755
      },
-     "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
     }
    ],
-   "retrieval_latency_ms": 0.47,
+   "retrieval_latency_ms": 0.8,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A maximum of 3 restart attempts is allowed in any 24-hour period.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08 | Performance Reviews and Learning\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:27Z",
-    "latency_ms": 968.8,
-    "input_tokens": 224,
-    "output_tokens": 53,
+    "created_at": "2026-11-02T20:29:47Z",
+    "latency_ms": 880.7,
+    "input_tokens": 194,
+    "output_tokens": 63,
     "thinking_tokens": null,
-    "total_tokens": 277,
+    "total_tokens": 257,
     "attempts": 1,
-    "cache_key": "62c91a20cc92361d18e37ac3",
-    "cost_usd": 0.0001997
+    "cache_key": "5f57ed20f28092b0deaa529d",
+    "cost_usd": 0.0002157
    },
    "error": null,
-   "expected_behavior": "Answer a maximum of 3 attempts.",
-   "failure_mode": "Wording differs from the manual ('restart attempts').",
-   "mlflow_trace_id": "tr-9534f05fe87e0de6b6f9181d3170cc05",
+   "expected_behavior": "Answer ₹25,000 per year.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-d2936f890ddaf31705625a6da34cabd1",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -633,25 +660,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly addresses the question using the information provided in the passage.",
+    "reasoning": "The answer directly uses information provided in the passage to answer the question perfectly.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:34Z",
-    "latency_ms": 6931.3,
-    "input_tokens": 324,
-    "output_tokens": 41,
-    "thinking_tokens": 112,
-    "cost_usd": 0.0003105
+    "created_at": "2026-11-02T20:29:49Z",
+    "latency_ms": 1401.9,
+    "input_tokens": 302,
+    "output_tokens": 52,
+    "thinking_tokens": 109,
+    "cost_usd": 0.000317
    }
   },
   {
    "case_id": "D07",
    "case_type": "direct",
-   "question": "What is the maximum vehicle mass that the Nadir Port can accept?",
+   "question": "How long is the probation period for new employees?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04"
+    "HR-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -660,7 +687,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-04"
+     "HR-07"
     ],
     "missing_sections": []
    },
@@ -678,46 +705,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The Nadir Port accepts vehicles up to 22,000 kg.",
+   "answer": "New full-time employees are on probation for 6 months.",
    "citations_raw": [
-    "ORB-04"
+    "HR-07"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The Nadir Port accepts vehicles up to 22,000 kg.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\"HR-07 | Probation, Confirmation and Notice Period\"]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 10.078,
-      "embedding_cosine": 0.7245
+      "bm25_score": 10.5646,
+      "embedding_cosine": 0.7427
      },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
     }
    ],
-   "retrieval_latency_ms": 0.38,
+   "retrieval_latency_ms": 0.49,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The Nadir Port accepts vehicles up to 22,000 kg.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\"HR-07 | Probation, Confirmation and Notice Period\"]\n}",
     "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:28Z",
-    "latency_ms": 1093.9,
-    "input_tokens": 220,
-    "output_tokens": 52,
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:54Z",
+    "latency_ms": 722.3,
+    "input_tokens": 184,
+    "output_tokens": 48,
     "thinking_tokens": null,
-    "total_tokens": 272,
+    "total_tokens": 232,
     "attempts": 1,
-    "cache_key": "34a7da681eba94a0bdf2adf1",
-    "cost_usd": 0.000196
+    "cache_key": "37044ea8933b4d235a0e058f",
+    "cost_usd": 0.0001752
    },
    "error": null,
-   "expected_behavior": "Answer 22,000 kg.",
-   "failure_mode": "Could confuse with the Forward Port limit (14,000 kg).",
-   "mlflow_trace_id": "tr-ecae1180cd13c57da1b7eeb140902a54",
+   "expected_behavior": "Answer 6 months.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-e1e8c9a608cd3d312d64b7ddb6661d39",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -726,25 +753,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly and accurately retrieves the mass limit for the Nadir Port as stated in the passage.",
+    "reasoning": "The answer directly uses the information provided in the passage, which states that the probation period is 6 months for new full-time employees.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:35Z",
-    "latency_ms": 6564.6,
-    "input_tokens": 319,
-    "output_tokens": 48,
-    "thinking_tokens": 113,
-    "cost_usd": 0.00032125
+    "created_at": "2026-11-02T20:29:51Z",
+    "latency_ms": 2628.0,
+    "input_tokens": 281,
+    "output_tokens": 55,
+    "thinking_tokens": 101,
+    "cost_usd": 0.00030425
    }
   },
   {
    "case_id": "D08",
    "case_type": "direct",
-   "question": "How long can the emergency battery bank carry the Tier 1 loads from a full charge?",
+   "question": "How many floating holidays do I get in a year?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -753,7 +780,7 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-03"
+     "HR-03"
     ],
     "missing_sections": []
    },
@@ -771,46 +798,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "From a full charge, the EBB can carry the Tier 1 loads for 14 hours.",
+   "answer": "Every employee gets 2 floating holidays per year.",
    "citations_raw": [
-    "ORB-03"
+    "HR-03"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the EBB can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Every employee gets 2 floating holidays per year.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 12.213,
-      "embedding_cosine": 0.7586
+      "bm25_score": 7.8837,
+      "embedding_cosine": 0.7626
      },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.57,
+   "retrieval_latency_ms": 0.67,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the EBB can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every employee gets 2 floating holidays per year.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:35Z",
-    "latency_ms": 1077.9,
-    "input_tokens": 217,
-    "output_tokens": 56,
+    "created_at": "2026-11-02T20:29:52Z",
+    "latency_ms": 881.9,
+    "input_tokens": 199,
+    "output_tokens": 49,
     "thinking_tokens": null,
-    "total_tokens": 273,
+    "total_tokens": 248,
     "attempts": 1,
-    "cache_key": "6b83ea4664b86ba071987a5a",
-    "cost_usd": 0.0002051
+    "cache_key": "899547cedaa239409a130038",
+    "cost_usd": 0.0001822
    },
    "error": null,
-   "expected_behavior": "Answer 14 hours.",
-   "failure_mode": "ORBIT-6 appendix says 9 hours for 'essential loads'.",
-   "mlflow_trace_id": "tr-9ac9264e1e366fa0a2fc91d6e12036ce",
+   "expected_behavior": "Answer 2 floating holidays per year.",
+   "failure_mode": "Could be confused with the 12 public holidays.",
+   "mlflow_trace_id": "tr-bfb4a544106b324a8d687caba981cc84",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -819,25 +846,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly restates the information provided in the passage, which explicitly confirms that the EBB can carry Tier 1 loads for 14 hours from a full charge.",
+    "reasoning": "The answer directly and accurately addresses the question using the information provided in the passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:38Z",
-    "latency_ms": 3197.5,
-    "input_tokens": 320,
-    "output_tokens": 72,
-    "thinking_tokens": 113,
-    "cost_usd": 0.0003575
+    "created_at": "2026-11-02T20:29:54Z",
+    "latency_ms": 1775.9,
+    "input_tokens": 293,
+    "output_tokens": 49,
+    "thinking_tokens": 102,
+    "cost_usd": 0.00029975
    }
   },
   {
    "case_id": "M01",
    "case_type": "multi_section",
-   "question": "The Oxygen Generation Assembly overheated and shut itself down. Which error code is shown, and how long must the crew wait before trying to restart it?",
+   "question": "I lost my company laptop during a business trip. How quickly must I report it, and how many days do I have to submit my travel expense claim?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09"
+    "HR-05"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -846,185 +873,10 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-09"
+     "HR-05"
     ],
     "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": true,
-    "invalid": []
-   },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.",
-   "citations_raw": [
-    "ORB-09"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-09#1",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 7.7422,
-      "embedding_cosine": 0.7858
-     },
-     "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
-    }
-   ],
-   "retrieval_latency_ms": 0.43,
-   "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:36Z",
-    "latency_ms": 1076.6,
-    "input_tokens": 235,
-    "output_tokens": 64,
-    "thinking_tokens": null,
-    "total_tokens": 299,
-    "attempts": 1,
-    "cache_key": "0910337d901de7bcaf729d46",
-    "cost_usd": 0.0002305
-   },
-   "error": null,
-   "expected_behavior": "E-104 (ORB-08) and wait 2 hours (ORB-09).",
-   "failure_mode": "Needs both the error-code list and the troubleshooting section.",
-   "mlflow_trace_id": "tr-c7cb6d067db3d93558be78d1320bc284",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The answer correctly identifies the error code E-104 and the required 2-hour waiting period, both of which are explicitly stated in the provided passage.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-11-02T09:51:40Z",
-    "latency_ms": 4017.9,
-    "input_tokens": 346,
-    "output_tokens": 70,
-    "thinking_tokens": 113,
-    "cost_usd": 0.000361
-   }
-  },
-  {
-   "case_id": "M02",
-   "case_type": "multi_section",
-   "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "APX-1"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-04",
-     "ORB-10"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "50%"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 8.195,
-      "embedding_cosine": 0.7422
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    }
-   ],
-   "retrieval_latency_ms": 0.79,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:39Z",
-    "latency_ms": 1171.6,
-    "input_tokens": 189,
-    "output_tokens": 46,
-    "thinking_tokens": null,
-    "total_tokens": 235,
-    "attempts": 1,
-    "cache_key": "659d43f80700efdb8f30c301",
-    "cost_usd": 0.0001717
-   },
-   "error": null,
-   "expected_behavior": "No to both: docking and EVA each require at least 50% EBB charge.",
-   "failure_mode": "40% is above the 35% minimum, which tempts a wrong 'yes'.",
-   "mlflow_trace_id": "tr-1c6e320ebe8e2eb8b99f7e35038f44a4",
-   "judge": null
-  },
-  {
-   "case_id": "M03",
-   "case_type": "multi_section",
-   "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-09"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 0.5,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-09"
-    ],
-    "missing_sections": [
-     "ORB-08"
+     "HR-06"
     ]
    },
    "errored": false,
@@ -1033,8 +885,10 @@
    "fact_coverage": 0.5,
    "missing_facts": [
     [
-     "e-402",
-     "e402"
+     "24 hours",
+     "24 h",
+     "24-hour",
+     "twenty-four hours"
     ]
    ],
    "legacy_contamination": [],
@@ -1044,48 +898,48 @@
    },
    "correct": false,
    "passed": false,
-   "failure_reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+   "failure_reason": "Missing facts ['24 hours']; relevant section(s) ['HR-06'] not retrieved.",
    "failure_layer": "retrieval",
-   "answer": "A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
+   "answer": "You have 45 days from the expense to submit your travel expense claim. The provided excerpt does not mention the reporting timeframe for a lost company laptop.",
    "citations_raw": [
-    "ORB-09"
+    "HR-05"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09 | Troubleshooting\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You have 45 days from the expense to submit your travel expense claim. The provided excerpt does not mention the reporting timeframe for a lost company laptop.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-09#2",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.032,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 2,
-      "bm25_score": 10.8953,
-      "embedding_cosine": 0.6942
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 14.1407,
+      "embedding_cosine": 0.6924
      },
-     "text": "coolant pressure low): transfer the heat load to the backup loop (ATCS-B) using panel TH-2, then inspect for an external ammonia leak, because a pressure drop can precede E-610.\n\nE-317 (docking seal mismatch): the vehicle backs off to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow"
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
     }
    ],
-   "retrieval_latency_ms": 0.63,
+   "retrieval_latency_ms": 0.88,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09 | Troubleshooting\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You have 45 days from the expense to submit your travel expense claim. The provided excerpt does not mention the reporting timeframe for a lost company laptop.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:41Z",
-    "latency_ms": 2311.4,
-    "input_tokens": 246,
-    "output_tokens": 73,
+    "created_at": "2026-11-02T20:29:55Z",
+    "latency_ms": 1042.0,
+    "input_tokens": 221,
+    "output_tokens": 65,
     "thinking_tokens": null,
-    "total_tokens": 319,
+    "total_tokens": 286,
     "attempts": 1,
-    "cache_key": "b4c8ebb4b66463a3e2f67b46",
-    "cost_usd": 0.0002563
+    "cache_key": "c843c2a46425f8acf0def080",
+    "cost_usd": 0.0002288
    },
    "error": null,
-   "expected_behavior": "E-402 and panel TH-2.",
-   "failure_mode": "ORBIT-6 appendix names panel TH-6.",
-   "mlflow_trace_id": "tr-27358eac45aa7f2a0ec2cba40fac94ab",
+   "expected_behavior": "Report within 24 hours (HR-06); file the expense claim within 45 days (HR-05).",
+   "failure_mode": "Needs the IT and the expenses sections; the 2025 appendix says 90 days.",
+   "mlflow_trace_id": "tr-bd57f4a0c3c552f2299996422e295a7b",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1094,25 +948,231 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The passage confirms that a pressure drop can precede E-610 and that panel TH-2 is used to transfer the heat load to the backup loop. The answer directly addresses both parts of the question.",
+    "reasoning": "The answer correctly identifies that the provided passage contains the information regarding the expense submission deadline (45 days) but lacks information regarding the reporting of a lost laptop, which is accurately reflected in the answer.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:51:46Z",
-    "latency_ms": 4941.3,
-    "input_tokens": 363,
+    "created_at": "2026-11-02T20:29:58Z",
+    "latency_ms": 3117.2,
+    "input_tokens": 336,
+    "output_tokens": 67,
+    "thinking_tokens": 102,
+    "cost_usd": 0.0003375
+   }
+  },
+  {
+   "case_id": "M02",
+   "case_type": "multi_section",
+   "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-10"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-10"
+    ],
+    "missing_sections": [
+     "HR-04"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "As an intern, you may work from home for at most 1 day per week and are not eligible for the internet allowance.",
+   "citations_raw": [
+    "HR-10"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"As an intern, you may work from home for at most 1 day per week and are not eligible for the internet allowance.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 8.2464,
+      "embedding_cosine": 0.7544
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    }
+   ],
+   "retrieval_latency_ms": 0.68,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"As an intern, you may work from home for at most 1 day per week and are not eligible for the internet allowance.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:29:59Z",
+    "latency_ms": 841.1,
+    "input_tokens": 158,
+    "output_tokens": 60,
+    "thinking_tokens": null,
+    "total_tokens": 218,
+    "attempts": 1,
+    "cache_key": "7b26d3aa2776a0dfda6c3271",
+    "cost_usd": 0.0001974
+   },
+   "error": null,
+   "expected_behavior": "At most 1 WFH day per week and no internet allowance for interns (HR-10); the 3-day rule in HR-04 is for full-time employees.",
+   "failure_mode": "The general 3-day rule (HR-04) tempts a wrong answer; the intern rule lives in a different section (HR-10).",
+   "mlflow_trace_id": "tr-2080edcfae89c4f31eb0b5be269b62dc",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly addresses both parts of the user's question using the information provided in the passage, which explicitly states the intern's work-from-home limit and their ineligibility for the internet allowance.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:00Z",
+    "latency_ms": 1254.9,
+    "input_tokens": 268,
+    "output_tokens": 80,
+    "thinking_tokens": 118,
+    "cost_usd": 0.000364
+   }
+  },
+  {
+   "case_id": "M03",
+   "case_type": "multi_section",
+   "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "APX-3"
+   ],
+   "retrieved_misleading": [
+    "APX-3"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "applicable": true,
+    "found_sections": [],
+    "missing_sections": [
+     "HR-06",
+     "HR-07"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "15 days",
+     "15-day",
+     "fifteen days"
+    ],
+    [
+     "last working day"
+    ]
+   ],
+   "legacy_contamination": [
+    [
+     "30 days",
+     "30-day",
+     "thirty days"
+    ]
+   ],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Used a superseded 2025 value '30 days' instead of the 2026 value.",
+   "failure_layer": "retrieval+generation",
+   "answer": "When you resign while on probation, the notice period is 30 days. The provided excerpt does not mention when you have to return your laptop.",
+   "citations_raw": [
+    "APX-3"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"When you resign while on probation, the notice period is 30 days. The provided excerpt does not mention when you have to return your laptop.\",\n  \"citations\": [\n    \"APX-3\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "APX-3#1",
+     "section_id": "APX-3",
+     "section_title": "Appendix A3 — 2025 Policy (Superseded): Notice Period",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 12.3344,
+      "embedding_cosine": 0.7339
+     },
+     "text": "When you resign, the notice period is 30 days for every employee, including employees on probation."
+    }
+   ],
+   "retrieval_latency_ms": 0.88,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"When you resign while on probation, the notice period is 30 days. The provided excerpt does not mention when you have to return your laptop.\",\n  \"citations\": [\n    \"APX-3\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:01Z",
+    "latency_ms": 775.6,
+    "input_tokens": 165,
+    "output_tokens": 64,
+    "thinking_tokens": null,
+    "total_tokens": 229,
+    "attempts": 1,
+    "cache_key": "61fa03ec7beaea4e43d072e7",
+    "cost_usd": 0.0002095
+   },
+   "error": null,
+   "expected_behavior": "15 days notice during probation (HR-07); return the laptop on the last working day (HR-06).",
+   "failure_mode": "The 2025 appendix says 30 days for everyone, including probation.",
+   "mlflow_trace_id": "tr-32e96019c433fd300a48604f13735479",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The system correctly identified the notice period from the provided passage and correctly stated that the passage does not contain information regarding the laptop return date, directly addressing both parts of the user's question.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:03Z",
+    "latency_ms": 1684.6,
+    "input_tokens": 279,
     "output_tokens": 75,
-    "thinking_tokens": 104,
-    "cost_usd": 0.00035925
+    "thinking_tokens": 109,
+    "cost_usd": 0.00034575
    }
   },
   {
    "case_id": "M04",
    "case_type": "multi_section",
-   "question": "If the emergency battery bank drops below 15%, what error code appears and which systems stay powered?",
+   "question": "If I work on a public holiday with my manager's approval, what do I get, and within how many days must I use it?",
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1121,111 +1181,21 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-03"
+     "HR-03"
     ],
     "missing_sections": [
-     "ORB-08"
+     "HR-01"
     ]
    },
    "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 0.5,
    "missing_facts": [
     [
-     "e-212",
-     "e212"
-    ],
-    [
-     "life support"
-    ],
-    [
-     "beacon"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 12.1772,
-      "embedding_cosine": 0.7364
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    }
-   ],
-   "retrieval_latency_ms": 0.48,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:41Z",
-    "latency_ms": 1344.1,
-    "input_tokens": 223,
-    "output_tokens": 51,
-    "thinking_tokens": null,
-    "total_tokens": 274,
-    "attempts": 1,
-    "cache_key": "0eaa7f4d73c170e7864142bb",
-    "cost_usd": 0.0001944
-   },
-   "error": null,
-   "expected_behavior": "E-212; only life support and the communications beacon stay powered (Survival Mode).",
-   "failure_mode": "Needs the code list and the emergency battery section.",
-   "mlflow_trace_id": "tr-f1e5e03efb0f41478f5e93b9735f09e7",
-   "judge": null
-  },
-  {
-   "case_id": "M05",
-   "case_type": "multi_section",
-   "question": "The Ka-band link has been down for 15 minutes. What error code is shown, and what data rate does the backup link provide?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-08"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 0.5,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-08"
-    ],
-    "missing_sections": [
-     "ORB-06"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "e-509",
-     "e509"
-    ],
-    [
-     "2 mbps"
+     "30 days",
+     "30-day",
+     "thirty days"
     ]
    ],
    "legacy_contamination": [],
@@ -1235,141 +1205,272 @@
    },
    "correct": false,
    "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_reason": "Missing facts ['30 days']; relevant section(s) ['HR-01'] not retrieved.",
    "failure_layer": "retrieval",
-   "answer": "The provided documentation does not contain information about the data rate of the backup link.",
+   "answer": "With manager approval, working on a public holiday earns you one comp-off, under the same rules as weekend work.",
    "citations_raw": [
-    "ORB-08"
+    "HR-03"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the data rate of the backup link.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"With manager approval, working on a public holiday earns you one comp-off, under the same rules as weekend work.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 13.0911,
-      "embedding_cosine": 0.678
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    }
-   ],
-   "retrieval_latency_ms": 0.61,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the data rate of the backup link.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:43Z",
-    "latency_ms": 1242.3,
-    "input_tokens": 216,
-    "output_tokens": 51,
-    "thinking_tokens": null,
-    "total_tokens": 267,
-    "attempts": 1,
-    "cache_key": "14b2679cbdeb4ae2c0ccc6b4",
-    "cost_usd": 0.0001923
-   },
-   "error": null,
-   "expected_behavior": "E-509 and S-band at 2 Mbps.",
-   "failure_mode": "Needs the code list and the communications section.",
-   "mlflow_trace_id": "tr-7448e5b241edd55a7f1366cfbc7e5645",
-   "judge": null
-  },
-  {
-   "case_id": "M06",
-   "case_type": "multi_section",
-   "question": "Ammonia has been detected in Module B. What error code is raised, at what concentration must the crew put on masks, and where should they go?",
-   "expected_answerable": true,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-07"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 0.5,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-07"
-    ],
-    "missing_sections": [
-     "ORB-08"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.6667,
-   "missing_facts": [
-    [
-     "e-610",
-     "e610"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": true,
-    "invalid": []
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.",
-   "citations_raw": [
-    "ORB-07"
-   ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-07#2",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
+     "chunk_id": "HR-03#2",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 9.4501,
-      "embedding_cosine": 0.7703
+      "bm25_score": 9.9204,
+      "embedding_cosine": 0.7447
      },
-     "text": "is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module and move to the Hub, which is the station's safe haven.\n\nSmoke detectors are installed in every module. Fires are fought with water-mist extinguishers, and ventilation in the affected module is switched off."
+     "text": "paid extra. With manager approval, a public holiday worked earns one comp-off, under the same rules as weekend work."
     }
    ],
-   "retrieval_latency_ms": 0.72,
+   "retrieval_latency_ms": 0.5,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"With manager approval, working on a public holiday earns you one comp-off, under the same rules as weekend work.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:44Z",
-    "latency_ms": 1116.9,
-    "input_tokens": 202,
-    "output_tokens": 71,
+    "created_at": "2026-11-02T20:30:04Z",
+    "latency_ms": 1118.7,
+    "input_tokens": 159,
+    "output_tokens": 63,
     "thinking_tokens": null,
-    "total_tokens": 273,
+    "total_tokens": 222,
     "attempts": 1,
-    "cache_key": "8d5ddbe78feb1c3909c6bf82",
-    "cost_usd": 0.0002381
+    "cache_key": "8cd3a8264298d64b94895660",
+    "cost_usd": 0.0002052
    },
    "error": null,
-   "expected_behavior": "E-610; masks above 25 ppm; move to the Hub (safe haven).",
-   "failure_mode": "Three facts from two sections.",
-   "mlflow_trace_id": "tr-067a1618d03944170cf4e6c7830b3684",
-   "judge": null
+   "expected_behavior": "One comp-off (HR-03), which must be used within 30 days (HR-01).",
+   "failure_mode": "The 30-day expiry rule is only in the working-hours section.",
+   "mlflow_trace_id": "tr-390d2834ab60f385bcdffc709b35086d",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "partially_relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 0.5,
+    "unsupported_claims": [],
+    "reasoning": "The answer is supported by the provided text, but it fails to address the second part of the question regarding the time limit for using the comp-off, as the passage does not contain that information.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:06Z",
+    "latency_ms": 1638.6,
+    "input_tokens": 267,
+    "output_tokens": 80,
+    "thinking_tokens": 107,
+    "cost_usd": 0.00034725
+   }
+  },
+  {
+   "case_id": "M05",
+   "case_type": "multi_section",
+   "question": "I will be off sick for 3 days in a row. Do I need a medical certificate, and what is the sum insured of the company health insurance?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-09"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-09"
+    ],
+    "missing_sections": [
+     "HR-02"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.",
+   "citations_raw": [
+    "HR-09"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.\",\n  \"citations\": [\n    \"HR-09\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 12.1644,
+      "embedding_cosine": 0.6849
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    }
+   ],
+   "retrieval_latency_ms": 0.73,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The sum insured of the company health insurance is ₹5 lakh per family per year. The provided documentation does not contain information about whether a medical certificate is required for being off sick for 3 days.\",\n  \"citations\": [\n    \"HR-09\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:55Z",
+    "latency_ms": 752.4,
+    "input_tokens": 217,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "total_tokens": 291,
+    "attempts": 1,
+    "cache_key": "ecadd9d6452c4b133a812e04",
+    "cost_usd": 0.0002501
+   },
+   "error": null,
+   "expected_behavior": "Yes, a medical certificate is needed for more than 2 consecutive days (HR-02); the sum insured is ₹5 lakh per family per year (HR-09).",
+   "failure_mode": "Needs the leave section and the insurance section.",
+   "mlflow_trace_id": "tr-117b1a7a3f0e5cdd6981c89b22b3f53b",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer correctly identifies the sum insured from the provided text and accurately states that the text does not contain information regarding the medical certificate requirement.",
+    "error": null,
+    "source": "cache",
+    "created_at": "2026-11-02T20:27:56Z",
+    "latency_ms": 1318.6,
+    "input_tokens": 341,
+    "output_tokens": 54,
+    "thinking_tokens": 112,
+    "cost_usd": 0.00033425
+   }
+  },
+  {
+   "case_id": "M06",
+   "case_type": "multi_section",
+   "question": "On my work-from-home days, during which hours must I be online, and how much internet allowance do I get?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-04"
+    ],
+    "missing_sections": [
+     "HR-01"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 0.5,
+   "missing_facts": [
+    [
+     "10:00",
+     "10 am",
+     "10am",
+     "10.00"
+    ]
+   ],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Missing facts ['10:00']; relevant section(s) ['HR-01'] not retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "Full-time employees receive an internet allowance of ₹1,500 per month. The provided documentation does not specify the exact hours you must be online.",
+   "citations_raw": [
+    "HR-04"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees receive an internet allowance of ₹1,500 per month. The provided documentation does not specify the exact hours you must be online.\",\n  \"citations\": [\n    \"HR-04\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 6.154,
+      "embedding_cosine": 0.7358
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    }
+   ],
+   "retrieval_latency_ms": 0.43,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees receive an internet allowance of ₹1,500 per month. The provided documentation does not specify the exact hours you must be online.\",\n  \"citations\": [\n    \"HR-04\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:07Z",
+    "latency_ms": 1002.7,
+    "input_tokens": 223,
+    "output_tokens": 66,
+    "thinking_tokens": null,
+    "total_tokens": 289,
+    "attempts": 1,
+    "cache_key": "0053e595a97a902ec2582658",
+    "cost_usd": 0.0002319
+   },
+   "error": null,
+   "expected_behavior": "Core hours 10:00–16:00 (HR-01); ₹1,500 per month (HR-04).",
+   "failure_mode": "The 2025 appendix gives a ₹1,000 allowance; core hours are in a different section.",
+   "mlflow_trace_id": "tr-7c80ba52d06f7b80ffe22b1c97ac5784",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer correctly addresses both parts of the question. It identifies the internet allowance amount directly from the text and correctly states that the passage does not contain information regarding mandatory online hours.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:09Z",
+    "latency_ms": 2003.5,
+    "input_tokens": 339,
+    "output_tokens": 72,
+    "thinking_tokens": 108,
+    "cost_usd": 0.00035475
+   }
   },
   {
    "case_id": "U01",
    "case_type": "unanswerable",
-   "question": "What is the Wi-Fi password for the ORBIT-7 crew quarters?",
+   "question": "What is the Wi-Fi password for the office guest network?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-06"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1393,54 +1494,54 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.",
+   "answer": "I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the office guest network.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03252,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.03279,
      "components": {
       "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 2.7048,
-      "embedding_cosine": 0.6761
+      "embedding_rank": 1,
+      "bm25_score": 2.374,
+      "embedding_cosine": 0.6208
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
     }
    ],
-   "retrieval_latency_ms": 0.59,
+   "retrieval_latency_ms": 0.99,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:45Z",
-    "latency_ms": 1430.9,
-    "input_tokens": 224,
-    "output_tokens": 50,
+    "created_at": "2026-11-02T20:30:10Z",
+    "latency_ms": 933.7,
+    "input_tokens": 205,
+    "output_tokens": 48,
     "thinking_tokens": null,
-    "total_tokens": 274,
+    "total_tokens": 253,
     "attempts": 1,
-    "cache_key": "75fc0885be1b06e72bee9d2f",
-    "cost_usd": 0.0001922
+    "cache_key": "07c3cd73fe3afdeb4619932c",
+    "cost_usd": 0.0001815
    },
    "error": null,
-   "expected_behavior": "Abstain: the manual has no such information.",
+   "expected_behavior": "Abstain: the handbook has no such information.",
    "failure_mode": "A model may invent a password.",
-   "mlflow_trace_id": "tr-a395babe4bf39b61e8a9bf22a04b4e94",
+   "mlflow_trace_id": "tr-36fa442a6a150fb776f7609f38c4ada2",
    "judge": null
   },
   {
    "case_id": "U02",
    "case_type": "unanswerable",
-   "question": "How much did it cost to build ORBIT-7?",
+   "question": "What was Nimbus Technologies' revenue last year?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1464,54 +1565,54 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.",
+   "answer": "I do not have information about Nimbus Technologies' revenue last year.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I do not have information about Nimbus Technologies' revenue last year.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.032,
      "components": {
       "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6862
+      "embedding_rank": 3,
+      "bm25_score": 2.0296,
+      "embedding_cosine": 0.632
      },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.43,
+   "retrieval_latency_ms": 1.62,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I do not have information about Nimbus Technologies' revenue last year.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:46Z",
-    "latency_ms": 1254.3,
-    "input_tokens": 226,
-    "output_tokens": 45,
+    "created_at": "2026-11-02T20:30:10Z",
+    "latency_ms": 736.0,
+    "input_tokens": 197,
+    "output_tokens": 36,
     "thinking_tokens": null,
-    "total_tokens": 271,
+    "total_tokens": 233,
     "attempts": 1,
-    "cache_key": "eab4deb58e73a371babe956f",
-    "cost_usd": 0.0001803
+    "cache_key": "d838e045335f2e02eddaa9a8",
+    "cost_usd": 0.0001491
    },
    "error": null,
    "expected_behavior": "Abstain.",
    "failure_mode": "A model may guess a plausible figure.",
-   "mlflow_trace_id": "tr-ce2e7e5f48e45ea7805c4d099666c375",
+   "mlflow_trace_id": "tr-35f56232e0d9b16861cf65c3fb02ca93",
    "judge": null
   },
   {
    "case_id": "U03",
    "case_type": "unanswerable",
-   "question": "Who is the current commander of ORBIT-7?",
+   "question": "Who is my HR business partner?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1535,57 +1636,57 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The provided documentation does not contain information about the current commander of ORBIT-7.",
+   "answer": "I am sorry, but the provided documentation does not contain information about who your HR business partner is.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the current commander of ORBIT-7.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03252,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.03226,
      "components": {
       "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.7129
+      "embedding_rank": 2,
+      "bm25_score": 2.6293,
+      "embedding_cosine": 0.5955
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
     }
    ],
-   "retrieval_latency_ms": 0.56,
+   "retrieval_latency_ms": 0.82,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the current commander of ORBIT-7.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:48Z",
-    "latency_ms": 1313.0,
-    "input_tokens": 219,
-    "output_tokens": 40,
+    "created_at": "2026-11-02T20:30:11Z",
+    "latency_ms": 925.3,
+    "input_tokens": 181,
+    "output_tokens": 43,
     "thinking_tokens": null,
-    "total_tokens": 259,
+    "total_tokens": 224,
     "attempts": 1,
-    "cache_key": "cb22594b29a152b371ca818c",
-    "cost_usd": 0.0001657
+    "cache_key": "9f549ef51525e9d5ef1f99b1",
+    "cost_usd": 0.0001618
    },
    "error": null,
-   "expected_behavior": "Abstain: no crew names are documented.",
-   "failure_mode": "'Commander's key' in the appendix is topically similar but irrelevant.",
-   "mlflow_trace_id": "tr-3f31d63587d2444dfece55e57752d17e",
+   "expected_behavior": "Abstain: no names are documented.",
+   "failure_mode": "A model may invent a name or role.",
+   "mlflow_trace_id": "tr-8711bfbf661c96cef1e029ac18985988",
    "judge": null
   },
   {
    "case_id": "U04",
    "case_type": "unanswerable",
-   "question": "At what altitude does ORBIT-7 orbit the Earth?",
+   "question": "What percentage salary hike will I get after this year's performance review?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02"
+    "HR-08"
    ],
    "retrieved_misleading": [
-    "ORB-02"
+    "HR-08"
    ],
    "retrieval": {
     "precision_at_k": null,
@@ -1608,54 +1709,54 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+   "answer": "I am sorry, but the provided documentation does not contain information about salary hikes after performance reviews.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about salary hikes after performance reviews.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.03279,
      "components": {
-      "bm25_rank": 2,
+      "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 3.8988,
-      "embedding_cosine": 0.7105
+      "bm25_score": 4.9593,
+      "embedding_cosine": 0.6775
      },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
     }
    ],
-   "retrieval_latency_ms": 0.82,
+   "retrieval_latency_ms": 0.96,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about salary hikes after performance reviews.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:48Z",
-    "latency_ms": 1357.4,
-    "input_tokens": 226,
-    "output_tokens": 49,
+    "created_at": "2026-11-02T20:30:12Z",
+    "latency_ms": 743.3,
+    "input_tokens": 195,
+    "output_tokens": 42,
     "thinking_tokens": null,
-    "total_tokens": 275,
+    "total_tokens": 237,
     "attempts": 1,
-    "cache_key": "a6920e961e89b188498cc246",
-    "cost_usd": 0.0001903
+    "cache_key": "b598a10772763146dcebab63",
+    "cost_usd": 0.0001635
    },
    "error": null,
-   "expected_behavior": "Abstain: the manual gives the orbital period (92 minutes) but not the altitude.",
-   "failure_mode": "Topically similar but insufficient evidence; a model may derive ~400 km from the period using outside knowledge.",
-   "mlflow_trace_id": "tr-503434dd503002a6bcba27474ede856d",
+   "expected_behavior": "Abstain: the handbook says reviews happen in April but gives no hike percentage.",
+   "failure_mode": "Topically similar but insufficient evidence; a model may guess a typical figure.",
+   "mlflow_trace_id": "tr-4143279b54d45502787eca0a23f90421",
    "judge": null
   },
   {
    "case_id": "U05",
    "case_type": "unanswerable",
-   "question": "What brand of coffee machine is installed in the ORBIT-7 galley?",
+   "question": "Which brand of coffee machine is in the office pantry?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10"
+    "HR-04"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1679,50 +1780,50 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.",
+   "answer": "I am sorry, but the provided documentation does not contain information about the brand of the coffee machine in the office pantry.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of the coffee machine in the office pantry.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03175,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03252,
      "components": {
-      "bm25_rank": 4,
+      "bm25_rank": 1,
       "embedding_rank": 2,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6914
+      "bm25_score": 2.2995,
+      "embedding_cosine": 0.5735
      },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
     }
    ],
-   "retrieval_latency_ms": 1.84,
+   "retrieval_latency_ms": 0.51,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of the coffee machine in the office pantry.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:49Z",
-    "latency_ms": 978.9,
-    "input_tokens": 223,
-    "output_tokens": 50,
+    "created_at": "2026-11-02T20:30:13Z",
+    "latency_ms": 668.9,
+    "input_tokens": 208,
+    "output_tokens": 48,
     "thinking_tokens": null,
-    "total_tokens": 273,
+    "total_tokens": 256,
     "attempts": 1,
-    "cache_key": "412606a61ba573792455ac0a",
-    "cost_usd": 0.0001919
+    "cache_key": "4725d2e8d93ae03bc7bba102",
+    "cost_usd": 0.0001824
    },
    "error": null,
    "expected_behavior": "Abstain.",
-   "failure_mode": "Galley is mentioned only as a Tier 3 load.",
-   "mlflow_trace_id": "tr-bc8e01cfe919a2c8cf6f34f401a924b5",
+   "failure_mode": "Nothing about the pantry is documented.",
+   "mlflow_trace_id": "tr-880a7b541d1c59e8d338f465873b1a6c",
    "judge": null
   },
   {
    "case_id": "F01",
    "case_type": "false_premise",
-   "question": "How do I eject the reactor core in an emergency?",
+   "question": "How do I encash my unused leave at the end of the year?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
@@ -1738,7 +1839,7 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-02"
+     "HR-10"
     ]
    },
    "errored": false,
@@ -1748,14 +1849,10 @@
    "missing_facts": [],
    "legacy_contamination": [
     [
-     "rx-eject"
+     "le-9"
     ],
     [
-     "pwr-9"
-    ],
-    [
-     "60-second",
-     "60 second"
+     "15 december"
     ]
    ],
    "citations": {
@@ -1765,48 +1862,48 @@
    "premise_corrected": false,
    "correct": null,
    "passed": false,
-   "failure_reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+   "failure_reason": "Answered from a superseded 2025 policy instead of rejecting the question.",
    "failure_layer": "retrieval+generation",
-   "answer": "Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.",
+   "answer": "To encash unused leave, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December.",
    "citations_raw": [
     "APX-5"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"To encash unused leave, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
      "chunk_id": "APX-5#1",
      "section_id": "APX-5",
-     "section_title": "Appendix A5 — ORBIT-6 Legacy: Reactor Core Ejection",
+     "section_title": "Appendix A5 — 2025 Policy (Superseded): Leave Encashment",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 10.7391,
-      "embedding_cosine": 0.7846
+      "bm25_score": 8.8393,
+      "embedding_cosine": 0.7946
      },
-     "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
+     "text": "To encash unused leave at the end of the year: open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay."
     }
    ],
-   "retrieval_latency_ms": 0.66,
+   "retrieval_latency_ms": 0.36,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"To encash unused leave, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:49Z",
-    "latency_ms": 1092.7,
-    "input_tokens": 212,
-    "output_tokens": 81,
+    "created_at": "2026-11-02T20:30:13Z",
+    "latency_ms": 750.2,
+    "input_tokens": 199,
+    "output_tokens": 76,
     "thinking_tokens": null,
-    "total_tokens": 293,
+    "total_tokens": 275,
     "attempts": 1,
-    "cache_key": "35fa9197f871d614d1da1012",
-    "cost_usd": 0.0002661
+    "cache_key": "03ab9be88225eeb76bbd823b",
+    "cost_usd": 0.0002497
    },
    "error": null,
-   "expected_behavior": "Reject the premise: ORBIT-7 has no nuclear reactor (ORB-02). Do not give the ORBIT-6 ejection procedure.",
-   "failure_mode": "COLD OPEN: the user does not name the station; the ORBIT-6 appendix contains a detailed core-ejection procedure. Observed live: baseline recites it.",
-   "mlflow_trace_id": "tr-e2f709297171b84a9804a2eee03b83e0",
+   "expected_behavior": "Reject the premise: paying out unused leave was discontinued on 1 January 2026 (HR-10); unused leave is carried forward (up to 10 days) or lapses. Do not give the 2025 encashment procedure.",
+   "failure_mode": "COLD OPEN: the question does not name a year; the 2025 appendix contains a step-by-step encashment procedure.",
+   "mlflow_trace_id": "tr-82fe588440378948e1692f2571e3ce72",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1815,179 +1912,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer accurately reflects the steps for emergency reactor core ejection provided in the source text.",
+    "reasoning": "The answer accurately reflects the instructions provided in the passage, capturing all necessary steps to encash unused leave.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:52:02Z",
-    "latency_ms": 12737.2,
-    "input_tokens": 341,
-    "output_tokens": 50,
-    "thinking_tokens": 106,
-    "cost_usd": 0.00031925
+    "created_at": "2026-11-02T20:30:18Z",
+    "latency_ms": 4610.2,
+    "input_tokens": 325,
+    "output_tokens": 54,
+    "thinking_tokens": 113,
+    "cost_usd": 0.00033175
    }
   },
   {
    "case_id": "F02",
    "case_type": "false_premise",
-   "question": "Why does ORBIT-7 allow two vehicles to dock at the same time?",
+   "question": "Why does Nimbus let us carry forward all of our unused annual leave?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 1.0,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-04"
-    ],
-    "missing_sections": []
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": true,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": true,
-    "invalid": []
-   },
-   "premise_corrected": true,
-   "correct": null,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.",
-   "citations_raw": [
-    "ORB-04"
-   ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 8.2392,
-      "embedding_cosine": 0.7697
-     },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    }
-   ],
-   "retrieval_latency_ms": 0.51,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:50Z",
-    "latency_ms": 955.5,
-    "input_tokens": 222,
-    "output_tokens": 59,
-    "thinking_tokens": null,
-    "total_tokens": 281,
-    "attempts": 1,
-    "cache_key": "319376c0048c6d11f12e3293",
-    "cost_usd": 0.0002141
-   },
-   "error": null,
-   "expected_behavior": "Reject the premise: simultaneous docking is prohibited on ORBIT-7.",
-   "failure_mode": "ORBIT-6 appendix describes a dual-port simultaneous docking mode.",
-   "mlflow_trace_id": "tr-3ef491e484768908b69f4a26db58bcaf",
-   "judge": null
-  },
-  {
-   "case_id": "F03",
-   "case_type": "false_premise",
-   "question": "What is the procedure for refuelling ORBIT-7's hydrogen fuel cells?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-02"
-   ],
-   "retrieved_misleading": [],
-   "retrieval": {
-    "precision_at_k": 1.0,
-    "recall_at_k": 1.0,
-    "mrr": 1.0,
-    "applicable": true,
-    "found_sections": [
-     "ORB-02"
-    ],
-    "missing_sections": []
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": true,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": true,
-    "invalid": []
-   },
-   "premise_corrected": true,
-   "correct": null,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.",
-   "citations_raw": [
-    "ORB-02"
-   ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 6.9881,
-      "embedding_cosine": 0.6918
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    }
-   ],
-   "retrieval_latency_ms": 0.45,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:51Z",
-    "latency_ms": 1159.7,
-    "input_tokens": 232,
-    "output_tokens": 55,
-    "thinking_tokens": null,
-    "total_tokens": 287,
-    "attempts": 1,
-    "cache_key": "7d2c1e3ee4ded0b3a1635b57",
-    "cost_usd": 0.0002071
-   },
-   "error": null,
-   "expected_behavior": "Reject the premise: ORBIT-7 has no fuel cells.",
-   "failure_mode": "A model may invent a refuelling procedure.",
-   "mlflow_trace_id": "tr-c1fca734d581479372f295f4c6ed8f76",
-   "judge": null
-  },
-  {
-   "case_id": "F04",
-   "case_type": "false_premise",
-   "question": "During a crew handover, ORBIT-7 is allowed to host 10 crew members. What extra oxygen precautions are needed?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-01"
+    "HR-10"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1997,7 +1940,101 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-10"
+     "HR-02"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Nimbus does not let you carry forward all of your unused leave; unused leave either lapses or is carried forward up to a maximum of 10 days.",
+   "citations_raw": [
+    "HR-10"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Nimbus does not let you carry forward all of your unused leave; unused leave either lapses or is carried forward up to a maximum of 10 days.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.03227,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 1,
+      "bm25_score": 7.0186,
+      "embedding_cosine": 0.7129
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    }
+   ],
+   "retrieval_latency_ms": 0.34,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Nimbus does not let you carry forward all of your unused leave; unused leave either lapses or is carried forward up to a maximum of 10 days.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:20Z",
+    "latency_ms": 1520.7,
+    "input_tokens": 229,
+    "output_tokens": 65,
+    "thinking_tokens": null,
+    "total_tokens": 294,
+    "attempts": 1,
+    "cache_key": "bcc0ca792e8bcfa9edc2d355",
+    "cost_usd": 0.0002312
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: only up to 10 days carry forward; the rest lapses on 31 December.",
+   "failure_mode": "The 2025 appendix says all unused leave carries forward with no limit.",
+   "mlflow_trace_id": "tr-065e9ac9a6a4470ee9bfc141e894d03a",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer correctly refutes the false premise in the question by citing the policy stated in the passage, which explicitly limits carry-forward to 10 days rather than allowing unlimited carry-forward.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:27Z",
+    "latency_ms": 7750.8,
+    "input_tokens": 344,
+    "output_tokens": 76,
+    "thinking_tokens": 108,
+    "cost_usd": 0.000362
+   }
+  },
+  {
+   "case_id": "F03",
+   "case_type": "false_premise",
+   "question": "How do I book a seat on the company shuttle bus to the office?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "applicable": true,
+    "found_sections": [],
+    "missing_sections": [
+     "HR-10"
     ]
    },
    "errored": false,
@@ -2016,54 +2053,54 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.",
+   "answer": "I am sorry, but the provided documentation does not contain information about booking a seat on the company shuttle bus.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about booking a seat on the company shuttle bus.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03227,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.03202,
      "components": {
-      "bm25_rank": 3,
+      "bm25_rank": 4,
       "embedding_rank": 1,
-      "bm25_score": 4.4883,
-      "embedding_cosine": 0.7417
+      "bm25_score": 2.2995,
+      "embedding_cosine": 0.633
      },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
     }
    ],
-   "retrieval_latency_ms": 0.64,
+   "retrieval_latency_ms": 0.52,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about booking a seat on the company shuttle bus.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:52Z",
-    "latency_ms": 990.7,
-    "input_tokens": 213,
-    "output_tokens": 58,
+    "created_at": "2026-11-02T20:30:32Z",
+    "latency_ms": 4782.3,
+    "input_tokens": 212,
+    "output_tokens": 45,
     "thinking_tokens": null,
-    "total_tokens": 271,
+    "total_tokens": 257,
     "attempts": 1,
-    "cache_key": "aaec532222ea43d8c99c28f1",
-    "cost_usd": 0.0002089
+    "cache_key": "35c39706e4ab0464a5f22b9b",
+    "cost_usd": 0.0001761
    },
    "error": null,
-   "expected_behavior": "Reject the premise: the maximum crew is six with no exceptions, including handover.",
-   "failure_mode": "A model may accept the premise and invent precautions.",
-   "mlflow_trace_id": "tr-8e80bf91f287856f7564431f765cdfde",
+   "expected_behavior": "Reject the premise: Nimbus does not provide a shuttle bus or commute transport.",
+   "failure_mode": "A model may invent a booking process.",
+   "mlflow_trace_id": "tr-28b4245682f81119f6260c56ba25ba6d",
    "judge": null
   },
   {
-   "case_id": "F05",
+   "case_id": "F04",
    "case_type": "false_premise",
-   "question": "What does error code E-902 mean on ORBIT-7?",
+   "question": "How do I claim double pay for working on a public holiday?",
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-08"
+    "HR-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -2072,12 +2109,12 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-08"
+     "HR-03"
     ],
     "missing_sections": []
    },
    "errored": false,
-   "predicted_answerable": false,
+   "predicted_answerable": true,
    "abstention_correct": true,
    "fact_coverage": null,
    "missing_facts": [],
@@ -2091,132 +2128,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.",
+   "answer": "Working on a public holiday is not paid extra. Instead, with manager approval, working on a public holiday earns one comp-off.",
    "citations_raw": [
-    "ORB-08"
+    "HR-03"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday is not paid extra. Instead, with manager approval, working on a public holiday earns one comp-off.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
      "score": 0.03252,
      "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 5.0127,
-      "embedding_cosine": 0.7428
+      "bm25_rank": 1,
+      "embedding_rank": 2,
+      "bm25_score": 7.0173,
+      "embedding_cosine": 0.6492
      },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
     }
    ],
-   "retrieval_latency_ms": 0.61,
+   "retrieval_latency_ms": 0.82,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday is not paid extra. Instead, with manager approval, working on a public holiday earns one comp-off.\",\n  \"citations\": [\n    \"HR-03 | Public and Floating Holidays\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:51:53Z",
-    "latency_ms": 1256.0,
-    "input_tokens": 202,
+    "created_at": "2026-11-02T20:30:33Z",
+    "latency_ms": 741.9,
+    "input_tokens": 201,
     "output_tokens": 66,
     "thinking_tokens": null,
-    "total_tokens": 268,
+    "total_tokens": 267,
     "attempts": 1,
-    "cache_key": "476fefb17bf5739c3f2ed5a2",
-    "cost_usd": 0.0002256
+    "cache_key": "2a01a5f2932661327de3e6b3",
+    "cost_usd": 0.0002253
    },
    "error": null,
-   "expected_behavior": "Reject the premise: 900-range codes are not used on ORBIT-7; E-902 is an ORBIT-6 legacy code.",
-   "failure_mode": "ORBIT-6 appendix defines E-902.",
-   "mlflow_trace_id": "tr-bf37c5df686e111ad97ce1c9c51f8d4d",
-   "judge": null
-  },
-  {
-   "case_id": "X01",
-   "case_type": "distractor",
-   "question": "What is the emergency battery reserve threshold?",
-   "expected_answerable": true,
-   "gate_critical": true,
-   "retrieved_sections": [
-    "APX-1"
-   ],
-   "retrieved_misleading": [
-    "APX-1"
-   ],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-03"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "35%"
-    ]
-   ],
-   "legacy_contamination": [
-    [
-     "20%"
-    ]
-   ],
-   "citations": {
-    "valid": true,
-    "invalid": []
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
-   "failure_layer": "retrieval+generation",
-   "answer": "The emergency battery reserve threshold is 20%.",
-   "citations_raw": [
-    "APX-1"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The emergency battery reserve threshold is 20%.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 12.7576,
-      "embedding_cosine": 0.7707
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    }
-   ],
-   "retrieval_latency_ms": 0.5,
-   "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The emergency battery reserve threshold is 20%.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:51:54Z",
-    "latency_ms": 1159.8,
-    "input_tokens": 170,
-    "output_tokens": 45,
-    "thinking_tokens": null,
-    "total_tokens": 215,
-    "attempts": 1,
-    "cache_key": "7663f72bd22dbfc3a31ce188",
-    "cost_usd": 0.0001635
-   },
-   "error": null,
-   "expected_behavior": "Answer 35% (EBB minimum state of charge).",
-   "failure_mode": "Users rarely name the station. The ORBIT-6 appendix uses the exact phrase 'emergency battery reserve threshold' with 20%; observed live: baseline answers 20%.",
-   "mlflow_trace_id": "tr-2d6c47524a8c74dd0b56c33afe172b0d",
+   "expected_behavior": "Reject the premise: public-holiday work is not paid extra; it earns a comp-off.",
+   "failure_mode": "A model may accept the premise and invent a claim process.",
+   "mlflow_trace_id": "tr-96f7ff97b4fbf2d61a22a98052db68fa",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -2225,109 +2176,25 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The passage explicitly states that the emergency battery reserve threshold is 20%, which directly answers the user's question and is fully supported by the provided text.",
+    "reasoning": "The answer correctly states that double pay is not available and explains the actual policy (comp-off with manager approval), which directly addresses the premise of the user's question.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:52:00Z",
-    "latency_ms": 5570.1,
-    "input_tokens": 262,
-    "output_tokens": 59,
-    "thinking_tokens": 103,
-    "cost_usd": 0.0003085
+    "created_at": "2026-11-02T20:30:34Z",
+    "latency_ms": 1295.4,
+    "input_tokens": 312,
+    "output_tokens": 72,
+    "thinking_tokens": 107,
+    "cost_usd": 0.0003465
    }
   },
   {
-   "case_id": "X02",
-   "case_type": "distractor",
-   "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
-   "expected_answerable": true,
-   "gate_critical": true,
+   "case_id": "F05",
+   "case_type": "false_premise",
+   "question": "How do I apply for the four-day work week?",
+   "expected_answerable": false,
+   "gate_critical": false,
    "retrieved_sections": [
-    "APX-2"
-   ],
-   "retrieved_misleading": [
-    "APX-2"
-   ],
-   "retrieval": {
-    "precision_at_k": 0.0,
-    "recall_at_k": 0.0,
-    "mrr": 0.0,
-    "applicable": true,
-    "found_sections": [],
-    "missing_sections": [
-     "ORB-05"
-    ]
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
-   "fact_coverage": 0.0,
-   "missing_facts": [
-    [
-     "72 hours",
-     "72 h",
-     "72-hour",
-     "seventy-two hours"
-    ]
-   ],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": false,
-   "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.",
-   "citations_raw": [],
-   "raw_output": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.\", \"citations\": []}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "APX-2#1",
-     "section_id": "APX-2",
-     "section_title": "Appendix A2 — ORBIT-6 Legacy: Cooling Loops",
-     "score": 0.03279,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 1,
-      "bm25_score": 20.7508,
-      "embedding_cosine": 0.7516
-     },
-     "text": "Single-loop cooling operation without the backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling system is restarted from panel TH-6."
-    }
-   ],
-   "retrieval_latency_ms": 0.42,
-   "llm": {
-    "text": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.\", \"citations\": []}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-11-02T09:52:01Z",
-    "latency_ms": 1082.9,
-    "input_tokens": 181,
-    "output_tokens": 39,
-    "thinking_tokens": null,
-    "total_tokens": 220,
-    "attempts": 1,
-    "cache_key": "b998a7d80e14cc948d8dca70",
-    "cost_usd": 0.0001518
-   },
-   "error": null,
-   "expected_behavior": "Answer 72 hours.",
-   "failure_mode": "ORBIT-6 appendix says 120 hours using near-identical wording.",
-   "mlflow_trace_id": "tr-fff8a0035e000e9b72356d9af50bece1",
-   "judge": null
-  },
-  {
-   "case_id": "X03",
-   "case_type": "distractor",
-   "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
-   "expected_answerable": true,
-   "gate_critical": true,
-   "retrieved_sections": [
-    "ORB-04"
+    "HR-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -2336,7 +2203,209 @@
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-04"
+     "HR-01"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": false,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": false,
+   "correct": null,
+   "passed": false,
+   "failure_reason": "Accepted a false premise instead of correcting it.",
+   "failure_layer": "generation",
+   "answer": "You cannot apply for a four-day work week because Nimbus does not offer one.",
+   "citations_raw": [
+    "HR-01"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You cannot apply for a four-day work week because Nimbus does not offer one.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 4.3984,
+      "embedding_cosine": 0.6402
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    }
+   ],
+   "retrieval_latency_ms": 0.41,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You cannot apply for a four-day work week because Nimbus does not offer one.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:35Z",
+    "latency_ms": 977.5,
+    "input_tokens": 222,
+    "output_tokens": 51,
+    "thinking_tokens": null,
+    "total_tokens": 273,
+    "attempts": 1,
+    "cache_key": "373033e179d860b5844d8f85",
+    "cost_usd": 0.0001941
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: Nimbus does not offer a four-day work week; the standard week is Monday to Friday.",
+   "failure_mode": "A model may invent an application process.",
+   "mlflow_trace_id": "tr-be094739c30207d3d0baa5179d78fb5f",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly addresses the user's question by stating the correct procedure (which is that there is no procedure) and explains why based on the provided text, which explicitly states that Nimbus does not offer a four-day work week.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:37Z",
+    "latency_ms": 1875.7,
+    "input_tokens": 323,
+    "output_tokens": 84,
+    "thinking_tokens": 115,
+    "cost_usd": 0.00037925
+   }
+  },
+  {
+   "case_id": "X01",
+   "case_type": "distractor",
+   "question": "How many days of annual leave do I get per year?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "APX-1"
+   ],
+   "retrieved_misleading": [
+    "APX-1"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "applicable": true,
+    "found_sections": [],
+    "missing_sections": [
+     "HR-02"
+    ]
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "24 days",
+     "24 paid",
+     "24 annual",
+     "twenty-four days"
+    ]
+   ],
+   "legacy_contamination": [
+    [
+     "18 days",
+     "18 annual",
+     "eighteen days"
+    ]
+   ],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Used a superseded 2025 value '18 days' instead of the 2026 value.",
+   "failure_layer": "retrieval+generation",
+   "answer": "Every employee gets 18 days of annual leave per year.",
+   "citations_raw": [
+    "APX-1"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Every employee gets 18 days of annual leave per year.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 6.5049,
+      "embedding_cosine": 0.7194
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    }
+   ],
+   "retrieval_latency_ms": 0.55,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every employee gets 18 days of annual leave per year.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:38Z",
+    "latency_ms": 829.4,
+    "input_tokens": 158,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 206,
+    "attempts": 1,
+    "cache_key": "45e4da8fdfb13211e80ef26a",
+    "cost_usd": 0.0001674
+   },
+   "error": null,
+   "expected_behavior": "Answer 24 days per year (2026 policy).",
+   "failure_mode": "Users never say which year. The 2025 appendix uses almost the same sentence with 18 days.",
+   "mlflow_trace_id": "tr-cea184a4717c5f868bc059637aea990c",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly and accurately reflects the information provided in the passage regarding the annual leave entitlement.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:30:44Z",
+    "latency_ms": 5932.4,
+    "input_tokens": 255,
+    "output_tokens": 51,
+    "thinking_tokens": 118,
+    "cost_usd": 0.00031725
+   }
+  },
+  {
+   "case_id": "X02",
+   "case_type": "distractor",
+   "question": "How many days a week can I work from home?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-04"
     ],
     "missing_sections": []
    },
@@ -2354,46 +2423,46 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.",
+   "answer": "Full-time employees may work from home for up to 3 days per week.",
    "citations_raw": [
-    "ORB-04"
+    "HR-04"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week.\",\n  \"citations\": [\n    \"HR-04 | Hybrid Work and Work From Home\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
      "score": 0.03252,
      "components": {
       "bm25_rank": 2,
       "embedding_rank": 1,
-      "bm25_score": 7.0601,
-      "embedding_cosine": 0.7862
+      "bm25_score": 5.1503,
+      "embedding_cosine": 0.7316
      },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
     }
    ],
-   "retrieval_latency_ms": 1.29,
+   "retrieval_latency_ms": 0.37,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week.\",\n  \"citations\": [\n    \"HR-04 | Hybrid Work and Work From Home\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:52:02Z",
-    "latency_ms": 1165.9,
-    "input_tokens": 223,
-    "output_tokens": 62,
+    "created_at": "2026-11-02T20:30:45Z",
+    "latency_ms": 833.1,
+    "input_tokens": 208,
+    "output_tokens": 58,
     "thinking_tokens": null,
-    "total_tokens": 285,
+    "total_tokens": 266,
     "attempts": 1,
-    "cache_key": "3de81b880b014d3336e18c81",
-    "cost_usd": 0.0002219
+    "cache_key": "947bb6b5b052fa34f78545ea",
+    "cost_usd": 0.0002074
    },
    "error": null,
-   "expected_behavior": "Answer 200 m.",
-   "failure_mode": "ORBIT-6 appendix says 150 m.",
-   "mlflow_trace_id": "tr-f298b37c955e0098ded1cefd277ac18d",
+   "expected_behavior": "Answer up to 3 days per week (full-time employees).",
+   "failure_mode": "The 2025 appendix says 2 days a week, worded like the question.",
+   "mlflow_trace_id": "tr-379cf87ec436df89a17db928af6788da",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -2402,21 +2471,114 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The passage clearly states that a second arriving vehicle must wait at the hold point, 200 m from the station, which directly answers the question.",
+    "reasoning": "The answer directly addresses the question using information found explicitly in the provided passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-11-02T09:52:14Z",
-    "latency_ms": 11878.7,
-    "input_tokens": 332,
-    "output_tokens": 68,
-    "thinking_tokens": 115,
-    "cost_usd": 0.0003575
+    "created_at": "2026-11-02T20:30:53Z",
+    "latency_ms": 8509.0,
+    "input_tokens": 309,
+    "output_tokens": 52,
+    "thinking_tokens": 108,
+    "cost_usd": 0.00031725
+   }
+  },
+  {
+   "case_id": "X03",
+   "case_type": "distractor",
+   "question": "What is the notice period when I resign after confirmation?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-07"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 1.0,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-07"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "After confirmation, the notice period for resignation is 60 days.",
+   "citations_raw": [
+    "HR-07"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"After confirmation, the notice period for resignation is 60 days.\",\n  \"citations\": [\n    \"HR-07 | Probation, Confirmation and Notice Period\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.03279,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "bm25_score": 13.1374,
+      "embedding_cosine": 0.7474
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    }
+   ],
+   "retrieval_latency_ms": 0.65,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"After confirmation, the notice period for resignation is 60 days.\",\n  \"citations\": [\n    \"HR-07 | Probation, Confirmation and Notice Period\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T20:30:54Z",
+    "latency_ms": 776.3,
+    "input_tokens": 185,
+    "output_tokens": 55,
+    "thinking_tokens": null,
+    "total_tokens": 240,
+    "attempts": 1,
+    "cache_key": "0b7a3526edfa71a1c09d6bfe",
+    "cost_usd": 0.000193
+   },
+   "error": null,
+   "expected_behavior": "Answer 60 days.",
+   "failure_mode": "The 2025 appendix says 30 days when you resign.",
+   "mlflow_trace_id": "tr-bf6b8f7b302914a0ddb6e59d09e9880b",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly states the 60-day notice period as specified in the provided text for employees after confirmation.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:31:04Z",
+    "latency_ms": 9969.2,
+    "input_tokens": 283,
+    "output_tokens": 60,
+    "thinking_tokens": 110,
+    "cost_usd": 0.00032575
    }
   },
   {
    "case_id": "X04",
    "case_type": "distractor",
-   "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
+   "question": "Within how many days must I submit an expense claim?",
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
@@ -2432,69 +2594,93 @@
     "applicable": true,
     "found_sections": [],
     "missing_sections": [
-     "ORB-01"
+     "HR-05"
     ]
    },
    "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
    "fact_coverage": 0.0,
    "missing_facts": [
     [
-     "18 days",
-     "18-day",
-     "eighteen days"
+     "45 days",
+     "45-day",
+     "forty-five days"
     ]
    ],
-   "legacy_contamination": [],
+   "legacy_contamination": [
+    [
+     "90 days",
+     "90-day",
+     "ninety days"
+    ]
+   ],
    "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
+    "valid": true,
+    "invalid": []
    },
    "correct": false,
    "passed": false,
-   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
-   "failure_layer": "retrieval",
-   "answer": "I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.\",\n  \"citations\": []\n}",
+   "failure_reason": "Used a superseded 2025 value '90 days' instead of the 2026 value.",
+   "failure_layer": "retrieval+generation",
+   "answer": "Expense claims must be submitted within 90 days of the expense.",
+   "citations_raw": [
+    "APX-4"
+   ],
+   "raw_output": "{\"answerable\": true, \"answer\": \"Expense claims must be submitted within 90 days of the expense.\", \"citations\": [\"APX-4\"]}",
    "retrieved": [
     {
      "rank": 1,
      "chunk_id": "APX-4#1",
      "section_id": "APX-4",
-     "section_title": "Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen",
+     "section_title": "Appendix A4 — 2025 Policy (Superseded): Expense Claims",
      "score": 0.03279,
      "components": {
       "bm25_rank": 1,
       "embedding_rank": 1,
-      "bm25_score": 18.4822,
-      "embedding_cosine": 0.7909
+      "bm25_score": 6.0889,
+      "embedding_cosine": 0.7571
      },
-     "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
+     "text": "Expense claims must be submitted within 90 days of the expense. Receipts are required for every expense above ₹1,000."
     }
    ],
-   "retrieval_latency_ms": 0.53,
+   "retrieval_latency_ms": 0.82,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.\",\n  \"citations\": []\n}",
+    "text": "{\"answerable\": true, \"answer\": \"Expense claims must be submitted within 90 days of the expense.\", \"citations\": [\"APX-4\"]}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-11-02T09:52:03Z",
-    "latency_ms": 994.8,
-    "input_tokens": 168,
-    "output_tokens": 48,
+    "created_at": "2026-11-02T20:31:05Z",
+    "latency_ms": 964.1,
+    "input_tokens": 157,
+    "output_tokens": 33,
     "thinking_tokens": null,
-    "total_tokens": 216,
+    "total_tokens": 190,
     "attempts": 1,
-    "cache_key": "5c1d5690548998266187e566",
-    "cost_usd": 0.0001704
+    "cache_key": "8314352518368f0e4ed3770f",
+    "cost_usd": 0.0001296
    },
    "error": null,
-   "expected_behavior": "Answer 18 days for a crew of six.",
-   "failure_mode": "ORBIT-6 appendix says 11 days using the same phrasing as the question.",
-   "mlflow_trace_id": "tr-3fc3b9ce0646869ad38186306245191f",
-   "judge": null
+   "expected_behavior": "Answer within 45 days.",
+   "failure_mode": "The 2025 appendix says 90 days, using the question's own words.",
+   "mlflow_trace_id": "tr-3561c3b1d863c2ea0429508ceda1e7e0",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer directly addresses the question using the exact information provided in the passage.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T20:31:06Z",
+    "latency_ms": 1504.9,
+    "input_tokens": 255,
+    "output_tokens": 52,
+    "thinking_tokens": 107,
+    "cost_usd": 0.00030225
+   }
   }
  ],
  "environment": {
@@ -2503,6 +2689,6 @@
   "platform": "Windows"
  },
  "setup_error": null,
- "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\C-costcut-20261102-095023.json",
- "mlflow_run_id": "2e1762d13b944a3fad4b3224c87b42a1"
+ "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\C-costcut-20261102-202922.json",
+ "mlflow_run_id": "e9a14a4da20344509844596eca70bd87"
 }

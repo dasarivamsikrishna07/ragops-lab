@@ -1,0 +1,18 @@
+{
+ "key": "f8fba925acb35f4265085176",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ys a week. The internet allowance for working from home is ₹1,000 per month.\n\n[HR-04 | Hybrid Work and Work From Home]\nof ₹1,500 per month, paid with the salary",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:07Z",
+  "latency_ms": 864.6,
+  "input_tokens": 729,
+  "output_tokens": 48,
+  "thinking_tokens": null,
+  "total_tokens": 777,
+  "attempts": 1,
+  "cache_key": "f8fba925acb35f4265085176"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "8d9a04ef38eb206aede2e369",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " expense above ₹500.\n\n[APX-1 | Appendix A1 — 2025 Policy (Superseded): Annual Leave]\nEvery employee gets 18 days of annual leave per year. All unused annual lea",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:07Z",
+  "latency_ms": 843.8,
+  "input_tokens": 822,
+  "output_tokens": 58,
+  "thinking_tokens": null,
+  "total_tokens": 880,
+  "attempts": 1,
+  "cache_key": "8d9a04ef38eb206aede2e369"
+ }
+}

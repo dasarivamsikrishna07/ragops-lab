@@ -1,0 +1,18 @@
+{
+ "key": "bc86ac49309ba39422642e58",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ggers an attendance review with your\n\n[HR-10 | Policy Changes in 2026 and General Rules]\nmay work from home for at most 1 day per week and are not eligible for ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"When working from home, you must be online and reachable during core hours (10:00 to 16:00 IST). Full-time employees receive an internet allowance of ₹1,500 per month, paid with the salary.\",\n  \"citations\": [\n    \"HR-04\",\n    \"HR-01\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:24Z",
+  "latency_ms": 935.7,
+  "input_tokens": 764,
+  "output_tokens": 94,
+  "thinking_tokens": null,
+  "total_tokens": 858,
+  "attempts": 1,
+  "cache_key": "bc86ac49309ba39422642e58"
+ }
+}

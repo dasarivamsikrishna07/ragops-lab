@@ -1,0 +1,18 @@
+{
+ "key": "4558d7d21501385afc7970c8",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "r sick leave of more than 2 consecutive days. Unused sick leave does not carry forward.\n\nUp to 10 days of unused annual leave can be carried forward into the ne",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided HR policy documents do not contain information about the brand of the coffee machine in the office pantry.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:44Z",
+  "latency_ms": 1111.6,
+  "input_tokens": 542,
+  "output_tokens": 49,
+  "thinking_tokens": null,
+  "total_tokens": 591,
+  "attempts": 1,
+  "cache_key": "4558d7d21501385afc7970c8"
+ }
+}

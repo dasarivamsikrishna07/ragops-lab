@@ -1,0 +1,18 @@
+{
+ "key": "9f549ef51525e9d5ef1f99b1",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "nd of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice pe",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:11Z",
+  "latency_ms": 925.3,
+  "input_tokens": 181,
+  "output_tokens": 43,
+  "thinking_tokens": null,
+  "total_tokens": 224,
+  "attempts": 1,
+  "cache_key": "9f549ef51525e9d5ef1f99b1"
+ }
+}

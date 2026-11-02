@@ -1,0 +1,18 @@
+{
+ "key": "1481a2cdbd510f85f2ad5656",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "he encashed leave is paid with the January salary at your basic daily pay.\n\n[APX-1]\nEvery employee gets 18 days of annual leave per year. All unused annual leav",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided policies do not contain information regarding salary hikes or compensation increases after performance reviews.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:43Z",
+  "latency_ms": 953.9,
+  "input_tokens": 334,
+  "output_tokens": 45,
+  "thinking_tokens": null,
+  "total_tokens": 379,
+  "attempts": 1,
+  "cache_key": "1481a2cdbd510f85f2ad5656"
+ }
+}

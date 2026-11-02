@@ -1,0 +1,18 @@
+{
+ "key": "f9cb44946c838e762a5d0f67",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "d software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company lap",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer directly and accurately extracts the information about core working hours from the provided text HR-01.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:27:15Z",
+  "latency_ms": 10953.1,
+  "input_tokens": 655,
+  "output_tokens": 58,
+  "thinking_tokens": 130,
+  "total_tokens": 843,
+  "attempts": 1,
+  "cache_key": "f9cb44946c838e762a5d0f67"
+ }
+}

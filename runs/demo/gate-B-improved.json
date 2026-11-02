@@ -1,47 +1,45 @@
 {
  "decision": "PASS",
  "exit_code": 0,
- "reference_run_id": "B-improved-20261027-132203",
- "candidate_run_id": "B-improved-20261027-132203",
+ "reference_run_id": "B-improved-20261102-202659",
+ "candidate_run_id": "B-improved-20261102-202659",
  "reference_config": "B · Improved",
  "candidate_config": "B · Improved",
- "reference_dataset": "ds-45e62192b2",
- "candidate_dataset": "ds-45e62192b2",
- "candidate_provenance": "live",
+ "reference_dataset": "ds-636fa31ceb",
+ "candidate_dataset": "ds-636fa31ceb",
+ "candidate_provenance": "mixed",
  "rules": [
   {
    "id": "abstention",
    "title": "Abstention accuracy ≥ threshold",
    "status": "PASS",
-   "observed": 0.9643,
+   "observed": 1.0,
    "threshold": 0.9,
-   "explanation": "Answered/abstained correctly on 96.4% of cases (minimum 90.0%).",
-   "cases": [
-    "M02"
-   ],
+   "explanation": "Answered/abstained correctly on 100.0% of cases (minimum 90.0%).",
+   "cases": [],
    "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
   },
   {
    "id": "distractor",
-   "title": "All ORBIT-6 distractor traps pass",
+   "title": "All outdated-policy traps pass",
    "status": "PASS",
    "observed": "4/4 passed",
    "threshold": "all",
    "explanation": "No legacy contamination.",
    "cases": [],
-   "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+   "production_consequence": "Employees would act on superseded 2025 rules (e.g. a wrong leave balance or notice period) — a compliance-relevant error."
   },
   {
    "id": "correctness_drop",
    "title": "Correctness drop ≤ threshold",
    "status": "PASS",
    "observed": {
-    "reference": 0.9444,
-    "candidate": 0.9444,
+    "reference": 1.0,
+    "candidate": 1.0,
     "drop_pp": 0.0
    },
    "threshold": "≤ 5.0 pp",
-   "explanation": "correctness: 94.4% → 94.4% (-0.0 pp).",
+   "explanation": "correctness: 100.0% → 100.0% (-0.0 pp).",
    "cases": [],
    "production_consequence": "Answers that used to be right become wrong after release."
   },
@@ -50,12 +48,12 @@
    "title": "Recall@k drop ≤ threshold",
    "status": "PASS",
    "observed": {
-    "reference": 0.913,
-    "candidate": 0.913,
+    "reference": 1.0,
+    "candidate": 1.0,
     "drop_pp": 0.0
    },
    "threshold": "≤ 5.0 pp",
-   "explanation": "recall_at_k: 91.3% → 91.3% (-0.0 pp).",
+   "explanation": "recall_at_k: 100.0% → 100.0% (-0.0 pp).",
    "cases": [],
    "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
   },

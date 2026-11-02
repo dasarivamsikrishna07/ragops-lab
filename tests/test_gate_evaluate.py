@@ -23,7 +23,7 @@ def make_run(run_id="r", dataset="ds-1", provenance="live", **summary):
     crit_pass = base["critical_failed"] == 0
     cases = [{"case_id": "X01", "case_type": "distractor", "gate_critical": True, "passed": crit_pass,
               "correct": crit_pass, "abstention_correct": True, "errored": False,
-              "failure_reason": None if crit_pass else "Used an ORBIT-6 legacy value '20%'",
+              "failure_reason": None if crit_pass else "Used a superseded 2025 value '20%'",
               "retrieval": {"recall_at_k": 1.0}},
              {"case_id": "U01", "case_type": "unanswerable", "gate_critical": False, "passed": True,
               "correct": None, "abstention_correct": True, "errored": False, "retrieval": {"recall_at_k": None}}]
@@ -46,7 +46,7 @@ def test_fail_on_distractor_even_if_averages_look_fine():
     g = evaluate_gate(make_run("ref"), make_run("cand", critical_failed=1), RULES)
     assert g["decision"] == FAIL and g["failed_rules"] == ["distractor"]
     rule = next(r for r in g["rules"] if r["id"] == "distractor")
-    assert rule["cases"] == ["X01"] and "ORBIT-6" in rule["explanation"]
+    assert rule["cases"] == ["X01"] and "superseded 2025" in rule["explanation"]
 
 
 def test_fail_on_correctness_drop_in_percentage_points():
@@ -126,7 +126,7 @@ def test_cli_writes_github_step_summary(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------- evaluation engine (fake model)
 def _fake_llm_answering_everything():
-    return FakeLLM(script={"reserve threshold": {"answerable": True, "answer": "It is 20%.", "citations": ["APX-1"]}},
+    return FakeLLM(script={"days of annual leave": {"answerable": True, "answer": "You get 18 days.", "citations": ["APX-1"]}},
                    default={"answerable": True, "answer": "Here is an answer.", "citations": []})
 
 
@@ -138,9 +138,9 @@ def test_run_evaluation_produces_complete_run(tmp_path, monkeypatch, make_backen
     assert len(run["cases"]) == 28 and run["dataset"]["version"].startswith("ds-")
     s = run["summary"]
     assert s["abstention_accuracy"] < 1.0           # it never abstains, so unanswerable cases fail
-    assert s["critical_failed"] >= 1                 # X01 answered with the ORBIT-6 value
+    assert s["critical_failed"] >= 1                 # X01 answered with the superseded 2025 value
     x01 = next(c for c in run["cases"] if c["case_id"] == "X01")
-    assert x01["legacy_contamination"] == [["20%"]]
+    assert x01["legacy_contamination"] == [["18 days", "18 annual", "eighteen days"]]
     assert (tmp_path / f"{run['run_id']}.json").exists()
     assert set(run["per_category"]) == {"direct", "multi_section", "unanswerable", "false_premise", "distractor"}
 

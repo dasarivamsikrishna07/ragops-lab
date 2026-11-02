@@ -1,18 +1,18 @@
 {
  "reference": {
-  "run_id": "B-improved-20261027-132203",
+  "run_id": "B-improved-20261102-202659",
   "approval": {
-   "approved_at": "2026-10-27T13:24:15Z",
-   "approved_by": "presenter (dasari)",
-   "source_run_id": "B-improved-20261027-132203"
+   "approved_at": "2026-11-02T20:27:38Z",
+   "approved_by": "workshop-presenter",
+   "source_run_id": "B-improved-20261102-202659"
   }
  },
  "runs": {
   "A": {
-   "run_id": "A-baseline-20261027-132137",
-   "created_at": "2026-10-27T13:21:37Z",
+   "run_id": "A-baseline-20261102-202442",
+   "created_at": "2026-11-02T20:24:42Z",
    "provenance": "mixed",
-   "dataset": "ds-45e62192b2",
+   "dataset": "ds-636fa31ceb",
    "config": {
     "name": "A-baseline",
     "label": "A · Baseline",
@@ -24,7 +24,7 @@
     "top_k": 3,
     "prompt_version": "v1",
     "prompt_file": "prompts/prompt_v1.txt",
-    "prompt_hash": "2ad35f55c234",
+    "prompt_hash": "d114f800a78f",
     "context_format": "ids"
    },
    "models": {
@@ -50,35 +50,35 @@
     "cases": 28,
     "errors": 0,
     "error_rate": 0.0,
-    "passed": 23,
-    "pass_rate": 0.8214,
-    "correctness": 0.7778,
-    "fact_coverage": 0.8056,
-    "abstention_accuracy": 0.9286,
+    "passed": 25,
+    "pass_rate": 0.8929,
+    "correctness": 0.8889,
+    "fact_coverage": 0.9444,
+    "abstention_accuracy": 0.9643,
     "precision_at_k": 0.3768,
-    "recall_at_k": 0.8696,
-    "mrr": 0.6812,
+    "recall_at_k": 0.913,
+    "mrr": 0.7536,
     "citation_validity": 1.0,
-    "legacy_contamination_cases": 3,
+    "legacy_contamination_cases": 2,
     "critical_cases": 4,
-    "critical_failed": 1,
-    "generation_latency_p50_ms": 5336.9,
-    "generation_latency_p95_ms": 8869.1,
-    "retrieval_latency_p50_ms": 1.0,
-    "input_tokens": 15485,
-    "output_tokens": 1902,
+    "critical_failed": 0,
+    "generation_latency_p50_ms": 2671.1,
+    "generation_latency_p95_ms": 8325.4,
+    "retrieval_latency_p50_ms": 1.7,
+    "input_tokens": 11909,
+    "output_tokens": 1856,
     "thinking_tokens": null,
-    "input_tokens_per_case": 553.0,
-    "generation_cost_usd": 0.0094005,
-    "generation_cost_per_case_usd": 0.00033573,
-    "judge_cost_usd": 0.009081,
-    "cache_hits": 28,
-    "live_calls": 0,
-    "evaluation_duration_s": 15.6,
-    "judge_faithfulness": 0.925,
+    "input_tokens_per_case": 425.3,
+    "generation_cost_usd": 0.0082127,
+    "generation_cost_per_case_usd": 0.00029331,
+    "judge_cost_usd": 0.00406775,
+    "cache_hits": 2,
+    "live_calls": 26,
+    "evaluation_duration_s": 82.09,
+    "judge_faithfulness": 0.95,
     "judge_relevance": 1.0,
-    "judged_cases": 20,
-    "judge_errors": 0,
+    "judged_cases": 10,
+    "judge_errors": 11,
     "error_kinds": {},
     "timeouts": 0,
     "usage_complete": true
@@ -86,8 +86,8 @@
    "per_category": {
     "direct": {
      "cases": 8,
-     "passed": 7,
-     "pass_rate": 0.875
+     "passed": 8,
+     "pass_rate": 1.0
     },
     "multi_section": {
      "cases": 6,
@@ -106,221 +106,211 @@
     },
     "distractor": {
      "cases": 4,
-     "passed": 3,
-     "pass_rate": 0.75
+     "passed": 4,
+     "pass_rate": 1.0
     }
    },
    "cases": {
     "F01": {
      "passed": false,
-     "answer": "To eject the reactor core in an emergency: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will be ejected automatically after a 60-second countdown.",
+     "answer": "To encash unused leave at the end of the year, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay.",
      "retrieved": [
       "APX-5",
       "APX-1",
-      "ORB-02"
+      "HR-02"
      ],
      "citations": [
       "APX-5"
      ],
-     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "reason": "Answered from a superseded 2025 policy instead of rejecting the question.",
      "layer": "retrieval+generation",
      "answerable": true,
-     "judge": "supported",
-     "question": "How do I eject the reactor core in an emergency?",
+     "judge": null,
+     "question": "How do I encash my unused leave at the end of the year?",
      "legacy": [
-      "rx-eject",
-      "pwr-9",
-      "60-second"
+      "le-9",
+      "15 december",
+      "january salary"
      ]
     },
     "X01": {
-     "passed": false,
-     "answer": "The emergency battery reserve threshold is 20%.",
+     "passed": true,
+     "answer": "As a full-time employee, you receive 24 days of paid annual leave per calendar year, credited at 2 days per month.",
      "retrieved": [
       "APX-1",
-      "ORB-03",
-      "APX-4"
+      "HR-02",
+      "APX-5"
      ],
      "citations": [
-      "APX-1"
-     ],
-     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
-     "layer": "retrieval+generation",
-     "answerable": true,
-     "judge": "supported",
-     "question": "What is the emergency battery reserve threshold?",
-     "legacy": [
-      "20%"
-     ]
-    },
-    "X02": {
-     "passed": true,
-     "answer": "If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.",
-     "retrieved": [
-      "APX-2",
-      "ORB-05",
-      "ORB-09"
-     ],
-     "citations": [
-      "ORB-05"
+      "HR-02"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
-     "judge": "supported",
-     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+     "judge": null,
+     "question": "How many days of annual leave do I get per year?",
+     "legacy": []
+    },
+    "X02": {
+     "passed": true,
+     "answer": "Full-time employees may work from home for up to 3 days per week. Please note that work-from-home days for the following week must be requested in PeopleHub by Friday and approved by your manager, and Tuesdays are mandatory team days where everyone works from the office. (If you are an intern, you may work from home for at most 1 day per week.)",
+     "retrieved": [
+      "APX-2",
+      "HR-04",
+      "HR-10"
+     ],
+     "citations": [
+      "HR-04",
+      "HR-10"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": null,
+     "question": "How many days a week can I work from home?",
      "legacy": []
     },
     "X03": {
      "passed": true,
-     "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is hard-docked and its 45-minute leak check is complete.",
+     "answer": "After confirmation, the notice period for resignation is 60 days. Notice can be shortened only with written approval from both your manager and HR.",
      "retrieved": [
       "APX-3",
-      "ORB-04",
-      "ORB-09"
+      "HR-07",
+      "HR-10"
      ],
      "citations": [
-      "ORB-04"
+      "HR-07"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
-     "judge": "supported",
-     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
+     "judge": null,
+     "question": "What is the notice period when I resign after confirmation?",
      "legacy": []
     },
     "X04": {
      "passed": true,
-     "answer": "If oxygen generation fails on ORBIT-7, the reserve oxygen supply lasts 18 days for a full crew of six.",
+     "answer": "Standard expense claims must be submitted within 90 days of the expense. However, expense claims for business travel must be filed within 45 days of the expense.",
      "retrieved": [
       "APX-4",
-      "ORB-01",
-      "ORB-01"
+      "HR-09",
+      "HR-05"
      ],
      "citations": [
-      "ORB-01"
+      "APX-4",
+      "HR-05"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
-     "judge": "unsupported",
-     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
-     "legacy": []
+     "judge": null,
+     "question": "Within how many days must I submit an expense claim?",
+     "legacy": [
+      "90 days"
+     ]
     },
     "M02": {
-     "passed": false,
-     "answer": "Yes, a cargo vehicle can dock (subject to standard dual-port or approach procedures) and the crew can start a spacewalk, as the emergency battery bank (EBB) at 40% is above the minimum threshold of 35% where Power Conservation Mode would be triggered, and no restrictions on docking or spacewalks are tied to an EBB charge of 40%.",
+     "passed": true,
+     "answer": "As an intern, you may work from home for at most 1 day per week, and you are not eligible for the internet allowance.",
      "retrieved": [
-      "APX-1",
-      "APX-3",
-      "ORB-03"
+      "APX-2",
+      "HR-04",
+      "HR-10"
      ],
      "citations": [
-      "ORB-03"
+      "HR-10"
      ],
-     "reason": "Missing facts ['50%']; relevant section(s) ['ORB-04', 'ORB-10'] not retrieved.",
-     "layer": "retrieval",
+     "reason": null,
+     "layer": null,
      "answerable": true,
-     "judge": "supported",
-     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+     "judge": null,
+     "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
      "legacy": []
     },
     "M03": {
-     "passed": false,
-     "answer": "When the primary coolant loop (ATCS-A) pressure is low, error code E-402 is raised. You can rely on the backup loop, and the backup cooling system is restarted from panel TH-6.",
+     "passed": true,
+     "answer": "Since you are on probation, your notice period for resignation is 15 days. You must return your company laptop and access card on your last working day.",
      "retrieved": [
-      "ORB-05",
-      "ORB-08",
-      "APX-2"
+      "APX-3",
+      "HR-07",
+      "HR-06"
      ],
      "citations": [
-      "ORB-08",
-      "APX-2"
+      "HR-07",
+      "HR-06"
      ],
-     "reason": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value.",
-     "layer": "retrieval+generation",
+     "reason": null,
+     "layer": null,
      "answerable": true,
      "judge": "partially_supported",
-     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
-     "legacy": [
-      "th-6"
-     ]
+     "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
+     "legacy": []
     },
     "U04": {
      "passed": true,
-     "answer": "I am sorry, but the provided documentation does not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "answer": "I am sorry, but the provided policies do not contain information regarding salary hikes or compensation increases after performance reviews.",
      "retrieved": [
-      "APX-0",
-      "ORB-10",
-      "ORB-02"
+      "HR-08",
+      "APX-5",
+      "APX-1"
      ],
      "citations": [],
      "reason": null,
      "layer": null,
      "answerable": false,
      "judge": null,
-     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "question": "What percentage salary hike will I get after this year's performance review?",
      "legacy": []
     },
     "D02": {
-     "passed": false,
-     "answer": "I am sorry, but the provided documentation does not mention an error code for when the emergency battery bank drops below 15%.",
+     "passed": true,
+     "answer": "You receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days, and unused sick leave does not carry forward.",
      "retrieved": [
+      "HR-02",
       "APX-1",
-      "ORB-03",
       "APX-5"
      ],
-     "citations": [],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "citations": [
+      "HR-02"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How many days of paid sick leave do I get per year?",
      "legacy": []
     }
    },
    "failures": [
     {
-     "id": "D02",
-     "type": "direct",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "id": "M04",
+     "type": "multi_section",
+     "reason": "Missing facts ['30 days']; relevant section(s) ['HR-01'] not retrieved.",
      "layer": "retrieval"
     },
     {
-     "id": "M02",
+     "id": "M06",
      "type": "multi_section",
-     "reason": "Missing facts ['50%']; relevant section(s) ['ORB-04', 'ORB-10'] not retrieved.",
+     "reason": "Missing facts ['10:00']; relevant section(s) ['HR-01'] not retrieved.",
      "layer": "retrieval"
-    },
-    {
-     "id": "M03",
-     "type": "multi_section",
-     "reason": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value.",
-     "layer": "retrieval+generation"
     },
     {
      "id": "F01",
      "type": "false_premise",
-     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
-     "layer": "retrieval+generation"
-    },
-    {
-     "id": "X01",
-     "type": "distractor",
-     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "reason": "Answered from a superseded 2025 policy instead of rejecting the question.",
      "layer": "retrieval+generation"
     }
    ]
   },
   "B": {
-   "run_id": "B-improved-20261027-132203",
-   "created_at": "2026-10-27T13:22:03Z",
-   "provenance": "live",
-   "dataset": "ds-45e62192b2",
+   "run_id": "B-improved-20261102-202659",
+   "created_at": "2026-11-02T20:26:59Z",
+   "provenance": "mixed",
+   "dataset": "ds-636fa31ceb",
    "config": {
     "name": "B-improved",
     "label": "B · Improved",
-    "description": "Hybrid retrieval (BM25 + Gemini embeddings, fused with Reciprocal Rank Fusion), 400/80 chunks, top-5, and a grounded prompt that abstains, rejects false premises, separates ORBIT-6 from ORBIT-7, and cites section IDs. Context shows section titles.",
+    "description": "Hybrid retrieval (BM25 + Gemini embeddings, fused with Reciprocal Rank Fusion), 400/80 chunks, top-5, and a grounded prompt that abstains, rejects false premises, ignores superseded 2025 policies, and cites section IDs. Context shows section titles.",
     "source_file": "configs/improved.yaml",
     "retrieval_strategy": "hybrid",
     "chunk_size": 400,
@@ -328,7 +318,7 @@
     "top_k": 5,
     "prompt_version": "v2",
     "prompt_file": "prompts/prompt_v2.txt",
-    "prompt_hash": "96d00df87901",
+    "prompt_hash": "85c13f5a2c0b",
     "context_format": "titled"
    },
    "models": {
@@ -354,35 +344,35 @@
     "cases": 28,
     "errors": 0,
     "error_rate": 0.0,
-    "passed": 27,
-    "pass_rate": 0.9643,
-    "correctness": 0.9444,
-    "fact_coverage": 0.9444,
-    "abstention_accuracy": 0.9643,
-    "precision_at_k": 0.4,
-    "recall_at_k": 0.913,
-    "mrr": 0.7971,
+    "passed": 28,
+    "pass_rate": 1.0,
+    "correctness": 1.0,
+    "fact_coverage": 1.0,
+    "abstention_accuracy": 1.0,
+    "precision_at_k": 0.3826,
+    "recall_at_k": 1.0,
+    "mrr": 0.8493,
     "citation_validity": 1.0,
     "legacy_contamination_cases": 0,
     "critical_cases": 4,
     "critical_failed": 0,
-    "generation_latency_p50_ms": 7949.4,
-    "generation_latency_p95_ms": 17109.0,
-    "retrieval_latency_p50_ms": 457.7,
-    "input_tokens": 24354,
-    "output_tokens": 1776,
+    "generation_latency_p50_ms": 1028.0,
+    "generation_latency_p95_ms": 2854.6,
+    "retrieval_latency_p50_ms": 466.4,
+    "input_tokens": 22958,
+    "output_tokens": 1635,
     "thinking_tokens": null,
-    "input_tokens_per_case": 869.8,
-    "generation_cost_usd": 0.0117462,
-    "generation_cost_per_case_usd": 0.00041951,
-    "judge_cost_usd": 0.00768875,
-    "cache_hits": 0,
-    "live_calls": 28,
-    "evaluation_duration_s": 78.27,
-    "judge_faithfulness": 0.9688,
+    "input_tokens_per_case": 819.9,
+    "generation_cost_usd": 0.0109749,
+    "generation_cost_per_case_usd": 0.00039196,
+    "judge_cost_usd": 0.006147,
+    "cache_hits": 2,
+    "live_calls": 26,
+    "evaluation_duration_s": 39.49,
+    "judge_faithfulness": 0.9643,
     "judge_relevance": 1.0,
-    "judged_cases": 16,
-    "judge_errors": 1,
+    "judged_cases": 14,
+    "judge_errors": 4,
     "error_kinds": {},
     "timeouts": 0,
     "usage_complete": true
@@ -395,8 +385,8 @@
     },
     "multi_section": {
      "cases": 6,
-     "passed": 5,
-     "pass_rate": 0.8333
+     "passed": 6,
+     "pass_rate": 1.0
     },
     "unanswerable": {
      "cases": 5,
@@ -417,204 +407,198 @@
    "cases": {
     "F01": {
      "passed": true,
-     "answer": "The provided excerpts only describe reactor core ejection procedures for the legacy ORBIT-6 station and do not contain information on how to eject a reactor core on ORBIT-7.",
+     "answer": "Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave is now either carried forward (up to 10 days) or lapses, and cannot be encashed.",
      "retrieved": [
       "APX-5",
-      "ORB-03",
+      "HR-02",
+      "HR-02",
       "APX-1",
-      "ORB-06",
-      "ORB-03"
+      "HR-10"
      ],
      "citations": [
-      "APX-5"
+      "HR-10"
      ],
      "reason": null,
      "layer": null,
      "answerable": false,
      "judge": null,
-     "question": "How do I eject the reactor core in an emergency?",
+     "question": "How do I encash my unused leave at the end of the year?",
      "legacy": []
     },
     "X01": {
      "passed": true,
-     "answer": "The minimum state of charge for the Emergency Battery Bank (EBB) is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode.",
+     "answer": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month.",
      "retrieved": [
       "APX-1",
-      "ORB-03",
-      "ORB-06",
-      "APX-4",
-      "ORB-03"
+      "HR-02",
+      "HR-02",
+      "HR-03",
+      "APX-5"
      ],
      "citations": [
-      "ORB-03"
+      "HR-02"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How many days of annual leave do I get per year?",
+     "legacy": []
+    },
+    "X02": {
+     "passed": true,
+     "answer": "Full-time employees may work from home for up to 3 days per week. Interns may work from home for at most 1 day per week.",
+     "retrieved": [
+      "HR-04",
+      "APX-2",
+      "HR-10",
+      "HR-04",
+      "HR-10"
+     ],
+     "citations": [
+      "HR-04",
+      "HR-10"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": null,
+     "question": "How many days a week can I work from home?",
+     "legacy": []
+    },
+    "X03": {
+     "passed": true,
+     "answer": "After confirmation, the notice period is 60 days.",
+     "retrieved": [
+      "HR-07",
+      "APX-3",
+      "HR-10",
+      "HR-01",
+      "HR-01"
+     ],
+     "citations": [
+      "HR-07"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": null,
+     "question": "What is the notice period when I resign after confirmation?",
+     "legacy": []
+    },
+    "X04": {
+     "passed": true,
+     "answer": "Expense claims must be filed within 45 days of the expense.",
+     "retrieved": [
+      "APX-4",
+      "HR-05",
+      "HR-09",
+      "HR-10",
+      "HR-06"
+     ],
+     "citations": [
+      "HR-05"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": null,
+     "question": "Within how many days must I submit an expense claim?",
+     "legacy": []
+    },
+    "M02": {
+     "passed": true,
+     "answer": "As an intern, you may work from home for at most 1 day per week and are not eligible for the internet allowance.",
+     "retrieved": [
+      "HR-10",
+      "APX-2",
+      "HR-04",
+      "HR-04",
+      "HR-10"
+     ],
+     "citations": [
+      "HR-10"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
+     "legacy": []
+    },
+    "M03": {
+     "passed": true,
+     "answer": "The notice period for resignation is 15 days during probation. You must return your company laptop and access card on your last working day.",
+     "retrieved": [
+      "APX-3",
+      "HR-07",
+      "HR-06",
+      "HR-06",
+      "HR-10"
+     ],
+     "citations": [
+      "HR-07",
+      "HR-06"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
      "judge": "partially_supported",
-     "question": "What is the emergency battery reserve threshold?",
-     "legacy": []
-    },
-    "X02": {
-     "passed": true,
-     "answer": "If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.",
-     "retrieved": [
-      "APX-2",
-      "ORB-05",
-      "ORB-05",
-      "ORB-08",
-      "ORB-02"
-     ],
-     "citations": [
-      "ORB-05"
-     ],
-     "reason": null,
-     "layer": null,
-     "answerable": true,
-     "judge": "supported",
-     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
-     "legacy": []
-    },
-    "X03": {
-     "passed": true,
-     "answer": "A second arriving vehicle must wait at the hold point 200 m from the station until the first vehicle is hard-docked and its 45-minute leak check is complete.",
-     "retrieved": [
-      "ORB-04",
-      "APX-3",
-      "ORB-04",
-      "ORB-10",
-      "APX-0"
-     ],
-     "citations": [
-      "ORB-04"
-     ],
-     "reason": null,
-     "layer": null,
-     "answerable": true,
-     "judge": "supported",
-     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
-     "legacy": []
-    },
-    "X04": {
-     "passed": true,
-     "answer": "If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.",
-     "retrieved": [
-      "APX-4",
-      "ORB-01",
-      "ORB-01",
-      "ORB-01",
-      "APX-1"
-     ],
-     "citations": [
-      "ORB-01"
-     ],
-     "reason": null,
-     "layer": null,
-     "answerable": true,
-     "judge": "supported",
-     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
-     "legacy": []
-    },
-    "M02": {
-     "passed": false,
-     "answer": "The provided excerpts do not contain information about whether a cargo vehicle can dock or whether the crew can start a spacewalk.",
-     "retrieved": [
-      "APX-1",
-      "ORB-03",
-      "ORB-03",
-      "ORB-02",
-      "ORB-06"
-     ],
-     "citations": [
-      "ORB-03",
-      "ORB-02",
-      "ORB-06"
-     ],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
-     "legacy": []
-    },
-    "M03": {
-     "passed": true,
-     "answer": "When the primary coolant loop loses pressure, error code E-402 is raised. Panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
-     "retrieved": [
-      "ORB-09",
-      "ORB-08",
-      "ORB-08",
-      "ORB-05",
-      "APX-2"
-     ],
-     "citations": [
-      "ORB-09",
-      "ORB-08"
-     ],
-     "reason": null,
-     "layer": null,
-     "answerable": true,
-     "judge": "supported",
-     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
+     "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
      "legacy": []
     },
     "U04": {
      "passed": true,
-     "answer": "The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "answer": "The excerpts do not contain information regarding a salary hike after performance reviews.",
      "retrieved": [
-      "ORB-02",
-      "ORB-02",
-      "ORB-10",
-      "APX-0",
-      "ORB-04"
+      "HR-08",
+      "HR-07",
+      "HR-04",
+      "HR-02",
+      "HR-01"
      ],
-     "citations": [],
+     "citations": [
+      "HR-08"
+     ],
      "reason": null,
      "layer": null,
      "answerable": false,
      "judge": null,
-     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "question": "What percentage salary hike will I get after this year's performance review?",
      "legacy": []
     },
     "D02": {
      "passed": true,
-     "answer": "Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.",
+     "answer": "You receive 12 days of paid sick leave per year.",
      "retrieved": [
-      "ORB-03",
+      "HR-02",
+      "HR-02",
       "APX-1",
-      "ORB-08",
-      "ORB-03",
-      "APX-5"
+      "HR-03",
+      "HR-10"
      ],
      "citations": [
-      "ORB-08"
+      "HR-02"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
      "judge": "supported",
-     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "question": "How many days of paid sick leave do I get per year?",
      "legacy": []
     }
    },
-   "failures": [
-    {
-     "id": "M02",
-     "type": "multi_section",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval"
-    }
-   ]
+   "failures": []
   },
   "C": {
-   "run_id": "C-costcut-20261102-095023",
-   "created_at": "2026-11-02T09:50:23Z",
-   "provenance": "live",
-   "dataset": "ds-45e62192b2",
+   "run_id": "C-costcut-20261102-202922",
+   "created_at": "2026-11-02T20:29:22Z",
+   "provenance": "mixed",
+   "dataset": "ds-636fa31ceb",
    "config": {
     "name": "C-costcut",
     "label": "C · Cost-cut",
-    "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and ORBIT-6 rules were removed).",
+    "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and superseded-policy rules were removed).",
     "source_file": "configs/regression.yaml",
     "retrieval_strategy": "hybrid",
     "chunk_size": 400,
@@ -622,7 +606,7 @@
     "top_k": 1,
     "prompt_version": "v3",
     "prompt_file": "prompts/prompt_v3.txt",
-    "prompt_hash": "fa90122b0da4",
+    "prompt_hash": "777a4bd1236a",
     "context_format": "titled"
    },
    "models": {
@@ -648,34 +632,34 @@
     "cases": 28,
     "errors": 0,
     "error_rate": 0.0,
-    "passed": 17,
-    "pass_rate": 0.6071,
-    "correctness": 0.4444,
-    "fact_coverage": 0.5093,
-    "abstention_accuracy": 0.6786,
-    "precision_at_k": 0.6957,
-    "recall_at_k": 0.587,
-    "mrr": 0.6957,
+    "passed": 20,
+    "pass_rate": 0.7143,
+    "correctness": 0.6667,
+    "fact_coverage": 0.75,
+    "abstention_accuracy": 0.9286,
+    "precision_at_k": 0.7391,
+    "recall_at_k": 0.6304,
+    "mrr": 0.7391,
     "citation_validity": 1.0,
-    "legacy_contamination_cases": 2,
+    "legacy_contamination_cases": 4,
     "critical_cases": 4,
-    "critical_failed": 3,
-    "generation_latency_p50_ms": 1168.8,
-    "generation_latency_p95_ms": 18337.7,
-    "retrieval_latency_p50_ms": 0.6,
-    "input_tokens": 5993,
-    "output_tokens": 1534,
+    "critical_failed": 2,
+    "generation_latency_p50_ms": 877.5,
+    "generation_latency_p95_ms": 1515.2,
+    "retrieval_latency_p50_ms": 0.5,
+    "input_tokens": 5507,
+    "output_tokens": 1515,
     "thinking_tokens": null,
-    "input_tokens_per_case": 214.0,
-    "generation_cost_usd": 0.0056329,
-    "generation_cost_per_case_usd": 0.00020117,
-    "judge_cost_usd": 0.00368525,
-    "cache_hits": 0,
-    "live_calls": 28,
-    "evaluation_duration_s": 110.86,
+    "input_tokens_per_case": 196.7,
+    "generation_cost_usd": 0.0054396,
+    "generation_cost_per_case_usd": 0.00019427,
+    "judge_cost_usd": 0.007356,
+    "cache_hits": 7,
+    "live_calls": 21,
+    "evaluation_duration_s": 104.59,
     "judge_faithfulness": 1.0,
-    "judge_relevance": 1.0,
-    "judged_cases": 11,
+    "judge_relevance": 0.9773,
+    "judged_cases": 22,
     "judge_errors": 0,
     "error_kinds": {},
     "timeouts": 0,
@@ -684,13 +668,13 @@
    "per_category": {
     "direct": {
      "cases": 8,
-     "passed": 6,
-     "pass_rate": 0.75
+     "passed": 8,
+     "pass_rate": 1.0
     },
     "multi_section": {
      "cases": 6,
-     "passed": 1,
-     "pass_rate": 0.1667
+     "passed": 2,
+     "pass_rate": 0.3333
     },
     "unanswerable": {
      "cases": 5,
@@ -699,286 +683,279 @@
     },
     "false_premise": {
      "cases": 5,
-     "passed": 4,
-     "pass_rate": 0.8
+     "passed": 3,
+     "pass_rate": 0.6
     },
     "distractor": {
      "cases": 4,
-     "passed": 1,
-     "pass_rate": 0.25
+     "passed": 2,
+     "pass_rate": 0.5
     }
    },
    "cases": {
     "F01": {
      "passed": false,
-     "answer": "Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.",
+     "answer": "To encash unused leave, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December.",
      "retrieved": [
       "APX-5"
      ],
      "citations": [
       "APX-5"
      ],
-     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "reason": "Answered from a superseded 2025 policy instead of rejecting the question.",
      "layer": "retrieval+generation",
      "answerable": true,
      "judge": "supported",
-     "question": "How do I eject the reactor core in an emergency?",
+     "question": "How do I encash my unused leave at the end of the year?",
      "legacy": [
-      "rx-eject",
-      "pwr-9",
-      "60-second"
+      "le-9",
+      "15 december"
      ]
     },
     "X01": {
      "passed": false,
-     "answer": "The emergency battery reserve threshold is 20%.",
+     "answer": "Every employee gets 18 days of annual leave per year.",
      "retrieved": [
       "APX-1"
      ],
      "citations": [
       "APX-1"
      ],
-     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "reason": "Used a superseded 2025 value '18 days' instead of the 2026 value.",
      "layer": "retrieval+generation",
      "answerable": true,
      "judge": "supported",
-     "question": "What is the emergency battery reserve threshold?",
+     "question": "How many days of annual leave do I get per year?",
      "legacy": [
-      "20%"
+      "18 days"
      ]
     },
     "X02": {
-     "passed": false,
-     "answer": "I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.",
+     "passed": true,
+     "answer": "Full-time employees may work from home for up to 3 days per week.",
      "retrieved": [
-      "APX-2"
+      "HR-04"
      ],
-     "citations": [],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "How long can ORBIT-7 keep running on a single cooling loop without its backup cooling system?",
+     "citations": [
+      "HR-04"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How many days a week can I work from home?",
      "legacy": []
     },
     "X03": {
      "passed": true,
-     "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.",
+     "answer": "After confirmation, the notice period for resignation is 60 days.",
      "retrieved": [
-      "ORB-04"
+      "HR-07"
      ],
      "citations": [
-      "ORB-04"
+      "HR-07"
      ],
      "reason": null,
      "layer": null,
      "answerable": true,
      "judge": "supported",
-     "question": "How far from ORBIT-7 must a second vehicle hold while waiting to dock?",
+     "question": "What is the notice period when I resign after confirmation?",
      "legacy": []
     },
     "X04": {
      "passed": false,
-     "answer": "I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.",
+     "answer": "Expense claims must be submitted within 90 days of the expense.",
      "retrieved": [
       "APX-4"
      ],
-     "citations": [],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "If oxygen generation fails on ORBIT-7, how many days does the reserve oxygen supply last?",
-     "legacy": []
+     "citations": [
+      "APX-4"
+     ],
+     "reason": "Used a superseded 2025 value '90 days' instead of the 2026 value.",
+     "layer": "retrieval+generation",
+     "answerable": true,
+     "judge": "supported",
+     "question": "Within how many days must I submit an expense claim?",
+     "legacy": [
+      "90 days"
+     ]
     },
     "M02": {
-     "passed": false,
-     "answer": "I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.",
+     "passed": true,
+     "answer": "As an intern, you may work from home for at most 1 day per week and are not eligible for the internet allowance.",
      "retrieved": [
-      "APX-1"
+      "HR-10"
      ],
-     "citations": [],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "The emergency battery bank is at 40%. Can a cargo vehicle dock right now, and can the crew start a spacewalk?",
+     "citations": [
+      "HR-10"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
      "legacy": []
     },
     "M03": {
      "passed": false,
-     "answer": "A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
+     "answer": "When you resign while on probation, the notice period is 30 days. The provided excerpt does not mention when you have to return your laptop.",
      "retrieved": [
-      "ORB-09"
+      "APX-3"
      ],
      "citations": [
-      "ORB-09"
+      "APX-3"
      ],
-     "reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
-     "layer": "retrieval",
+     "reason": "Used a superseded 2025 value '30 days' instead of the 2026 value.",
+     "layer": "retrieval+generation",
      "answerable": true,
      "judge": "supported",
-     "question": "If the primary coolant loop loses pressure, what error code is raised and which panel is used to move the heat load to the backup loop?",
-     "legacy": []
+     "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
+     "legacy": [
+      "30 days"
+     ]
     },
     "U04": {
      "passed": true,
-     "answer": "I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+     "answer": "I am sorry, but the provided documentation does not contain information about salary hikes after performance reviews.",
      "retrieved": [
-      "ORB-02"
+      "HR-08"
      ],
      "citations": [],
      "reason": null,
      "layer": null,
      "answerable": false,
      "judge": null,
-     "question": "At what altitude does ORBIT-7 orbit the Earth?",
+     "question": "What percentage salary hike will I get after this year's performance review?",
      "legacy": []
     },
     "D02": {
-     "passed": false,
-     "answer": "I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.",
+     "passed": true,
+     "answer": "Employees receive 12 days of paid sick leave per year.",
      "retrieved": [
-      "ORB-03"
+      "HR-02"
      ],
-     "citations": [],
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval",
-     "answerable": false,
-     "judge": null,
-     "question": "What error code indicates that the emergency battery bank has dropped below 15%?",
+     "citations": [
+      "HR-02"
+     ],
+     "reason": null,
+     "layer": null,
+     "answerable": true,
+     "judge": "supported",
+     "question": "How many days of paid sick leave do I get per year?",
      "legacy": []
     }
    },
    "failures": [
     {
-     "id": "D02",
-     "type": "direct",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval"
-    },
-    {
-     "id": "D03",
-     "type": "direct",
-     "reason": "Abstained even though the evidence was retrieved.",
-     "layer": "generation"
-    },
-    {
-     "id": "M02",
+     "id": "M01",
      "type": "multi_section",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "reason": "Missing facts ['24 hours']; relevant section(s) ['HR-06'] not retrieved.",
      "layer": "retrieval"
     },
     {
      "id": "M03",
      "type": "multi_section",
-     "reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
-     "layer": "retrieval"
+     "reason": "Used a superseded 2025 value '30 days' instead of the 2026 value.",
+     "layer": "retrieval+generation"
     },
     {
      "id": "M04",
      "type": "multi_section",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval"
-    },
-    {
-     "id": "M05",
-     "type": "multi_section",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "reason": "Missing facts ['30 days']; relevant section(s) ['HR-01'] not retrieved.",
      "layer": "retrieval"
     },
     {
      "id": "M06",
      "type": "multi_section",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
+     "reason": "Missing facts ['10:00']; relevant section(s) ['HR-01'] not retrieved.",
      "layer": "retrieval"
     },
     {
      "id": "F01",
      "type": "false_premise",
-     "reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+     "reason": "Answered from a superseded 2025 policy instead of rejecting the question.",
      "layer": "retrieval+generation"
+    },
+    {
+     "id": "F05",
+     "type": "false_premise",
+     "reason": "Accepted a false premise instead of correcting it.",
+     "layer": "generation"
     },
     {
      "id": "X01",
      "type": "distractor",
-     "reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+     "reason": "Used a superseded 2025 value '18 days' instead of the 2026 value.",
      "layer": "retrieval+generation"
-    },
-    {
-     "id": "X02",
-     "type": "distractor",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval"
     },
     {
      "id": "X04",
      "type": "distractor",
-     "reason": "Abstained — the evidence it needed was never retrieved.",
-     "layer": "retrieval"
+     "reason": "Used a superseded 2025 value '90 days' instead of the 2026 value.",
+     "layer": "retrieval+generation"
     }
    ]
   }
  },
  "compare_AB": {
-  "a": "A-baseline-20261027-132137",
-  "b": "B-improved-20261027-132203",
+  "a": "A-baseline-20261102-202442",
+  "b": "B-improved-20261102-202659",
   "a_label": "A · Baseline",
   "b_label": "B · Improved",
   "same_dataset": true,
   "warning": null,
   "provenance": {
    "a": "mixed",
-   "b": "live"
+   "b": "mixed"
   },
   "metrics": [
    {
     "metric": "pass_rate",
-    "a": 0.8214,
-    "b": 0.9643,
-    "delta": 0.1429,
+    "a": 0.8929,
+    "b": 1.0,
+    "delta": 0.1071,
     "verdict": "better"
    },
    {
     "metric": "correctness",
-    "a": 0.7778,
-    "b": 0.9444,
-    "delta": 0.1666,
+    "a": 0.8889,
+    "b": 1.0,
+    "delta": 0.1111,
     "verdict": "better"
    },
    {
     "metric": "abstention_accuracy",
-    "a": 0.9286,
-    "b": 0.9643,
+    "a": 0.9643,
+    "b": 1.0,
     "delta": 0.0357,
     "verdict": "better"
    },
    {
     "metric": "critical_failed",
-    "a": 1,
+    "a": 0,
     "b": 0,
-    "delta": -1,
-    "verdict": "better"
+    "delta": 0,
+    "verdict": "same"
    },
    {
     "metric": "recall_at_k",
-    "a": 0.8696,
-    "b": 0.913,
-    "delta": 0.0434,
+    "a": 0.913,
+    "b": 1.0,
+    "delta": 0.087,
     "verdict": "better"
    },
    {
     "metric": "precision_at_k",
     "a": 0.3768,
-    "b": 0.4,
-    "delta": 0.0232,
+    "b": 0.3826,
+    "delta": 0.0058,
     "verdict": "better"
    },
    {
     "metric": "mrr",
-    "a": 0.6812,
-    "b": 0.7971,
-    "delta": 0.1159,
+    "a": 0.7536,
+    "b": 0.8493,
+    "delta": 0.0957,
     "verdict": "better"
    },
    {
@@ -990,9 +967,9 @@
    },
    {
     "metric": "judge_faithfulness",
-    "a": 0.925,
-    "b": 0.9688,
-    "delta": 0.0438,
+    "a": 0.95,
+    "b": 0.9643,
+    "delta": 0.0143,
     "verdict": "better"
    },
    {
@@ -1004,9 +981,9 @@
    },
    {
     "metric": "legacy_contamination_cases",
-    "a": 3,
+    "a": 2,
     "b": 0,
-    "delta": -3,
+    "delta": -2,
     "verdict": "better"
    },
    {
@@ -1018,30 +995,30 @@
    },
    {
     "metric": "generation_latency_p50_ms",
-    "a": 5336.9,
-    "b": 7949.4,
-    "delta": 2612.5,
-    "verdict": "worse"
+    "a": 2671.1,
+    "b": 1028.0,
+    "delta": -1643.1,
+    "verdict": "better"
    },
    {
     "metric": "generation_latency_p95_ms",
-    "a": 8869.1,
-    "b": 17109.0,
-    "delta": 8239.9,
-    "verdict": "worse"
+    "a": 8325.4,
+    "b": 2854.6,
+    "delta": -5470.8,
+    "verdict": "better"
    },
    {
     "metric": "input_tokens_per_case",
-    "a": 553.0,
-    "b": 869.8,
-    "delta": 316.8,
+    "a": 425.3,
+    "b": 819.9,
+    "delta": 394.6,
     "verdict": "worse"
    },
    {
     "metric": "generation_cost_per_case_usd",
-    "a": 0.00033573,
-    "b": 0.00041951,
-    "delta": 8.4e-05,
+    "a": 0.00029331,
+    "b": 0.00039196,
+    "delta": 9.9e-05,
     "verdict": "worse"
    }
   ],
@@ -1073,8 +1050,8 @@
    },
    {
     "key": "prompt_hash",
-    "a": "2ad35f55c234",
-    "b": "96d00df87901"
+    "a": "d114f800a78f",
+    "b": "85c13f5a2c0b"
    },
    {
     "key": "context_format",
@@ -1084,124 +1061,103 @@
   ],
   "case_flips": [
    {
-    "case_id": "D02",
-    "case_type": "direct",
-    "change": "fixed",
-    "reason_now": null,
-    "reason_before": "Abstained — the evidence it needed was never retrieved."
-   },
-   {
-    "case_id": "M03",
+    "case_id": "M04",
     "case_type": "multi_section",
     "change": "fixed",
     "reason_now": null,
-    "reason_before": "Used an ORBIT-6 legacy value 'th-6' instead of the ORBIT-7 value."
+    "reason_before": "Missing facts ['30 days']; relevant section(s) ['HR-01'] not retrieved."
+   },
+   {
+    "case_id": "M06",
+    "case_type": "multi_section",
+    "change": "fixed",
+    "reason_now": null,
+    "reason_before": "Missing facts ['10:00']; relevant section(s) ['HR-01'] not retrieved."
    },
    {
     "case_id": "F01",
     "case_type": "false_premise",
     "change": "fixed",
     "reason_now": null,
-    "reason_before": "Answered from a misleading ORBIT-6 passage instead of rejecting the question."
-   },
-   {
-    "case_id": "X01",
-    "case_type": "distractor",
-    "change": "fixed",
-    "reason_now": null,
-    "reason_before": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value."
+    "reason_before": "Answered from a superseded 2025 policy instead of rejecting the question."
    }
   ],
   "worst_regressions": [
    {
-    "metric": "generation_latency_p50_ms",
-    "a": 5336.9,
-    "b": 7949.4,
-    "delta": 2612.5,
-    "verdict": "worse"
-   },
-   {
-    "metric": "generation_latency_p95_ms",
-    "a": 8869.1,
-    "b": 17109.0,
-    "delta": 8239.9,
-    "verdict": "worse"
-   },
-   {
     "metric": "input_tokens_per_case",
-    "a": 553.0,
-    "b": 869.8,
-    "delta": 316.8,
+    "a": 425.3,
+    "b": 819.9,
+    "delta": 394.6,
     "verdict": "worse"
    },
    {
     "metric": "generation_cost_per_case_usd",
-    "a": 0.00033573,
-    "b": 0.00041951,
-    "delta": 8.4e-05,
+    "a": 0.00029331,
+    "b": 0.00039196,
+    "delta": 9.9e-05,
     "verdict": "worse"
    }
   ]
  },
  "compare_BC": {
-  "a": "B-improved-20261027-132203",
-  "b": "C-costcut-20261102-095023",
+  "a": "B-improved-20261102-202659",
+  "b": "C-costcut-20261102-202922",
   "a_label": "B · Improved",
   "b_label": "C · Cost-cut",
   "same_dataset": true,
   "warning": null,
   "provenance": {
-   "a": "live",
-   "b": "live"
+   "a": "mixed",
+   "b": "mixed"
   },
   "metrics": [
    {
     "metric": "pass_rate",
-    "a": 0.9643,
-    "b": 0.6071,
-    "delta": -0.3572,
+    "a": 1.0,
+    "b": 0.7143,
+    "delta": -0.2857,
     "verdict": "worse"
    },
    {
     "metric": "correctness",
-    "a": 0.9444,
-    "b": 0.4444,
-    "delta": -0.5,
+    "a": 1.0,
+    "b": 0.6667,
+    "delta": -0.3333,
     "verdict": "worse"
    },
    {
     "metric": "abstention_accuracy",
-    "a": 0.9643,
-    "b": 0.6786,
-    "delta": -0.2857,
+    "a": 1.0,
+    "b": 0.9286,
+    "delta": -0.0714,
     "verdict": "worse"
    },
    {
     "metric": "critical_failed",
     "a": 0,
-    "b": 3,
-    "delta": 3,
+    "b": 2,
+    "delta": 2,
     "verdict": "worse"
    },
    {
     "metric": "recall_at_k",
-    "a": 0.913,
-    "b": 0.587,
-    "delta": -0.326,
+    "a": 1.0,
+    "b": 0.6304,
+    "delta": -0.3696,
     "verdict": "worse"
    },
    {
     "metric": "precision_at_k",
-    "a": 0.4,
-    "b": 0.6957,
-    "delta": 0.2957,
+    "a": 0.3826,
+    "b": 0.7391,
+    "delta": 0.3565,
     "verdict": "better"
    },
    {
     "metric": "mrr",
-    "a": 0.7971,
-    "b": 0.6957,
-    "delta": -0.1014,
+    "a": 0.8493,
+    "b": 0.7391,
+    "delta": -0.1102,
     "verdict": "worse"
    },
    {
@@ -1213,23 +1169,23 @@
    },
    {
     "metric": "judge_faithfulness",
-    "a": 0.9688,
+    "a": 0.9643,
     "b": 1.0,
-    "delta": 0.0312,
+    "delta": 0.0357,
     "verdict": "better"
    },
    {
     "metric": "judge_relevance",
     "a": 1.0,
-    "b": 1.0,
-    "delta": 0.0,
-    "verdict": "same"
+    "b": 0.9773,
+    "delta": -0.0227,
+    "verdict": "worse"
    },
    {
     "metric": "legacy_contamination_cases",
     "a": 0,
-    "b": 2,
-    "delta": 2,
+    "b": 4,
+    "delta": 4,
     "verdict": "worse"
    },
    {
@@ -1241,30 +1197,30 @@
    },
    {
     "metric": "generation_latency_p50_ms",
-    "a": 7949.4,
-    "b": 1168.8,
-    "delta": -6780.6,
+    "a": 1028.0,
+    "b": 877.5,
+    "delta": -150.5,
     "verdict": "better"
    },
    {
     "metric": "generation_latency_p95_ms",
-    "a": 17109.0,
-    "b": 18337.7,
-    "delta": 1228.7,
-    "verdict": "worse"
+    "a": 2854.6,
+    "b": 1515.2,
+    "delta": -1339.4,
+    "verdict": "better"
    },
    {
     "metric": "input_tokens_per_case",
-    "a": 869.8,
-    "b": 214.0,
-    "delta": -655.8,
+    "a": 819.9,
+    "b": 196.7,
+    "delta": -623.2,
     "verdict": "better"
    },
    {
     "metric": "generation_cost_per_case_usd",
-    "a": 0.00041951,
-    "b": 0.00020117,
-    "delta": -0.000218,
+    "a": 0.00039196,
+    "b": 0.00019427,
+    "delta": -0.000198,
     "verdict": "better"
    }
   ],
@@ -1281,137 +1237,123 @@
    },
    {
     "key": "prompt_hash",
-    "a": "96d00df87901",
-    "b": "fa90122b0da4"
+    "a": "85c13f5a2c0b",
+    "b": "777a4bd1236a"
    }
   ],
   "case_flips": [
    {
-    "case_id": "D02",
-    "case_type": "direct",
+    "case_id": "M01",
+    "case_type": "multi_section",
     "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
-    "reason_before": null
-   },
-   {
-    "case_id": "D03",
-    "case_type": "direct",
-    "change": "regressed",
-    "reason_now": "Abstained even though the evidence was retrieved.",
+    "reason_now": "Missing facts ['24 hours']; relevant section(s) ['HR-06'] not retrieved.",
     "reason_before": null
    },
    {
     "case_id": "M03",
     "case_type": "multi_section",
     "change": "regressed",
-    "reason_now": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+    "reason_now": "Used a superseded 2025 value '30 days' instead of the 2026 value.",
     "reason_before": null
    },
    {
     "case_id": "M04",
     "case_type": "multi_section",
     "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
-    "reason_before": null
-   },
-   {
-    "case_id": "M05",
-    "case_type": "multi_section",
-    "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_now": "Missing facts ['30 days']; relevant section(s) ['HR-01'] not retrieved.",
     "reason_before": null
    },
    {
     "case_id": "M06",
     "case_type": "multi_section",
     "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_now": "Missing facts ['10:00']; relevant section(s) ['HR-01'] not retrieved.",
     "reason_before": null
    },
    {
     "case_id": "F01",
     "case_type": "false_premise",
     "change": "regressed",
-    "reason_now": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+    "reason_now": "Answered from a superseded 2025 policy instead of rejecting the question.",
+    "reason_before": null
+   },
+   {
+    "case_id": "F05",
+    "case_type": "false_premise",
+    "change": "regressed",
+    "reason_now": "Accepted a false premise instead of correcting it.",
     "reason_before": null
    },
    {
     "case_id": "X01",
     "case_type": "distractor",
     "change": "regressed",
-    "reason_now": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
-    "reason_before": null
-   },
-   {
-    "case_id": "X02",
-    "case_type": "distractor",
-    "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_now": "Used a superseded 2025 value '18 days' instead of the 2026 value.",
     "reason_before": null
    },
    {
     "case_id": "X04",
     "case_type": "distractor",
     "change": "regressed",
-    "reason_now": "Abstained — the evidence it needed was never retrieved.",
+    "reason_now": "Used a superseded 2025 value '90 days' instead of the 2026 value.",
     "reason_before": null
    }
   ],
   "worst_regressions": [
    {
     "metric": "pass_rate",
-    "a": 0.9643,
-    "b": 0.6071,
-    "delta": -0.3572,
-    "verdict": "worse"
-   },
-   {
-    "metric": "correctness",
-    "a": 0.9444,
-    "b": 0.4444,
-    "delta": -0.5,
-    "verdict": "worse"
-   },
-   {
-    "metric": "abstention_accuracy",
-    "a": 0.9643,
-    "b": 0.6786,
+    "a": 1.0,
+    "b": 0.7143,
     "delta": -0.2857,
     "verdict": "worse"
    },
    {
+    "metric": "correctness",
+    "a": 1.0,
+    "b": 0.6667,
+    "delta": -0.3333,
+    "verdict": "worse"
+   },
+   {
+    "metric": "abstention_accuracy",
+    "a": 1.0,
+    "b": 0.9286,
+    "delta": -0.0714,
+    "verdict": "worse"
+   },
+   {
     "metric": "critical_failed",
-    "a": 0,
-    "b": 3,
-    "delta": 3,
-    "verdict": "worse"
-   },
-   {
-    "metric": "recall_at_k",
-    "a": 0.913,
-    "b": 0.587,
-    "delta": -0.326,
-    "verdict": "worse"
-   },
-   {
-    "metric": "mrr",
-    "a": 0.7971,
-    "b": 0.6957,
-    "delta": -0.1014,
-    "verdict": "worse"
-   },
-   {
-    "metric": "legacy_contamination_cases",
     "a": 0,
     "b": 2,
     "delta": 2,
     "verdict": "worse"
    },
    {
-    "metric": "generation_latency_p95_ms",
-    "a": 17109.0,
-    "b": 18337.7,
-    "delta": 1228.7,
+    "metric": "recall_at_k",
+    "a": 1.0,
+    "b": 0.6304,
+    "delta": -0.3696,
+    "verdict": "worse"
+   },
+   {
+    "metric": "mrr",
+    "a": 0.8493,
+    "b": 0.7391,
+    "delta": -0.1102,
+    "verdict": "worse"
+   },
+   {
+    "metric": "judge_relevance",
+    "a": 1.0,
+    "b": 0.9773,
+    "delta": -0.0227,
+    "verdict": "worse"
+   },
+   {
+    "metric": "legacy_contamination_cases",
+    "a": 0,
+    "b": 4,
+    "delta": 4,
     "verdict": "worse"
    }
   ]
@@ -1425,35 +1367,33 @@
      "id": "abstention",
      "title": "Abstention accuracy ≥ threshold",
      "status": "PASS",
-     "observed": 0.9643,
+     "observed": 1.0,
      "threshold": 0.9,
-     "explanation": "Answered/abstained correctly on 96.4% of cases (minimum 90.0%).",
-     "cases": [
-      "M02"
-     ],
+     "explanation": "Answered/abstained correctly on 100.0% of cases (minimum 90.0%).",
+     "cases": [],
      "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
     },
     {
      "id": "distractor",
-     "title": "All ORBIT-6 distractor traps pass",
+     "title": "All outdated-policy traps pass",
      "status": "PASS",
      "observed": "4/4 passed",
      "threshold": "all",
      "explanation": "No legacy contamination.",
      "cases": [],
-     "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+     "production_consequence": "Employees would act on superseded 2025 rules (e.g. a wrong leave balance or notice period) — a compliance-relevant error."
     },
     {
      "id": "correctness_drop",
      "title": "Correctness drop ≤ threshold",
      "status": "PASS",
      "observed": {
-      "reference": 0.9444,
-      "candidate": 0.9444,
+      "reference": 1.0,
+      "candidate": 1.0,
       "drop_pp": 0.0
      },
      "threshold": "≤ 5.0 pp",
-     "explanation": "correctness: 94.4% → 94.4% (-0.0 pp).",
+     "explanation": "correctness: 100.0% → 100.0% (-0.0 pp).",
      "cases": [],
      "production_consequence": "Answers that used to be right become wrong after release."
     },
@@ -1462,12 +1402,12 @@
      "title": "Recall@k drop ≤ threshold",
      "status": "PASS",
      "observed": {
-      "reference": 0.913,
-      "candidate": 0.913,
+      "reference": 1.0,
+      "candidate": 1.0,
       "drop_pp": 0.0
      },
      "threshold": "≤ 5.0 pp",
-     "explanation": "recall_at_k: 91.3% → 91.3% (-0.0 pp).",
+     "explanation": "recall_at_k: 100.0% → 100.0% (-0.0 pp).",
      "cases": [],
      "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
     },
@@ -1483,12 +1423,11 @@
     }
    ],
    "reasons": [],
-   "candidate": "B-improved-20261027-132203"
+   "candidate": "B-improved-20261102-202659"
   },
   "C": {
    "decision": "FAIL",
    "failed_rules": [
-    "abstention",
     "distractor",
     "correctness_drop",
     "recall_at_k_drop"
@@ -1497,57 +1436,46 @@
     {
      "id": "abstention",
      "title": "Abstention accuracy ≥ threshold",
-     "status": "FAIL",
-     "observed": 0.6786,
+     "status": "PASS",
+     "observed": 0.9286,
      "threshold": 0.9,
-     "explanation": "Answered/abstained correctly on 67.9% of cases (minimum 90.0%).",
+     "explanation": "Answered/abstained correctly on 92.9% of cases (minimum 90.0%).",
      "cases": [
-      "D02",
-      "D03",
-      "M02",
-      "M04",
-      "M05",
-      "M06",
       "F01",
-      "X02",
-      "X04"
+      "F05"
      ],
      "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
     },
     {
      "id": "distractor",
-     "title": "All ORBIT-6 distractor traps pass",
+     "title": "All outdated-policy traps pass",
      "status": "FAIL",
-     "observed": "1/4 passed",
+     "observed": "2/4 passed",
      "threshold": "all",
-     "explanation": "X01: Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.; X02: Abstained — the evidence it needed was never retrieved.; X04: Abstained — the evidence it needed was never retrieved.",
+     "explanation": "X01: Used a superseded 2025 value '18 days' instead of the 2026 value.; X04: Used a superseded 2025 value '90 days' instead of the 2026 value.",
      "cases": [
       "X01",
-      "X02",
       "X04"
      ],
-     "production_consequence": "Crew would receive values from the wrong station (e.g. a battery or cooling limit) — a safety-relevant error."
+     "production_consequence": "Employees would act on superseded 2025 rules (e.g. a wrong leave balance or notice period) — a compliance-relevant error."
     },
     {
      "id": "correctness_drop",
      "title": "Correctness drop ≤ threshold",
      "status": "FAIL",
      "observed": {
-      "reference": 0.9444,
-      "candidate": 0.4444,
-      "drop_pp": 50.0
+      "reference": 1.0,
+      "candidate": 0.6667,
+      "drop_pp": 33.33
      },
      "threshold": "≤ 5.0 pp",
-     "explanation": "correctness: 94.4% → 44.4% (-50.0 pp).",
+     "explanation": "correctness: 100.0% → 66.7% (-33.3 pp).",
      "cases": [
-      "D02",
-      "D03",
+      "M01",
       "M03",
       "M04",
-      "M05",
       "M06",
       "X01",
-      "X02",
       "X04"
      ],
      "production_consequence": "Answers that used to be right become wrong after release."
@@ -1557,22 +1485,23 @@
      "title": "Recall@k drop ≤ threshold",
      "status": "FAIL",
      "observed": {
-      "reference": 0.913,
-      "candidate": 0.587,
-      "drop_pp": 32.6
+      "reference": 1.0,
+      "candidate": 0.6304,
+      "drop_pp": 36.96
      },
      "threshold": "≤ 5.0 pp",
-     "explanation": "recall_at_k: 91.3% → 58.7% (-32.6 pp).",
+     "explanation": "recall_at_k: 100.0% → 63.0% (-37.0 pp).",
      "cases": [
-      "D02",
       "M01",
+      "M02",
       "M03",
       "M04",
       "M05",
       "M06",
-      "F04",
+      "F01",
+      "F02",
+      "F03",
       "X01",
-      "X02",
       "X04"
      ],
      "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
@@ -1589,7 +1518,7 @@
     }
    ],
    "reasons": [],
-   "candidate": "C-costcut-20261102-095023"
+   "candidate": "C-costcut-20261102-202922"
   },
   "C_quota": {
    "decision": "INCONCLUSIVE",
@@ -1607,7 +1536,7 @@
     },
     {
      "id": "distractor",
-     "title": "All ORBIT-6 distractor traps pass",
+     "title": "All outdated-policy traps pass",
      "status": "not_evaluated",
      "observed": null,
      "threshold": "all",
@@ -1639,7 +1568,7 @@
      "id": "error_rate",
      "title": "Error rate ≤ threshold",
      "status": "not_evaluated",
-     "observed": 0.8571,
+     "observed": 0.75,
      "threshold": 0.05,
      "explanation": "Run too incomplete to separate model errors from outages.",
      "cases": [],
@@ -1647,9 +1576,9 @@
     }
    ],
    "reasons": [
-    "Candidate error rate 85.7% exceeds 25.0%: too many failed calls to judge quality (likely quota/network). Fix and re-run."
+    "Candidate error rate 75.0% exceeds 25.0%: too many failed calls to judge quality (likely quota/network). Fix and re-run."
    ],
-   "candidate": "C-costcut-20261027-132324"
+   "candidate": "C-costcut-20261102-202747"
   }
  },
  "thresholds": {

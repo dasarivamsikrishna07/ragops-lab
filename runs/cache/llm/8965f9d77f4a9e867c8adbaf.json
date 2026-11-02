@@ -1,0 +1,18 @@
+{
+ "key": "8965f9d77f4a9e867c8adbaf",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "must be online and reachable during core hours.\n\n[APX-2]\nEmployees can work from home for up to 2 days a week. The internet allowance for working from home is ₹",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday with manager approval earns you one comp-off, under the same rules as weekend work.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:25:28Z",
+  "latency_ms": 3114.4,
+  "input_tokens": 401,
+  "output_tokens": 57,
+  "thinking_tokens": null,
+  "total_tokens": 458,
+  "attempts": 1,
+  "cache_key": "8965f9d77f4a9e867c8adbaf"
+ }
+}

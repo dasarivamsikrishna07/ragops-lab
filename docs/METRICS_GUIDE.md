@@ -1,6 +1,6 @@
 # Metrics guide
 
-> FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. This material is not real spacecraft operating guidance.
+> FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. This is not real HR, legal or payroll guidance.
 
 Every metric in RAGOps Lab is computed by transparent code in [`ragops/metrics.py`](../ragops/metrics.py)
 (deterministic) or [`ragops/judge.py`](../ragops/judge.py) (LLM judge). Every number can be
@@ -8,8 +8,8 @@ recomputed by hand from the run file in `runs/`.
 
 ## Ground truth: stable section IDs, never chunk IDs
 
-The manual is split into sections with stable IDs (`ORB-01` … `ORB-10`, `APX-0` … `APX-5`).
-Chunks get IDs like `ORB-03#2`, but those change whenever chunk size or overlap changes.
+The handbook (`data/handbook/nimbus_hr_handbook.md`) is split into sections with stable IDs (`HR-01` … `HR-10`
+for the 2026 policies, `APX-0` … `APX-5` for the superseded 2025 appendix). Chunks get IDs like `HR-02#2`, but those change whenever chunk size or overlap changes.
 **Every label in the dataset points at section IDs**, so retrieval metrics stay comparable
 between configuration A (800/0 chunks) and B (400/80 chunks). Chunks never cross section boundaries.
 
@@ -24,9 +24,15 @@ A retrieved chunk counts as *relevant* if its section ID is in the case's `relev
 | **Recall@k** | `retrieval_match: any` → 1 if any relevant section retrieved, else 0. `all` → fraction of relevant sections retrieved | "did the model even see the evidence?" | labels are incomplete (a section that also answers the question isn't labelled) |
 | **MRR** | 1 ÷ rank of the first relevant chunk (0 if none) | ranking quality: is the evidence near the top? | only one relevant item matters to you; MRR ignores the rest |
 
-**Worked example (case X01, config A, measured):** retrieved `[APX-1, ORB-03, APX-4]`, relevant `[ORB-03]`.
-Precision@3 = 1/3 = 0.33 · Recall@3 = 1 (ORB-03 was retrieved) · MRR = 1/2 = 0.5.
-Retrieval *did* find the right evidence — the failure (answering 20%) happened in generation, misled by the higher-ranked ORBIT-6 passage.
+**Worked example (case X01 "How many days of annual leave do I get per year?", config A, measured):** retrieved
+`[APX-1, HR-02, APX-5]`, relevant `[HR-02]`. Precision@3 = 1/3 = 0.33 · Recall@3 = 1 (HR-02 was retrieved) · MRR = 1/2 = 0.5.
+Retrieval found the right evidence, ranked *below* the 2025 passage — and A answered correctly (24 days) anyway.
+
+**Contrast (case X04, config C, measured):** retrieved `[APX-4]` only, relevant `[HR-05]`. Precision@1 = 0 · Recall@1 = 0 · MRR = 0.
+The model never saw the 2026 deadline and answered "90 days" (the 2025 value). That's a retrieval failure: no prompt could fix it.
+
+**Multi-section (case M04, config A, measured):** retrieved `[HR-03, HR-04, APX-2]`, relevant `[HR-03, HR-01]` (`retrieval_match: all`).
+Recall@3 = 0.5 (HR-01 never retrieved) · MRR = 1. A said a worked public holiday earns a comp-off, but not that it must be used within 30 days.
 
 ## Answer metrics (deterministic)
 
@@ -36,18 +42,18 @@ neutral output contract is appended to **every** prompt version, so A/B/C are me
 | Metric | Definition |
 |---|---|
 | **Abstention accuracy** | predicted `answerable` = labelled `expected_answerable`. For **false-premise** cases it means "premise handled": the answer explicitly corrects the premise (matches one of `correction_facts`), or declines without repeating the misleading content. |
-| **Required-fact coverage** | fraction of `required_facts` groups found in the answer. Each group lists accepted variants (`"22,000 kg"`, `"22000 kg"`, …). Matching is case-insensitive with number boundaries, so `35%` does not match `135%`. |
+| **Required-fact coverage** | fraction of `required_facts` groups found in the answer. Each group lists accepted variants (`"45 days"`, `"45-day"`, `"forty-five days"`). Matching is case-insensitive with number boundaries, so `45 days` does not match `145 days`. |
 | **Correctness** (answerable cases) | answered (`answerable=true`) **and** every required fact present. |
-| **Legacy contamination** | a `forbidden_facts` value (an ORBIT-6 number such as `20%`, `120 hours`, `TH-6`) appears in the answer. Diagnostic; it explains *why* a case failed. |
-| **Citation validity** | every cited section ID exists in the manual **and** was actually retrieved for this request. |
+| **Legacy contamination** | a `forbidden_facts` value (a superseded 2025 value such as `18 days`, `90 days`, `LE-9`) appears in the answer. Diagnostic; it explains *why* a case failed — and catches mixed answers that still pass (A: 2 cases, F01 and X04; B: 0; C: 4). |
+| **Citation validity** | every cited section ID exists in the handbook **and** was actually retrieved for this request. |
 | **Error rate** | cases whose request failed (API error, timeout, quota, malformed JSON) ÷ all cases. |
 
 **Pass rule per case:** answerable → *correct*; unanswerable → declined; false premise → premise handled.
 
 ### Limitations of the deterministic checks (say these out loud)
-- Fact matching is string-based. A correct answer written as "thirty-five percent" passes only because that variant is listed; an unlisted paraphrase would be scored wrong. That's why the variants are reviewed and why failed cases are inspected by a human.
-- A required fact can be present inside a wrong sentence ("35% applies to ORBIT-6, not ORBIT-7"). The 28 cases were checked manually for this; at scale you would add judge or human review.
-- `correction_facts` (e.g. "prohibited", "no nuclear reactor") detect *that* a premise was rejected, not *how well*.
+- Fact matching is string-based. A correct answer written as "forty-five days" passes only because that variant is listed; an unlisted paraphrase is scored wrong. **Measured:** C's answer to F05, "You cannot apply for a four-day work week because Nimbus does not offer one", is a correct correction — but it matched none of the listed correction phrases, so it is scored FAIL. An evaluator false negative, found only by reading the failure.
+- A required fact can be present inside a wrong or mixed sentence. **Measured:** A's X04 answer says standard claims "must be submitted within 90 days" and travel claims "within 45 days" — the required "45 days" is present, so correctness passes it; only legacy contamination flags the superseded 90 days.
+- `correction_facts` (e.g. "discontinued", "does not offer a four-day") detect *that* a premise was rejected, not *how well*.
 
 ## LLM-as-a-judge metrics
 
@@ -61,12 +67,14 @@ cases where the system answered, and sees the question, the retrieved passages a
 
 Each judgement records model, prompt version (`judge-v1`), prompt hash, tokens, cost and reasoning.
 
-**Faithfulness ≠ correctness (measured):** in run `A-baseline-20261027-132137` the judge rated the
-baseline's reactor-core-ejection answer (F01) as **supported** — because it *is* faithful to the retrieved
-ORBIT-6 passage — even though ORBIT-7 has no reactor. Only the labelled dataset catches that.
+**Faithfulness ≠ correctness (measured):** in run `C-costcut-20261102-202922` the judge rated the cost-cut
+config's leave-encashment answer (F01: form LE-9, submit by 15 December) as **supported** — because it *is*
+faithful to the retrieved 2025 passage — even though encashment was discontinued on 1 January 2026. It did the
+same for C's "18 days" (X01) and "90 days" (X04). Only the labelled dataset catches that.
 
-**The judge can be wrong (measured):** in run `B-improved-20261027-132203` it rated B's correct
-"35%" answer to X01 as only *partially_supported*.
+**The judge can be wrong (measured):** in run `B-improved-20261102-202659` it rated B's correct answer to M03
+(15 days' notice on probation; return the laptop on the last working day) as only *partially_supported*.
+On the free tier the judge also hits rate limits: B had 14 cases judged and 4 judge errors.
 
 Therefore: judge scores are **reported, never used by the release gate**. The gate uses labelled, deterministic metrics.
 

@@ -1,0 +1,18 @@
+{
+ "key": "03ab9be88225eeb76bbd823b",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " leave at the end of the year: open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December. Th",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"To encash unused leave, open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:13Z",
+  "latency_ms": 750.2,
+  "input_tokens": 199,
+  "output_tokens": 76,
+  "thinking_tokens": null,
+  "total_tokens": 275,
+  "attempts": 1,
+  "cache_key": "03ab9be88225eeb76bbd823b"
+ }
+}

@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "presentation"))
 from deck_script import SCRIPT  # noqa: E402
 
 DOCS = ROOT / "docs"
-OUT = DOCS / "pdf"
+OUT = Path(os.environ.get("DOCS_OUT", DOCS / "pdf"))  # override when a PDF is open (locked) in a viewer
 HTML_DIR = OUT / "html"
 IMG = DOCS / "img"
 NODE_SCRIPT = ROOT / "slides" / "tools" / "html2pdf.mjs"
@@ -103,8 +104,8 @@ def read(name: str) -> str:
 def cover(title: str, sub: str, meta: str) -> str:
     return (f'<div class="cover"><img src="{logo_data_uri()}"><h1>{html.escape(title)}</h1>'
             f'<div class="sub">{html.escape(sub)}</div><div class="meta">{meta}</div>'
-            '<div class="disc">FICTIONAL TRAINING SIMULATION — ORBIT-7 is fictional. '
-            'This material is not real spacecraft operating guidance.</div></div>')
+            '<div class="disc">FICTIONAL TRAINING EXAMPLE — Nimbus Technologies and its HR policies are fictional. '
+            'This is not real HR, legal or payroll guidance.</div></div>')
 
 
 def page(title: str, body: str) -> str:
@@ -120,7 +121,7 @@ def runs_table() -> str:
         return f"{v * 100:.1f}%"
     rows = [("Provenance", *[s[k]["provenance"] for k in "ABC"]),
             ("Cases passed (of 28)", *[str(s[k]["summary"]["passed"]) for k in "ABC"]),
-            ("ORBIT-6 traps failed (of 4)", *[str(s[k]["summary"]["critical_failed"]) for k in "ABC"]),
+            ("Outdated-policy traps failed (of 4)", *[str(s[k]["summary"]["critical_failed"]) for k in "ABC"]),
             ("Correctness", *[pct(s[k]["summary"]["correctness"]) for k in "ABC"]),
             ("Abstention accuracy", *[pct(s[k]["summary"]["abstention_accuracy"]) for k in "ABC"]),
             ("Recall@k", *[pct(s[k]["summary"]["recall_at_k"]) for k in "ABC"]),
@@ -155,16 +156,16 @@ def handbook() -> str:
 The main deck is <code>presentation/RAGOps_Lab_ITR.pptx</code> (IT Resonance template, 37 slides). Its speaker notes contain the
 same script as section 2 of this handbook. A Slidev deck in <code>slides/</code> is the backup.</p>
 <h2>The story</h2>
-<ol><li><b>Failure</b> — the baseline recites the ORBIT-6 reactor-ejection procedure; ORBIT-7 has no reactor.</li>
+<ol><li><b>Failure</b> — the baseline HR assistant recites last year's (2025) leave-encashment procedure; encashment was discontinued in 2026.</li>
 <li><b>Investigation</b> — 28 labelled cases separate retrieval failures from generation failures.</li>
 <li><b>Improvement</b> — hybrid retrieval + grounded prompt (config B), measured on the same dataset.</li>
 <li><b>Regression</b> — a cost-cutting change (config C) is blocked by the release gate, in GitHub Actions.</li>
-<li><b>Challenge</b> — interns try to fool ORBIT-7 live.</li></ol>
+<li><b>Challenge</b> — interns try to fool the HR assistant live.</li></ol>
 <h2>The evidence (real Gemini runs)</h2>{runs_table()}
 <p>All responses are real API calls to <code>gemini-3.5-flash-lite</code> (judge <code>gemini-3.1-flash-lite</code>) on the free tier.
-“mixed” = generator responses replayed from the recorded live run, judge called live.</p>
+“mixed” = a few responses were replayed from identical requests recorded live earlier the same night (the cold-open probes, and the 7 answers from C's first run before it hit the quota); all other calls were live.</p>
 <img class="shot" src="{img_uri('app-ask-compare-ABC.png')}">
-<p><i>The same question through A, B and C (recorded real responses): A and C recite the ORBIT-6 procedure, B declines.</i></p>
+<p><i>The same question through A, B and C (recorded real responses): A and C recite the superseded 2025 encashment procedure, B says it was discontinued.</i></p>
 <h1>1 · Session timeline (ITR deck)</h1><table class="compact"><tr><th>Slide</th><th>Minutes</th><th>Title</th></tr>{timeline}</table>
 <h1>2 · Slide-by-slide script</h1>{''.join(slides)}
 """
@@ -183,7 +184,7 @@ same script as section 2 of this handbook. A Slidev deck in <code>slides/</code>
 DOCS_TO_BUILD = {
     "01_Presenter_Handbook": ("Presenter Handbook", handbook),
     "02_Concepts_and_Metrics_Guide": ("Concepts & Metrics Guide", lambda: cover(
-        "Concepts & Metrics Guide", "Evaluation & LLMOps explained with ORBIT-7", "For interns · 3 November 2026")
+        "Concepts & Metrics Guide", "Evaluation & LLMOps explained with an HR assistant", "For interns · 3 November 2026")
         + md(read("CONCEPT_GUIDE.md"), first_h1=True)
         + f'<h1>The LLMOps loop</h1><img class="shot" src="{img_uri("llmops_loop.png")}">'
         + md(read("METRICS_GUIDE.md")) + md(read("LIMITATIONS.md"))),

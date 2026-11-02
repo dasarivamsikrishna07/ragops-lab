@@ -34,11 +34,11 @@ def test_unsectioned_text_becomes_one_section():
 def test_manual_loads_with_sixteen_sections():
     secs = load_document(MANUAL_PATH)
     ids = [s.section_id for s in secs]
-    assert len(ids) == 16 and ids[0] == "ORB-01" and ids[-1] == "APX-5"
-    # The ORBIT-6 appendix bodies must not name ORBIT-6 — only their titles do (that is the trap).
+    assert len(ids) == 16 and ids[0] == "HR-01" and ids[-1] == "APX-5"
+    # The superseded-policy bodies must not name the year — only their titles do (that is the trap).
     for s in secs:
         if s.section_id.startswith("APX") and s.section_id != "APX-0":
-            assert "ORBIT-6" in s.title and "ORBIT-6" not in s.text
+            assert "2025" in s.title and "2025" not in s.text
 
 
 def test_load_txt_file(tmp_path):
@@ -125,26 +125,26 @@ def _manual_chunks(size=400, overlap=80):
 def test_tfidf_and_bm25_find_relevant_section():
     chunks = _manual_chunks()
     for retriever in (TfidfRetriever(chunks), BM25Retriever(chunks)):
-        hits = retriever.retrieve("What percentage of wastewater does the Water Recovery System recycle?", 3)
-        assert hits[0].chunk.section_id == "ORB-01"
+        hits = retriever.retrieve("Within how many hours must a lost laptop be reported to IT?", 3)
+        assert hits[0].chunk.section_id == "HR-06"
         assert [h.rank for h in hits] == [1, 2, 3]
 
 
-def test_lexical_retrieval_is_lured_by_orbit6_distractor():
+def test_lexical_retrieval_is_lured_by_superseded_policy():
     """Documents WHY the distractor traps exist: lexical scores favour the legacy appendix."""
-    hits = TfidfRetriever(_manual_chunks(800, 0)).retrieve("What is ORBIT-7's emergency battery reserve threshold?", 3)
+    hits = TfidfRetriever(_manual_chunks(800, 0)).retrieve("How many days of annual leave do I get per year?", 3)
     assert hits[0].chunk.section_id == "APX-1"
-    assert "ORB-03" in [h.chunk.section_id for h in hits]
+    assert "HR-02" in [h.chunk.section_id for h in hits]
 
 
 def test_hybrid_retriever_fuses_ranks():
     chunks = _manual_chunks()
     hyb = HybridRetriever(chunks, FakeEmbedder())
-    hits = hyb.retrieve("ammonia detected masks Hub", 5)
+    hits = hyb.retrieve("internet allowance work from home", 5)
     assert len(hits) == 5
     assert {"bm25_rank", "embedding_rank"} <= set(hits[0].components)
     assert hits[0].score >= hits[-1].score
-    assert "ORB-07" in [h.chunk.section_id for h in hits]
+    assert "HR-04" in [h.chunk.section_id for h in hits]
 
 
 def test_build_retriever_requires_embedder_for_hybrid():

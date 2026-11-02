@@ -2,7 +2,7 @@
 
 Each line is the full record produced by RAGPipeline.answer(): question, retrieved
 sections + excerpts, prompt version, answer, citations, latency, usage, errors.
-Traces contain only the fictional ORBIT-7 content and user questions — review before sharing.
+Traces contain only the fictional Nimbus HR content and user questions — review before sharing.
 """
 from __future__ import annotations
 

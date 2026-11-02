@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "configs"
 RUNS_DIR = ROOT / "runs"
 CACHE_DIR = RUNS_DIR / "cache"
-MANUAL_PATH = ROOT / "data" / "manual" / "orbit7_manual.md"
-DATASET_PATH = ROOT / "data" / "evaluation" / "orbit7_eval.jsonl"
+MANUAL_PATH = ROOT / "data" / "handbook" / "nimbus_hr_handbook.md"
+DATASET_PATH = ROOT / "data" / "evaluation" / "hr_eval.jsonl"
 
 # The three demonstration configurations, in story order.
 NAMED_CONFIGS = {

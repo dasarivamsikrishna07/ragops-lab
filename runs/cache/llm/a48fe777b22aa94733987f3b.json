@@ -1,0 +1,18 @@
+{
+ "key": "a48fe777b22aa94733987f3b",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ubmitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500.\n\nANSWER:\nYou have 45 days fr",
+ "response": {
+  "text": "{\"faithfulness\": \"supported\", \"relevance\": \"relevant\", \"unsupported_claims\": [], \"reasoning\": \"The answer correctly identifies that the provided passage contains the information regarding the expense submission deadline (45 days) but lacks information regarding the reporting of a lost laptop, which is accurately reflected in the answer.\"}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:29:58Z",
+  "latency_ms": 3117.2,
+  "input_tokens": 336,
+  "output_tokens": 67,
+  "thinking_tokens": 102,
+  "total_tokens": 505,
+  "attempts": 1,
+  "cache_key": "a48fe777b22aa94733987f3b"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "key": "a5774f9c6b984d6958a7f94a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ndix A3 — 2025 Policy (Superseded): Notice Period]\nWhen you resign, the notice period is 30 days for every employee, including employees on probation.\n\nANSWER:\n",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The system correctly identified the notice period from the provided passage and correctly stated that the passage does not contain information regarding the laptop return date, directly addressing both parts of the user's question.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:03Z",
+  "latency_ms": 1684.6,
+  "input_tokens": 279,
+  "output_tokens": 75,
+  "thinking_tokens": 109,
+  "total_tokens": 463,
+  "attempts": 1,
+  "cache_key": "a5774f9c6b984d6958a7f94a"
+ }
+}

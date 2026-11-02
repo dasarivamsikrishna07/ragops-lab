@@ -1,0 +1,18 @@
+{
+ "key": "4725d2e8d93ae03bc7bba102",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of the coffee machine in the office pantry.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:13Z",
+  "latency_ms": 668.9,
+  "input_tokens": 208,
+  "output_tokens": 48,
+  "thinking_tokens": null,
+  "total_tokens": 256,
+  "attempts": 1,
+  "cache_key": "4725d2e8d93ae03bc7bba102"
+ }
+}

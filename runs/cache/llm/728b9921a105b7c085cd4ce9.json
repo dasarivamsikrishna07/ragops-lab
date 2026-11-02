@@ -1,0 +1,18 @@
+{
+ "key": "728b9921a105b7c085cd4ce9",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "s must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-",
+ "response": {
+  "text": "{\n  \"faithfulness\": \"supported\",\n  \"relevance\": \"relevant\",\n  \"unsupported_claims\": [],\n  \"reasoning\": \"The answer correctly states that double pay is not available and explains the actual policy (comp-off with manager approval), which directly addresses the premise of the user's question.\"\n}",
+  "model": "gemini-3.1-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-02T20:30:34Z",
+  "latency_ms": 1295.4,
+  "input_tokens": 312,
+  "output_tokens": 72,
+  "thinking_tokens": 107,
+  "total_tokens": 491,
+  "attempts": 1,
+  "cache_key": "728b9921a105b7c085cd4ce9"
+ }
+}
