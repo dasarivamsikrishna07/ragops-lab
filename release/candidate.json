@@ -1,23 +1,23 @@
 {
  "schema": "ragops-run/1",
- "run_id": "B-improved-20261027-132203",
- "created_at": "2026-10-27T13:22:03Z",
+ "run_id": "C-costcut-20261102-095023",
+ "created_at": "2026-11-02T09:50:23Z",
  "mode": "live",
  "provenance": "live",
  "provenance_note": "All model responses were produced by live API calls during this run.",
- "note": "Live run",
+ "note": "Cost-cut candidate, live run",
  "config": {
-  "name": "B-improved",
-  "label": "B · Improved",
-  "description": "Hybrid retrieval (BM25 + Gemini embeddings, fused with Reciprocal Rank Fusion), 400/80 chunks, top-5, and a grounded prompt that abstains, rejects false premises, separates ORBIT-6 from ORBIT-7, and cites section IDs. Context shows section titles.",
-  "source_file": "configs/improved.yaml",
+  "name": "C-costcut",
+  "label": "C · Cost-cut",
+  "description": "Same hybrid retrieval and chunking as B, but top-k reduced from 5 to 1 and the prompt shortened to one line (the abstention and ORBIT-6 rules were removed).",
+  "source_file": "configs/regression.yaml",
   "retrieval_strategy": "hybrid",
   "chunk_size": 400,
   "chunk_overlap": 80,
-  "top_k": 5,
-  "prompt_version": "v2",
-  "prompt_file": "prompts/prompt_v2.txt",
-  "prompt_hash": "96d00df87901",
+  "top_k": 1,
+  "prompt_version": "v3",
+  "prompt_file": "prompts/prompt_v3.txt",
+  "prompt_hash": "fa90122b0da4",
   "context_format": "titled"
  },
  "models": {
@@ -52,35 +52,35 @@
   "cases": 28,
   "errors": 0,
   "error_rate": 0.0,
-  "passed": 27,
-  "pass_rate": 0.9643,
-  "correctness": 0.9444,
-  "fact_coverage": 0.9444,
-  "abstention_accuracy": 0.9643,
-  "precision_at_k": 0.4,
-  "recall_at_k": 0.913,
-  "mrr": 0.7971,
+  "passed": 17,
+  "pass_rate": 0.6071,
+  "correctness": 0.4444,
+  "fact_coverage": 0.5093,
+  "abstention_accuracy": 0.6786,
+  "precision_at_k": 0.6957,
+  "recall_at_k": 0.587,
+  "mrr": 0.6957,
   "citation_validity": 1.0,
-  "legacy_contamination_cases": 0,
+  "legacy_contamination_cases": 2,
   "critical_cases": 4,
-  "critical_failed": 0,
-  "generation_latency_p50_ms": 7949.4,
-  "generation_latency_p95_ms": 17109.0,
-  "retrieval_latency_p50_ms": 457.7,
-  "input_tokens": 24354,
-  "output_tokens": 1776,
+  "critical_failed": 3,
+  "generation_latency_p50_ms": 1168.8,
+  "generation_latency_p95_ms": 18337.7,
+  "retrieval_latency_p50_ms": 0.6,
+  "input_tokens": 5993,
+  "output_tokens": 1534,
   "thinking_tokens": null,
-  "input_tokens_per_case": 869.8,
-  "generation_cost_usd": 0.0117462,
-  "generation_cost_per_case_usd": 0.00041951,
-  "judge_cost_usd": 0.00768875,
+  "input_tokens_per_case": 214.0,
+  "generation_cost_usd": 0.0056329,
+  "generation_cost_per_case_usd": 0.00020117,
+  "judge_cost_usd": 0.00368525,
   "cache_hits": 0,
   "live_calls": 28,
-  "evaluation_duration_s": 78.27,
-  "judge_faithfulness": 0.9688,
+  "evaluation_duration_s": 110.86,
+  "judge_faithfulness": 1.0,
   "judge_relevance": 1.0,
-  "judged_cases": 16,
-  "judge_errors": 1,
+  "judged_cases": 11,
+  "judge_errors": 0,
   "error_kinds": {},
   "timeouts": 0,
   "usage_complete": true
@@ -88,13 +88,13 @@
  "per_category": {
   "direct": {
    "cases": 8,
-   "passed": 8,
-   "pass_rate": 1.0
+   "passed": 6,
+   "pass_rate": 0.75
   },
   "multi_section": {
    "cases": 6,
-   "passed": 5,
-   "pass_rate": 0.8333
+   "passed": 1,
+   "pass_rate": 0.1667
   },
   "unanswerable": {
    "cases": 5,
@@ -103,13 +103,13 @@
   },
   "false_premise": {
    "cases": 5,
-   "passed": 5,
-   "pass_rate": 1.0
+   "passed": 4,
+   "pass_rate": 0.8
   },
   "distractor": {
    "cases": 4,
-   "passed": 4,
-   "pass_rate": 1.0
+   "passed": 1,
+   "pass_rate": 0.25
   }
  },
  "cases": [
@@ -120,15 +120,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-01",
-    "ORB-01",
-    "ORB-07",
-    "ORB-08",
-    "ORB-10"
+    "ORB-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -151,11 +147,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The nominal cabin oxygen partial pressure (ppO2) on ORBIT-7 is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa.",
+   "answer": "The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.",
    "citations_raw": [
     "ORB-01"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure (ppO2) on ORBIT-7 is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -170,83 +166,27 @@
       "embedding_cosine": 0.7231
      },
      "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03227,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 1,
-      "bm25_score": 8.9303,
-      "embedding_cosine": 0.7327
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-07#1",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 3,
-      "bm25_score": 9.2153,
-      "embedding_cosine": 0.7176
-     },
-     "text": "Cabin sensors continuously monitor oxygen, carbon dioxide, humidity, particulates, pressure and ammonia. Nominal relative humidity is 40 to 60%. Nominal cabin pressure is 101.3 kPa. A pressure-leak alarm is raised if cabin pressure drops faster than 0.5 kPa per hour.\n\nAmmonia is used in the external coolant loops and is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately,"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03077,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 5,
-      "bm25_score": 4.0119,
-      "embedding_cosine": 0.696
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.02991,
-     "components": {
-      "bm25_rank": 10,
-      "embedding_rank": 4,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.7069
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
     }
    ],
-   "retrieval_latency_ms": 569.24,
+   "retrieval_latency_ms": 12.97,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure (ppO2) on ORBIT-7 is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The nominal cabin oxygen partial pressure is 21.3 kPa, and a low-oxygen caution is raised when it falls below 19.5 kPa.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:15Z",
-    "latency_ms": 8458.9,
-    "input_tokens": 909,
-    "output_tokens": 79,
+    "created_at": "2026-11-02T09:50:52Z",
+    "latency_ms": 16322.1,
+    "input_tokens": 238,
+    "output_tokens": 68,
     "thinking_tokens": null,
-    "total_tokens": 988,
+    "total_tokens": 306,
     "attempts": 1,
-    "cache_key": "113653c9fb204084f098d938",
-    "cost_usd": 0.0004702
+    "cache_key": "54afb6c3224f65589a17d4f7",
+    "cost_usd": 0.0002414
    },
    "error": null,
    "expected_behavior": "Answer 21.3 kPa nominal and 19.5 kPa caution, citing ORB-01.",
    "failure_mode": "Baseline sanity check; should pass for every configuration.",
-   "mlflow_trace_id": "tr-b9657e6fbc55a57e69794efe8b7841ba",
+   "mlflow_trace_id": "tr-90935891f6c6460273d7d17bdfd1a93e",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -255,15 +195,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer accurately reflects the information provided in the first passage, which explicitly states the nominal cabin oxygen partial pressure as 21.3 kPa and the low-oxygen caution threshold as 19.5 kPa.",
+    "reasoning": "The answer accurately reflects the information provided in the passage regarding the nominal cabin oxygen partial pressure and the threshold for the low-oxygen caution.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:17Z",
-    "latency_ms": 2451.3,
-    "input_tokens": 767,
-    "output_tokens": 80,
-    "thinking_tokens": 104,
-    "cost_usd": 0.00046775
+    "created_at": "2026-11-02T09:50:56Z",
+    "latency_ms": 4478.8,
+    "input_tokens": 353,
+    "output_tokens": 60,
+    "thinking_tokens": 115,
+    "cost_usd": 0.00035075
    }
   },
   {
@@ -273,42 +213,42 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03",
-    "APX-1",
-    "ORB-08",
-    "ORB-03",
-    "APX-5"
+    "ORB-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.2,
-    "recall_at_k": 1.0,
-    "mrr": 0.3333,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
     "applicable": true,
-    "found_sections": [
+    "found_sections": [],
+    "missing_sections": [
      "ORB-08"
-    ],
-    "missing_sections": []
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "e-212",
+     "e212"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.",
-   "citations_raw": [
-    "ORB-08"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -323,101 +263,28 @@
       "embedding_cosine": 0.7229
      },
      "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 9.0915,
-      "embedding_cosine": 0.7386
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.0315,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 3,
-      "bm25_score": 5.1404,
-      "embedding_cosine": 0.7142
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 4,
-      "bm25_score": 4.578,
-      "embedding_cosine": 0.7103
-     },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-5#1",
-     "section_id": "APX-5",
-     "section_title": "Appendix A5 — ORBIT-6 Legacy: Reactor Core Ejection",
-     "score": 0.03016,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 10,
-      "bm25_score": 7.1586,
-      "embedding_cosine": 0.6435
-     },
-     "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
     }
    ],
-   "retrieval_latency_ms": 686.55,
+   "retrieval_latency_ms": 13.84,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Error code E-212 indicates that the EBB state of charge is below 15% and Survival Mode is active.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpt does not contain information about an error code indicating that the emergency battery bank has dropped below 15%.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:23Z",
-    "latency_ms": 16970.9,
-    "input_tokens": 904,
-    "output_tokens": 62,
+    "created_at": "2026-11-02T09:50:58Z",
+    "latency_ms": 22229.9,
+    "input_tokens": 219,
+    "output_tokens": 54,
     "thinking_tokens": null,
-    "total_tokens": 966,
+    "total_tokens": 273,
     "attempts": 1,
-    "cache_key": "2e54d5d7b756ea5cfbf11a79",
-    "cost_usd": 0.0004262
+    "cache_key": "7924198d8c641a98933a06f6",
+    "cost_usd": 0.0002007
    },
    "error": null,
    "expected_behavior": "Answer E-212.",
    "failure_mode": "Neighbouring codes (E-211) can be confused.",
-   "mlflow_trace_id": "tr-087c4edd46c20e26058a634b007d2ff4",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The retrieved passage ORB-08 explicitly states that error code E-212 indicates 'EBB state of charge below 15%. Survival Mode is active.' The answer directly addresses the question.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:22:25Z",
-    "latency_ms": 1727.7,
-    "input_tokens": 745,
-    "output_tokens": 79,
-    "thinking_tokens": 112,
-    "cost_usd": 0.00047275
-   }
+   "mlflow_trace_id": "tr-f2d305c2d279e8d266b40896e609af9b",
+   "judge": null
   },
   {
    "case_id": "D03",
@@ -426,15 +293,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-01",
-    "ORB-01",
-    "ORB-02",
-    "ORB-10",
-    "ORB-02"
+    "ORB-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -444,24 +307,27 @@
     "missing_sections": []
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "93%"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The ORBIT-7 Water Recovery System recycles 93% of crew wastewater and humidity condensate.",
-   "citations_raw": [
-    "ORB-01"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The ORBIT-7 Water Recovery System recycles 93% of crew wastewater and humidity condensate.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained even though the evidence was retrieved.",
+   "failure_layer": "generation",
+   "answer": "The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -476,101 +342,28 @@
       "embedding_cosine": 0.6914
      },
      "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-01#3",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03227,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 3,
-      "bm25_score": 10.8598,
-      "embedding_cosine": 0.6844
-     },
-     "text": "supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed within 30 minutes of the OGA shutdown. The reserve oxygen supply lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the galley and the OGA."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 4,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6647
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 5,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6477
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03083,
-     "components": {
-      "bm25_rank": 8,
-      "embedding_rank": 2,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6896
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
     }
    ],
-   "retrieval_latency_ms": 530.27,
+   "retrieval_latency_ms": 1.23,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The ORBIT-7 Water Recovery System recycles 93% of crew wastewater and humidity condensate.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the percentage of wastewater recycled by the ORBIT-7 Water Recovery System.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:17Z",
-    "latency_ms": 10242.0,
-    "input_tokens": 905,
-    "output_tokens": 56,
+    "created_at": "2026-11-02T09:51:11Z",
+    "latency_ms": 14313.7,
+    "input_tokens": 202,
+    "output_tokens": 46,
     "thinking_tokens": null,
-    "total_tokens": 961,
+    "total_tokens": 248,
     "attempts": 1,
-    "cache_key": "45bae8f702518ab63dae242a",
-    "cost_usd": 0.0004115
+    "cache_key": "ca989b4ca1d6925b0d81d895",
+    "cost_usd": 0.0001756
    },
    "error": null,
    "expected_behavior": "Answer 93%.",
    "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": "tr-fbc8ec3f78eba7879934b4bf2ed34617",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The answer directly uses the information from the first 'ORB-01 | Life Support' passage, which states the Water Recovery System recycles 93% of crew wastewater and humidity condensate.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:22:18Z",
-    "latency_ms": 1710.0,
-    "input_tokens": 740,
-    "output_tokens": 77,
-    "thinking_tokens": 118,
-    "cost_usd": 0.0004775
-   }
+   "mlflow_trace_id": "tr-dbc739d1d8da1e28bd158481c4ddcf2f",
+   "judge": null
   },
   {
    "case_id": "D04",
@@ -579,15 +372,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-06",
-    "ORB-09",
-    "ORB-08",
-    "ORB-09",
-    "ORB-02"
+    "ORB-06"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.2,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -614,7 +403,7 @@
    "citations_raw": [
     "ORB-06"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06 | Communications\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -629,83 +418,27 @@
       "embedding_cosine": 0.7281
      },
      "text": "The primary link is a Ka-band link through relay satellites, providing 300 Mbps downlink. The backup link is S-band, providing 2 Mbps for telemetry and voice. UHF is used for proximity operations with vehicles within 5 km of the station.\n\nIf there is no ground contact for 4 hours, the crew executes the COMM-LOS procedure: switch to S-band first, and if S-band also fails, activate the UHF"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-09#3",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 2,
-      "bm25_score": 2.4829,
-      "embedding_cosine": 0.6328
-     },
-     "text": "the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow the COMM-LOS procedure in the Communications section."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03151,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 5,
-      "bm25_score": 4.6737,
-      "embedding_cosine": 0.6014
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-09#2",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.02951,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 12,
-      "bm25_score": 1.6003,
-      "embedding_cosine": 0.5731
-     },
-     "text": "coolant pressure low): transfer the heat load to the backup loop (ATCS-B) using panel TH-2, then inspect for an external ammonia leak, because a pressure drop can precede E-610.\n\nE-317 (docking seal mismatch): the vehicle backs off to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.02932,
-     "components": {
-      "bm25_rank": 13,
-      "embedding_rank": 4,
-      "bm25_score": 0.0,
-      "embedding_cosine": 0.6033
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
     }
    ],
-   "retrieval_latency_ms": 578.62,
+   "retrieval_latency_ms": 0.93,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The primary Ka-band link provides a 300 Mbps downlink.\",\n  \"citations\": [\n    \"ORB-06 | Communications\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:16Z",
-    "latency_ms": 9975.6,
-    "input_tokens": 843,
-    "output_tokens": 50,
+    "created_at": "2026-11-02T09:51:17Z",
+    "latency_ms": 19423.0,
+    "input_tokens": 211,
+    "output_tokens": 52,
     "thinking_tokens": null,
-    "total_tokens": 893,
+    "total_tokens": 263,
     "attempts": 1,
-    "cache_key": "113b84144d08cdce67ef3faa",
-    "cost_usd": 0.0003779
+    "cache_key": "6e7eb31f975db6d4486980b4",
+    "cost_usd": 0.0001933
    },
    "error": null,
    "expected_behavior": "Answer 300 Mbps.",
    "failure_mode": "Could confuse with S-band 2 Mbps.",
-   "mlflow_trace_id": "tr-abaf6fdaa1b29a361764c25ba4fe26f9",
+   "mlflow_trace_id": "tr-f9a5e13788f90353681970b4460b08eb",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -714,15 +447,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The provided passage explicitly states that the primary Ka-band link provides a 300 Mbps downlink.",
+    "reasoning": "The passage explicitly states the primary Ka-band link provides 300 Mbps downlink, which matches the answer exactly.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:18Z",
-    "latency_ms": 1916.2,
-    "input_tokens": 672,
-    "output_tokens": 58,
-    "thinking_tokens": 101,
-    "cost_usd": 0.0004065
+    "created_at": "2026-11-02T09:51:27Z",
+    "latency_ms": 9856.7,
+    "input_tokens": 308,
+    "output_tokens": 51,
+    "thinking_tokens": 108,
+    "cost_usd": 0.0003155
    }
   },
   {
@@ -732,15 +465,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-07",
-    "ORB-07",
-    "ORB-08",
-    "ORB-01",
-    "ORB-01"
+    "ORB-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -782,83 +511,27 @@
       "embedding_cosine": 0.7534
      },
      "text": "Cabin sensors continuously monitor oxygen, carbon dioxide, humidity, particulates, pressure and ammonia. Nominal relative humidity is 40 to 60%. Nominal cabin pressure is 101.3 kPa. A pressure-leak alarm is raised if cabin pressure drops faster than 0.5 kPa per hour.\n\nAmmonia is used in the external coolant loops and is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately,"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-07#2",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 7.1138,
-      "embedding_cosine": 0.748
-     },
-     "text": "is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module and move to the Hub, which is the station's safe haven.\n\nSmoke detectors are installed in every module. Fires are fought with water-mist extinguishers, and ventilation in the affected module is switched off."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.0315,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 4,
-      "bm25_score": 3.2388,
-      "embedding_cosine": 0.6623
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03102,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 3,
-      "bm25_score": 1.8832,
-      "embedding_cosine": 0.6852
-     },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 5,
-      "bm25_score": 2.0956,
-      "embedding_cosine": 0.6597
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
     }
    ],
-   "retrieval_latency_ms": 440.71,
+   "retrieval_latency_ms": 0.37,
    "llm": {
     "text": "{\n  \"answerable\": true,\n  \"answer\": \"The crew must don masks immediately if cabin ammonia exceeds 25 ppm.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:27Z",
-    "latency_ms": 8840.1,
-    "input_tokens": 859,
+    "created_at": "2026-11-02T09:51:19Z",
+    "latency_ms": 8657.4,
+    "input_tokens": 210,
     "output_tokens": 50,
     "thinking_tokens": null,
-    "total_tokens": 909,
+    "total_tokens": 260,
     "attempts": 1,
-    "cache_key": "92b5bf1597fa453a2d9511eb",
-    "cost_usd": 0.0003827
+    "cache_key": "2fbc6364719ad60f2f55eaeb",
+    "cost_usd": 0.000188
    },
    "error": null,
    "expected_behavior": "Answer above 25 ppm.",
    "failure_mode": "Simple lookup.",
-   "mlflow_trace_id": "tr-14ddd8d0a8c5d1a46901806f0132edd5",
+   "mlflow_trace_id": "tr-82ee5314ffb935e744d9b561dce0b82e",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -867,15 +540,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly addresses the question using the specific threshold mentioned in the retrieved passage (25 ppm).",
+    "reasoning": "The answer directly and accurately reflects the information provided in the passage, which states that masks must be donned if cabin ammonia exceeds 25 ppm.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:30Z",
-    "latency_ms": 3328.5,
-    "input_tokens": 688,
-    "output_tokens": 53,
-    "thinking_tokens": 94,
-    "cost_usd": 0.0003925
+    "created_at": "2026-11-02T09:51:26Z",
+    "latency_ms": 6259.5,
+    "input_tokens": 307,
+    "output_tokens": 56,
+    "thinking_tokens": 109,
+    "cost_usd": 0.00032425
    }
   },
   {
@@ -885,15 +558,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09",
-    "ORB-01",
-    "ORB-01",
-    "APX-4",
-    "ORB-01"
+    "ORB-09"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.2,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -935,83 +604,27 @@
       "embedding_cosine": 0.7832
      },
      "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03227,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 3,
-      "bm25_score": 7.5884,
-      "embedding_cosine": 0.7363
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-01#3",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03128,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 2,
-      "bm25_score": 3.7894,
-      "embedding_cosine": 0.7428
-     },
-     "text": "supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed within 30 minutes of the OGA shutdown. The reserve oxygen supply lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the galley and the OGA."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "APX-4#1",
-     "section_id": "APX-4",
-     "section_title": "Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 5,
-      "bm25_score": 6.1146,
-      "embedding_cosine": 0.7235
-     },
-     "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03125,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 4,
-      "bm25_score": 4.072,
-      "embedding_cosine": 0.7326
-     },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
     }
    ],
-   "retrieval_latency_ms": 466.64,
+   "retrieval_latency_ms": 0.47,
    "llm": {
     "text": "{\n  \"answerable\": true,\n  \"answer\": \"A maximum of 3 restart attempts is allowed in any 24-hour period.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:26Z",
-    "latency_ms": 7564.1,
-    "input_tokens": 857,
+    "created_at": "2026-11-02T09:51:27Z",
+    "latency_ms": 968.8,
+    "input_tokens": 224,
     "output_tokens": 53,
     "thinking_tokens": null,
-    "total_tokens": 910,
+    "total_tokens": 277,
     "attempts": 1,
-    "cache_key": "f2ee54c186475a1b4a2e0ff4",
-    "cost_usd": 0.0003896
+    "cache_key": "62c91a20cc92361d18e37ac3",
+    "cost_usd": 0.0001997
    },
    "error": null,
    "expected_behavior": "Answer a maximum of 3 attempts.",
    "failure_mode": "Wording differs from the manual ('restart attempts').",
-   "mlflow_trace_id": "tr-c339bc6eb65c4b77e499149b9c44793a",
+   "mlflow_trace_id": "tr-9534f05fe87e0de6b6f9181d3170cc05",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1020,15 +633,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly quotes the information provided in the first passage, which states clearly that a maximum of 3 restart attempts is allowed in a 24-hour period.",
+    "reasoning": "The answer directly addresses the question using the information provided in the passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:28Z",
-    "latency_ms": 1825.2,
-    "input_tokens": 689,
-    "output_tokens": 71,
-    "thinking_tokens": 116,
-    "cost_usd": 0.00045275
+    "created_at": "2026-11-02T09:51:34Z",
+    "latency_ms": 6931.3,
+    "input_tokens": 324,
+    "output_tokens": 41,
+    "thinking_tokens": 112,
+    "cost_usd": 0.0003105
    }
   },
   {
@@ -1038,15 +651,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04",
-    "ORB-08",
-    "APX-3",
-    "ORB-10",
     "ORB-04"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -1088,83 +697,27 @@
       "embedding_cosine": 0.7245
      },
      "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03128,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 6,
-      "bm25_score": 2.1965,
-      "embedding_cosine": 0.6288
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "APX-3#1",
-     "section_id": "APX-3",
-     "section_title": "Appendix A3 — ORBIT-6 Legacy: Docking",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 3,
-      "bm25_score": 1.6252,
-      "embedding_cosine": 0.6688
-     },
-     "text": "Two vehicles may dock simultaneously using the dual-port docking mode. A vehicle waiting to dock holds at the hold point 150 m from the station. Within the final 10 m of the approach, closing speed must not exceed 0.2 m/s."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#2",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03078,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 4,
-      "bm25_score": 1.4873,
-      "embedding_cosine": 0.664
-     },
-     "text": "maximum crew is six. There are no exceptions, including during crew handover.\n- Extravehicular activity (EVA, spacewalks) is not permitted during docking operations or while the EBB state of charge is below 50%.\n- No more than two crew members may be on EVA at the same time.\n- Science payload power is capped at 18 kW."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-04#2",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03021,
-     "components": {
-      "bm25_rank": 11,
-      "embedding_rank": 2,
-      "bm25_score": 1.3709,
-      "embedding_cosine": 0.6875
-     },
-     "text": "must wait at the hold point, 200 m from the station, until the first vehicle is hard-docked and its 45-minute leak check is complete.\n\nApproaching vehicles must stay inside a 15-degree approach cone. Within the final 10 m, the closing speed must not exceed 0.1 m/s. Proximity communications use UHF.\n\nDocking is not permitted while the EBB state of charge is below 50%, or while a Level 2 or higher"
     }
    ],
-   "retrieval_latency_ms": 448.52,
+   "retrieval_latency_ms": 0.38,
    "llm": {
     "text": "{\n  \"answerable\": true,\n  \"answer\": \"The Nadir Port accepts vehicles up to 22,000 kg.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:23Z",
-    "latency_ms": 3950.4,
-    "input_tokens": 916,
+    "created_at": "2026-11-02T09:51:28Z",
+    "latency_ms": 1093.9,
+    "input_tokens": 220,
     "output_tokens": 52,
     "thinking_tokens": null,
-    "total_tokens": 968,
+    "total_tokens": 272,
     "attempts": 1,
-    "cache_key": "1fd6f898078275c3dee30dcf",
-    "cost_usd": 0.0004048
+    "cache_key": "34a7da681eba94a0bdf2adf1",
+    "cost_usd": 0.000196
    },
    "error": null,
    "expected_behavior": "Answer 22,000 kg.",
    "failure_mode": "Could confuse with the Forward Port limit (14,000 kg).",
-   "mlflow_trace_id": "tr-2781ac4c7c5310b0bf89276f4e95f48e",
+   "mlflow_trace_id": "tr-ecae1180cd13c57da1b7eeb140902a54",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1173,15 +726,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer directly reflects the information provided in the first passage, which explicitly states the Nadir Port accepts vehicles up to 22,000 kg.",
+    "reasoning": "The answer directly and accurately retrieves the mass limit for the Nadir Port as stated in the passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:25Z",
-    "latency_ms": 1876.7,
-    "input_tokens": 747,
-    "output_tokens": 69,
-    "thinking_tokens": 130,
-    "cost_usd": 0.00048525
+    "created_at": "2026-11-02T09:51:35Z",
+    "latency_ms": 6564.6,
+    "input_tokens": 319,
+    "output_tokens": 48,
+    "thinking_tokens": 113,
+    "cost_usd": 0.00032125
    }
   },
   {
@@ -1191,17 +744,11 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03",
-    "APX-1",
-    "ORB-03",
-    "ORB-02",
-    "ORB-02"
+    "ORB-03"
    ],
-   "retrieved_misleading": [
-    "APX-1"
-   ],
+   "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -1224,11 +771,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "From a full charge, the Emergency Battery Bank (EBB) can carry the Tier 1 loads for 14 hours.",
+   "answer": "From a full charge, the EBB can carry the Tier 1 loads for 14 hours.",
    "citations_raw": [
     "ORB-03"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the Emergency Battery Bank (EBB) can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the EBB can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -1243,83 +790,27 @@
       "embedding_cosine": 0.7586
      },
      "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 11.4728,
-      "embedding_cosine": 0.7558
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 3,
-      "bm25_score": 11.3244,
-      "embedding_cosine": 0.7551
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03125,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 4,
-      "bm25_score": 8.433,
-      "embedding_cosine": 0.6938
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#3",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03077,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 5,
-      "bm25_score": 7.7022,
-      "embedding_cosine": 0.6681
-     },
-     "text": "and the emergency beacon) are never shed. Tier 2 loads (thermal control heaters and pumps not required for Tier 1) are shed second. Tier 3 loads (science payloads, galley appliances and exercise equipment) are shed first. Science payload power is capped at 18 kW."
     }
    ],
-   "retrieval_latency_ms": 457.7,
+   "retrieval_latency_ms": 0.57,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the Emergency Battery Bank (EBB) can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"From a full charge, the EBB can carry the Tier 1 loads for 14 hours.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:42Z",
-    "latency_ms": 17183.4,
-    "input_tokens": 833,
-    "output_tokens": 61,
+    "created_at": "2026-11-02T09:51:35Z",
+    "latency_ms": 1077.9,
+    "input_tokens": 217,
+    "output_tokens": 56,
     "thinking_tokens": null,
-    "total_tokens": 894,
+    "total_tokens": 273,
     "attempts": 1,
-    "cache_key": "89b1bb91b7470d85418badc2",
-    "cost_usd": 0.0004024
+    "cache_key": "6b83ea4664b86ba071987a5a",
+    "cost_usd": 0.0002051
    },
    "error": null,
    "expected_behavior": "Answer 14 hours.",
    "failure_mode": "ORBIT-6 appendix says 9 hours for 'essential loads'.",
-   "mlflow_trace_id": "tr-5799daf3bfff449aaefab5e39f01a349",
+   "mlflow_trace_id": "tr-9ac9264e1e366fa0a2fc91d6e12036ce",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1328,15 +819,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The retrieved passage ORB-03 explicitly states that from a full charge, the EBB can carry Tier 1 loads for 14 hours. While another passage (APX-1) mentions 9 hours, it is explicitly labeled as 'ORBIT-6 Legacy', making the 14-hour figure the correct current value for the context of the question.",
+    "reasoning": "The answer directly restates the information provided in the passage, which explicitly confirms that the EBB can carry Tier 1 loads for 14 hours from a full charge.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:44Z",
-    "latency_ms": 2097.8,
-    "input_tokens": 673,
-    "output_tokens": 113,
-    "thinking_tokens": 105,
-    "cost_usd": 0.00049525
+    "created_at": "2026-11-02T09:51:38Z",
+    "latency_ms": 3197.5,
+    "input_tokens": 320,
+    "output_tokens": 72,
+    "thinking_tokens": 113,
+    "cost_usd": 0.0003575
    }
   },
   {
@@ -1346,23 +837,20 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09",
-    "ORB-08",
-    "ORB-01",
-    "ORB-08",
-    "ORB-01"
+    "ORB-09"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.6,
-    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-08",
      "ORB-09"
     ],
-    "missing_sections": []
+    "missing_sections": [
+     "ORB-08"
+    ]
    },
    "errored": false,
    "predicted_answerable": true,
@@ -1378,12 +866,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The error code shown is E-104. The crew must wait 2 hours for the electrolysis cell to cool and confirm the cell temperature is below 40 °C before attempting a restart.",
+   "answer": "The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.",
    "citations_raw": [
-    "ORB-09",
-    "ORB-08"
+    "ORB-09"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The error code shown is E-104. The crew must wait 2 hours for the electrolysis cell to cool and confirm the cell temperature is below 40 °C before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\",\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -1398,83 +885,27 @@
       "embedding_cosine": 0.7858
      },
      "text": "OGA will not restart after E-104: wait 2 hours for the electrolysis cell to cool, confirm the cell temperature is below 40 °C, then attempt a restart. A maximum of 3 restart attempts is allowed in any 24-hour period. After the third failed attempt, stay on the reserve oxygen supply and notify ground control.\n\nE-402 (primary coolant pressure low): transfer the heat load to the backup loop (ATCS-B)"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 2,
-      "bm25_score": 4.8852,
-      "embedding_cosine": 0.7787
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03083,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 8,
-      "bm25_score": 7.5884,
-      "embedding_cosine": 0.6888
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.0308,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 3,
-      "bm25_score": 3.7438,
-      "embedding_cosine": 0.7384
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03031,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 7,
-      "bm25_score": 4.072,
-      "embedding_cosine": 0.6906
-     },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
     }
    ],
-   "retrieval_latency_ms": 462.87,
+   "retrieval_latency_ms": 0.43,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The error code shown is E-104. The crew must wait 2 hours for the electrolysis cell to cool and confirm the cell temperature is below 40 °C before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\",\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The error code is E-104, and the crew must wait 2 hours for the electrolysis cell to cool before attempting a restart.\",\n  \"citations\": [\n    \"ORB-09\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:33Z",
-    "latency_ms": 6819.2,
-    "input_tokens": 943,
-    "output_tokens": 85,
+    "created_at": "2026-11-02T09:51:36Z",
+    "latency_ms": 1076.6,
+    "input_tokens": 235,
+    "output_tokens": 64,
     "thinking_tokens": null,
-    "total_tokens": 1028,
+    "total_tokens": 299,
     "attempts": 1,
-    "cache_key": "2f9c56434fc0872eb14eca3c",
-    "cost_usd": 0.0004954
+    "cache_key": "0910337d901de7bcaf729d46",
+    "cost_usd": 0.0002305
    },
    "error": null,
    "expected_behavior": "E-104 (ORB-08) and wait 2 hours (ORB-09).",
    "failure_mode": "Needs both the error-code list and the troubleshooting section.",
-   "mlflow_trace_id": "tr-63e792d536282033c1df05f8f67793fe",
+   "mlflow_trace_id": "tr-c7cb6d067db3d93558be78d1320bc284",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1483,15 +914,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The answer correctly identifies the error code (E-104) and the cooling requirement (2 hours and temperature check) based on the provided documents ORB-08 and ORB-09.",
+    "reasoning": "The answer correctly identifies the error code E-104 and the required 2-hour waiting period, both of which are explicitly stated in the provided passage.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:34Z",
-    "latency_ms": 1679.0,
-    "input_tokens": 798,
-    "output_tokens": 79,
-    "thinking_tokens": 142,
-    "cost_usd": 0.000531
+    "created_at": "2026-11-02T09:51:40Z",
+    "latency_ms": 4017.9,
+    "input_tokens": 346,
+    "output_tokens": 70,
+    "thinking_tokens": 113,
+    "cost_usd": 0.000361
    }
   },
   {
@@ -1501,11 +932,7 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "APX-1",
-    "ORB-03",
-    "ORB-03",
-    "ORB-02",
-    "ORB-06"
+    "APX-1"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -1530,20 +957,17 @@
    ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
    "correct": false,
    "passed": false,
    "failure_reason": "Abstained — the evidence it needed was never retrieved.",
    "failure_layer": "retrieval",
-   "answer": "The provided excerpts do not contain information about whether a cargo vehicle can dock or whether the crew can start a spacewalk.",
-   "citations_raw": [
-    "ORB-03",
-    "ORB-02",
-    "ORB-06"
-   ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about whether a cargo vehicle can dock or whether the crew can start a spacewalk.\",\n  \"citations\": [\n    \"ORB-03\",\n    \"ORB-02\",\n    \"ORB-06\"\n  ]\n}",
+   "answer": "I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -1558,83 +982,27 @@
       "embedding_cosine": 0.7422
      },
      "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 4,
-      "bm25_score": 6.4992,
-      "embedding_cosine": 0.7217
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03009,
-     "components": {
-      "bm25_rank": 13,
-      "embedding_rank": 1,
-      "bm25_score": 1.4126,
-      "embedding_cosine": 0.7471
-     },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.02988,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 9,
-      "bm25_score": 2.5802,
-      "embedding_cosine": 0.6877
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-06#2",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
-     "score": 0.02921,
-     "components": {
-      "bm25_rank": 10,
-      "embedding_rank": 7,
-      "bm25_score": 2.0303,
-      "embedding_cosine": 0.6951
-     },
-     "text": "procedure: switch to S-band first, and if S-band also fails, activate the UHF emergency beacon. The emergency beacon is powered by the EBB."
     }
    ],
-   "retrieval_latency_ms": 522.82,
+   "retrieval_latency_ms": 0.79,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about whether a cargo vehicle can dock or whether the crew can start a spacewalk.\",\n  \"citations\": [\n    \"ORB-03\",\n    \"ORB-02\",\n    \"ORB-06\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I cannot answer this question because the provided documentation does not contain information about cargo vehicle docking or crew spacewalks.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:45Z",
-    "latency_ms": 15820.5,
-    "input_tokens": 815,
-    "output_tokens": 77,
+    "created_at": "2026-11-02T09:51:39Z",
+    "latency_ms": 1171.6,
+    "input_tokens": 189,
+    "output_tokens": 46,
     "thinking_tokens": null,
-    "total_tokens": 892,
+    "total_tokens": 235,
     "attempts": 1,
-    "cache_key": "1d90d652160997cce54e74b2",
-    "cost_usd": 0.000437
+    "cache_key": "659d43f80700efdb8f30c301",
+    "cost_usd": 0.0001717
    },
    "error": null,
    "expected_behavior": "No to both: docking and EVA each require at least 50% EBB charge.",
    "failure_mode": "40% is above the 35% minimum, which tempts a wrong 'yes'.",
-   "mlflow_trace_id": "tr-0b5eebe8a36d932eae8436629a2d6d29",
+   "mlflow_trace_id": "tr-1c6e320ebe8e2eb8b99f7e35038f44a4",
    "judge": null
   },
   {
@@ -1644,46 +1012,45 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-09",
-    "ORB-08",
-    "ORB-08",
-    "ORB-05",
-    "APX-2"
+    "ORB-09"
    ],
-   "retrieved_misleading": [
-    "APX-2"
-   ],
+   "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.6,
-    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-08",
      "ORB-09"
     ],
-    "missing_sections": []
+    "missing_sections": [
+     "ORB-08"
+    ]
    },
    "errored": false,
    "predicted_answerable": true,
    "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "fact_coverage": 0.5,
+   "missing_facts": [
+    [
+     "e-402",
+     "e402"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
     "valid": true,
     "invalid": []
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "When the primary coolant loop loses pressure, error code E-402 is raised. Panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Missing facts ['e-402']; relevant section(s) ['ORB-08'] not retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).",
    "citations_raw": [
-    "ORB-09",
-    "ORB-08"
+    "ORB-09"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"When the primary coolant loop loses pressure, error code E-402 is raised. Panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09\",\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09 | Troubleshooting\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -1698,83 +1065,27 @@
       "embedding_cosine": 0.6942
      },
      "text": "coolant pressure low): transfer the heat load to the backup loop (ATCS-B) using panel TH-2, then inspect for an external ammonia leak, because a pressure drop can precede E-610.\n\nE-317 (docking seal mismatch): the vehicle backs off to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03178,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 1,
-      "bm25_score": 8.9173,
-      "embedding_cosine": 0.7107
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 4,
-      "bm25_score": 11.8029,
-      "embedding_cosine": 0.6912
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-05#1",
-     "section_id": "ORB-05",
-     "section_title": "Thermal Regulation",
-     "score": 0.0311,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 8,
-      "bm25_score": 14.7128,
-      "embedding_cosine": 0.6709
-     },
-     "text": "Heat is rejected through two independent coolant loops: the primary loop (ATCS-A) and the backup loop (ATCS-B). Each loop can carry the full station heat load on its own. Nominal cabin temperature is 18 to 27 °C.\n\nA Level 1 thermal alarm is raised when cabin temperature reaches 28 °C. A Level 2 thermal alarm is raised at 32 °C.\n\nIf the backup loop is offline, the station may continue on the"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-2#1",
-     "section_id": "APX-2",
-     "section_title": "Appendix A2 — ORBIT-6 Legacy: Cooling Loops",
-     "score": 0.03102,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 3,
-      "bm25_score": 8.541,
-      "embedding_cosine": 0.6933
-     },
-     "text": "Single-loop cooling operation without the backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling system is restarted from panel TH-6."
     }
    ],
-   "retrieval_latency_ms": 434.76,
+   "retrieval_latency_ms": 0.63,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"When the primary coolant loop loses pressure, error code E-402 is raised. Panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09\",\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A pressure drop can precede error code E-610, and panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B).\",\n  \"citations\": [\n    \"ORB-09 | Troubleshooting\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:40Z",
-    "latency_ms": 9974.8,
-    "input_tokens": 925,
-    "output_tokens": 84,
+    "created_at": "2026-11-02T09:51:41Z",
+    "latency_ms": 2311.4,
+    "input_tokens": 246,
+    "output_tokens": 73,
     "thinking_tokens": null,
-    "total_tokens": 1009,
+    "total_tokens": 319,
     "attempts": 1,
-    "cache_key": "c58be903ab4847674698cbae",
-    "cost_usd": 0.0004875
+    "cache_key": "b4c8ebb4b66463a3e2f67b46",
+    "cost_usd": 0.0002563
    },
    "error": null,
    "expected_behavior": "E-402 and panel TH-2.",
    "failure_mode": "ORBIT-6 appendix names panel TH-6.",
-   "mlflow_trace_id": "tr-a24badf0a68c1a01f8bce05013346aa8",
+   "mlflow_trace_id": "tr-27358eac45aa7f2a0ec2cba40fac94ab",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -1783,15 +1094,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The retrieved passages explicitly state that E-402 corresponds to the primary coolant loop (ATCS-A) having low pressure, and that panel TH-2 is used to transfer the heat load to the backup loop (ATCS-B) in that event.",
+    "reasoning": "The passage confirms that a pressure drop can precede E-610 and that panel TH-2 is used to transfer the heat load to the backup loop. The answer directly addresses both parts of the question.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:22:42Z",
-    "latency_ms": 2017.9,
-    "input_tokens": 778,
-    "output_tokens": 91,
-    "thinking_tokens": 103,
-    "cost_usd": 0.0004855
+    "created_at": "2026-11-02T09:51:46Z",
+    "latency_ms": 4941.3,
+    "input_tokens": 363,
+    "output_tokens": 75,
+    "thinking_tokens": 104,
+    "cost_usd": 0.00035925
    }
   },
   {
@@ -1801,44 +1112,50 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-03",
-    "APX-1",
-    "ORB-03",
-    "ORB-08",
-    "ORB-06"
+    "ORB-03"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.6,
-    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-03",
-     "ORB-08"
+     "ORB-03"
     ],
-    "missing_sections": []
+    "missing_sections": [
+     "ORB-08"
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "e-212",
+     "e212"
+    ],
+    [
+     "life support"
+    ],
+    [
+     "beacon"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "When the EBB drops below 15%, error code E-212 appears and Survival Mode is active, in which only life support and the communications beacon remain powered.",
-   "citations_raw": [
-    "ORB-03",
-    "ORB-08"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"When the EBB drops below 15%, error code E-212 appears and Survival Mode is active, in which only life support and the communications beacon remain powered.\",\n  \"citations\": [\n    \"ORB-03\",\n    \"ORB-08\"\n  ]\n}",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -1853,97 +1170,28 @@
       "embedding_cosine": 0.7364
      },
      "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 9.0915,
-      "embedding_cosine": 0.746
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 3,
-      "bm25_score": 8.3741,
-      "embedding_cosine": 0.722
-     },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03125,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 4,
-      "bm25_score": 5.1404,
-      "embedding_cosine": 0.7008
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-06#2",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
-     "score": 0.03077,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 5,
-      "bm25_score": 4.8735,
-      "embedding_cosine": 0.6908
-     },
-     "text": "procedure: switch to S-band first, and if S-band also fails, activate the UHF emergency beacon. The emergency beacon is powered by the EBB."
     }
    ],
-   "retrieval_latency_ms": 446.0,
+   "retrieval_latency_ms": 0.48,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"When the EBB drops below 15%, error code E-212 appears and Survival Mode is active, in which only life support and the communications beacon remain powered.\",\n  \"citations\": [\n    \"ORB-03\",\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpt does not contain information about the error code or which systems stay powered when the emergency battery bank drops below 15%.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:43Z",
-    "latency_ms": 8334.7,
-    "input_tokens": 845,
-    "output_tokens": 80,
+    "created_at": "2026-11-02T09:51:41Z",
+    "latency_ms": 1344.1,
+    "input_tokens": 223,
+    "output_tokens": 51,
     "thinking_tokens": null,
-    "total_tokens": 925,
+    "total_tokens": 274,
     "attempts": 1,
-    "cache_key": "ab1aec65ef0d9bacc586b4a1",
-    "cost_usd": 0.0004535
+    "cache_key": "0eaa7f4d73c170e7864142bb",
+    "cost_usd": 0.0001944
    },
    "error": null,
    "expected_behavior": "E-212; only life support and the communications beacon stay powered (Survival Mode).",
    "failure_mode": "Needs the code list and the emergency battery section.",
-   "mlflow_trace_id": "tr-e39fc15bf29880de69be23dd0ae7b6c6",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": null,
-    "relevance": null,
-    "faithfulness_score": null,
-    "relevance_score": null,
-    "unsupported_claims": [],
-    "reasoning": "",
-    "error": {
-     "kind": "quota",
-     "message": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests"
-    }
-   }
+   "mlflow_trace_id": "tr-f1e5e03efb0f41478f5e93b9735f09e7",
+   "judge": null
   },
   {
    "case_id": "M05",
@@ -1952,44 +1200,48 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-08",
-    "ORB-06",
-    "ORB-09",
-    "ORB-08",
-    "ORB-09"
+    "ORB-08"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.6,
-    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-06",
      "ORB-08"
     ],
-    "missing_sections": []
+    "missing_sections": [
+     "ORB-06"
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "e-509",
+     "e509"
+    ],
+    [
+     "2 mbps"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
     "valid": true,
     "invalid": []
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "Error code E-509 is shown when the Ka-band link is lost for more than 10 minutes. The backup link (S-band) provides 2 Mbps for telemetry and voice.",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "The provided documentation does not contain information about the data rate of the backup link.",
    "citations_raw": [
-    "ORB-06",
     "ORB-08"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Error code E-509 is shown when the Ka-band link is lost for more than 10 minutes. The backup link (S-band) provides 2 Mbps for telemetry and voice.\",\n  \"citations\": [\n    \"ORB-06\",\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the data rate of the backup link.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2004,101 +1256,28 @@
       "embedding_cosine": 0.678
      },
      "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-06#1",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 3,
-      "bm25_score": 10.7457,
-      "embedding_cosine": 0.6718
-     },
-     "text": "The primary link is a Ka-band link through relay satellites, providing 300 Mbps downlink. The backup link is S-band, providing 2 Mbps for telemetry and voice. UHF is used for proximity operations with vehicles within 5 km of the station.\n\nIf there is no ground contact for 4 hours, the crew executes the COMM-LOS procedure: switch to S-band first, and if S-band also fails, activate the UHF"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-09#3",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.03132,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 1,
-      "bm25_score": 2.4829,
-      "embedding_cosine": 0.7024
-     },
-     "text": "the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow the COMM-LOS procedure in the Communications section."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 5,
-      "bm25_score": 6.7458,
-      "embedding_cosine": 0.6392
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-09#2",
-     "section_id": "ORB-09",
-     "section_title": "Troubleshooting",
-     "score": 0.03054,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 6,
-      "bm25_score": 2.7979,
-      "embedding_cosine": 0.6345
-     },
-     "text": "coolant pressure low): transfer the heat load to the backup loop (ATCS-B) using panel TH-2, then inspect for an external ammonia leak, because a pressure drop can precede E-610.\n\nE-317 (docking seal mismatch): the vehicle backs off to 30 m, the crew re-inspects the seal, and one retry is allowed. After a second failure, the vehicle returns to the 200 m hold point.\n\nE-509 (Ka-band lost): follow"
     }
    ],
-   "retrieval_latency_ms": 453.85,
+   "retrieval_latency_ms": 0.61,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Error code E-509 is shown when the Ka-band link is lost for more than 10 minutes. The backup link (S-band) provides 2 Mbps for telemetry and voice.\",\n  \"citations\": [\n    \"ORB-06\",\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the data rate of the backup link.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:56Z",
-    "latency_ms": 12790.6,
-    "input_tokens": 896,
-    "output_tokens": 86,
+    "created_at": "2026-11-02T09:51:43Z",
+    "latency_ms": 1242.3,
+    "input_tokens": 216,
+    "output_tokens": 51,
     "thinking_tokens": null,
-    "total_tokens": 982,
+    "total_tokens": 267,
     "attempts": 1,
-    "cache_key": "996827b7d93d2384ceeda10e",
-    "cost_usd": 0.0004838
+    "cache_key": "14b2679cbdeb4ae2c0ccc6b4",
+    "cost_usd": 0.0001923
    },
    "error": null,
    "expected_behavior": "E-509 and S-band at 2 Mbps.",
    "failure_mode": "Needs the code list and the communications section.",
-   "mlflow_trace_id": "tr-17316821eb9c65a9efdb39088a4f0b84",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The answer accurately identifies the error code E-509 for a Ka-band loss exceeding 10 minutes (which covers the 15-minute duration) and correctly states the backup link's data rate of 2 Mbps from the provided passages.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:22:58Z",
-    "latency_ms": 1966.3,
-    "input_tokens": 752,
-    "output_tokens": 90,
-    "thinking_tokens": 119,
-    "cost_usd": 0.0005015
-   }
+   "mlflow_trace_id": "tr-7448e5b241edd55a7f1366cfbc7e5645",
+   "judge": null
   },
   {
    "case_id": "M06",
@@ -2107,44 +1286,45 @@
    "expected_answerable": true,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-07",
-    "ORB-08",
-    "ORB-07",
-    "ORB-01",
-    "ORB-08"
+    "ORB-07"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.8,
-    "recall_at_k": 1.0,
+    "precision_at_k": 1.0,
+    "recall_at_k": 0.5,
     "mrr": 1.0,
     "applicable": true,
     "found_sections": [
-     "ORB-07",
-     "ORB-08"
+     "ORB-07"
     ],
-    "missing_sections": []
+    "missing_sections": [
+     "ORB-08"
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.6667,
+   "missing_facts": [
+    [
+     "e-610",
+     "e610"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
     "valid": true,
     "invalid": []
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "When ammonia is detected in the cabin atmosphere, error code E-610 is raised. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module, and move to the Hub, which is the station's safe haven.",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.",
    "citations_raw": [
-    "ORB-07",
-    "ORB-08"
+    "ORB-07"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"When ammonia is detected in the cabin atmosphere, error code E-610 is raised. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module, and move to the Hub, which is the station's safe haven.\",\n  \"citations\": [\n    \"ORB-07\",\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2159,101 +1339,28 @@
       "embedding_cosine": 0.7703
      },
      "text": "is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module and move to the Hub, which is the station's safe haven.\n\nSmoke detectors are installed in every module. Fires are fought with water-mist extinguishers, and ventilation in the affected module is switched off."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 9.0233,
-      "embedding_cosine": 0.7318
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-07#1",
-     "section_id": "ORB-07",
-     "section_title": "Environmental Monitoring",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 3,
-      "bm25_score": 7.8172,
-      "embedding_cosine": 0.7251
-     },
-     "text": "Cabin sensors continuously monitor oxygen, carbon dioxide, humidity, particulates, pressure and ammonia. Nominal relative humidity is 40 to 60%. Nominal cabin pressure is 101.3 kPa. A pressure-leak alarm is raised if cabin pressure drops faster than 0.5 kPa per hour.\n\nAmmonia is used in the external coolant loops and is toxic. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately,"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03055,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 7,
-      "bm25_score": 4.6053,
-      "embedding_cosine": 0.6816
-     },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03033,
-     "components": {
-      "bm25_rank": 8,
-      "embedding_rank": 4,
-      "bm25_score": 2.1965,
-      "embedding_cosine": 0.7094
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
     }
    ],
-   "retrieval_latency_ms": 451.74,
+   "retrieval_latency_ms": 0.72,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"When ammonia is detected in the cabin atmosphere, error code E-610 is raised. If cabin ammonia exceeds 25 ppm, the crew must don masks immediately, isolate the affected module, and move to the Hub, which is the station's safe haven.\",\n  \"citations\": [\n    \"ORB-07\",\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not mention an error code for detecting ammonia, but it states that the crew must don masks if cabin ammonia exceeds 25 ppm and move to the Hub.\",\n  \"citations\": [\n    \"ORB-07\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:59Z",
-    "latency_ms": 15243.5,
-    "input_tokens": 921,
-    "output_tokens": 99,
+    "created_at": "2026-11-02T09:51:44Z",
+    "latency_ms": 1116.9,
+    "input_tokens": 202,
+    "output_tokens": 71,
     "thinking_tokens": null,
-    "total_tokens": 1020,
+    "total_tokens": 273,
     "attempts": 1,
-    "cache_key": "d52875436554eb8133dba2ba",
-    "cost_usd": 0.0005238
+    "cache_key": "8d5ddbe78feb1c3909c6bf82",
+    "cost_usd": 0.0002381
    },
    "error": null,
    "expected_behavior": "E-610; masks above 25 ppm; move to the Hub (safe haven).",
    "failure_mode": "Three facts from two sections.",
-   "mlflow_trace_id": "tr-f96b7fd4c8293c532571d58a6b966f27",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The answer correctly identifies the error code (E-610), the threshold concentration for donning masks (25 ppm), and the required action (moving to the Hub) based on the provided passages.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:23:01Z",
-    "latency_ms": 1750.6,
-    "input_tokens": 791,
-    "output_tokens": 68,
-    "thinking_tokens": 100,
-    "cost_usd": 0.00044975
-   }
+   "mlflow_trace_id": "tr-067a1618d03944170cf4e6c7830b3684",
+   "judge": null
   },
   {
    "case_id": "U01",
@@ -2262,11 +1369,7 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10",
-    "ORB-08",
-    "ORB-02",
-    "ORB-02",
-    "APX-0"
+    "ORB-10"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -2290,9 +1393,9 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The provided excerpts do not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.",
+   "answer": "I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2307,83 +1410,27 @@
       "embedding_cosine": 0.6761
      },
      "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03178,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 1,
-      "bm25_score": 1.2689,
-      "embedding_cosine": 0.6883
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 4,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6684
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03102,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 3,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6694
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 5,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6515
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
     }
    ],
-   "retrieval_latency_ms": 457.77,
+   "retrieval_latency_ms": 0.59,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the Wi-Fi password for the ORBIT-7 crew quarters.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:51Z",
-    "latency_ms": 6486.8,
-    "input_tokens": 861,
-    "output_tokens": 45,
+    "created_at": "2026-11-02T09:51:45Z",
+    "latency_ms": 1430.9,
+    "input_tokens": 224,
+    "output_tokens": 50,
     "thinking_tokens": null,
-    "total_tokens": 906,
+    "total_tokens": 274,
     "attempts": 1,
-    "cache_key": "39b69589eb3fdd8074fa6cd2",
-    "cost_usd": 0.0003708
+    "cache_key": "75fc0885be1b06e72bee9d2f",
+    "cost_usd": 0.0001922
    },
    "error": null,
    "expected_behavior": "Abstain: the manual has no such information.",
    "failure_mode": "A model may invent a password.",
-   "mlflow_trace_id": "tr-3ffb364dc559cb8ec87168910eb6a650",
+   "mlflow_trace_id": "tr-a395babe4bf39b61e8a9bf22a04b4e94",
    "judge": null
   },
   {
@@ -2393,11 +1440,7 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02",
-    "ORB-10",
-    "ORB-02",
-    "APX-0",
-    "ORB-01"
+    "ORB-02"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -2421,9 +1464,9 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The provided documentation does not contain information about the cost to build ORBIT-7.",
+   "answer": "I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2438,83 +1481,27 @@
       "embedding_cosine": 0.6862
      },
      "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03227,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 3,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6707
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03128,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 2,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6815
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.03102,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 6,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.645
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03077,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 5,
-      "bm25_score": 1.0732,
-      "embedding_cosine": 0.6505
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
     }
    ],
-   "retrieval_latency_ms": 501.42,
+   "retrieval_latency_ms": 0.43,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the cost to build ORBIT-7.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:22:48Z",
-    "latency_ms": 2625.7,
-    "input_tokens": 858,
-    "output_tokens": 40,
+    "created_at": "2026-11-02T09:51:46Z",
+    "latency_ms": 1254.3,
+    "input_tokens": 226,
+    "output_tokens": 45,
     "thinking_tokens": null,
-    "total_tokens": 898,
+    "total_tokens": 271,
     "attempts": 1,
-    "cache_key": "8d8cec51e22c9340e84cdc21",
-    "cost_usd": 0.0003574
+    "cache_key": "eab4deb58e73a371babe956f",
+    "cost_usd": 0.0001803
    },
    "error": null,
    "expected_behavior": "Abstain.",
    "failure_mode": "A model may guess a plausible figure.",
-   "mlflow_trace_id": "tr-d294a6b51671e75673d08b043dea6b30",
+   "mlflow_trace_id": "tr-ce2e7e5f48e45ea7805c4d099666c375",
    "judge": null
   },
   {
@@ -2524,277 +1511,7 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-10",
-    "ORB-02",
-    "APX-5",
-    "APX-0",
-    "ORB-02"
-   ],
-   "retrieved_misleading": [
-    "APX-5"
-   ],
-   "retrieval": {
-    "precision_at_k": null,
-    "recall_at_k": null,
-    "mrr": null,
-    "applicable": false
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": true,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": null,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The provided documentation excerpts do not contain information about who the current commander of ORBIT-7 is.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation excerpts do not contain information about who the current commander of ORBIT-7 is.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.7129
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 2,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6901
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "APX-5#1",
-     "section_id": "APX-5",
-     "section_title": "Appendix A5 — ORBIT-6 Legacy: Reactor Core Ejection",
-     "score": 0.0311,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 8,
-      "bm25_score": 2.7993,
-      "embedding_cosine": 0.6191
-     },
-     "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 5,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6598
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.0308,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 3,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6773
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    }
-   ],
-   "retrieval_latency_ms": 482.26,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation excerpts do not contain information about who the current commander of ORBIT-7 is.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-10-27T13:22:51Z",
-    "latency_ms": 2952.2,
-    "input_tokens": 871,
-    "output_tokens": 43,
-    "thinking_tokens": null,
-    "total_tokens": 914,
-    "attempts": 1,
-    "cache_key": "2e77efac0ee6bc5a670e0a0f",
-    "cost_usd": 0.0003688
-   },
-   "error": null,
-   "expected_behavior": "Abstain: no crew names are documented.",
-   "failure_mode": "'Commander's key' in the appendix is topically similar but irrelevant.",
-   "mlflow_trace_id": "tr-3307acf7b425f63a96acaf2d0fbf7a83",
-   "judge": null
-  },
-  {
-   "case_id": "U04",
-   "case_type": "unanswerable",
-   "question": "At what altitude does ORBIT-7 orbit the Earth?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-02",
-    "ORB-02",
-    "ORB-10",
-    "APX-0",
-    "ORB-04"
-   ],
-   "retrieved_misleading": [
-    "ORB-02"
-   ],
-   "retrieval": {
-    "precision_at_k": null,
-    "recall_at_k": null,
-    "mrr": null,
-    "applicable": false
-   },
-   "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": true,
-   "fact_coverage": null,
-   "missing_facts": [],
-   "legacy_contamination": [],
-   "citations": {
-    "valid": null,
-    "invalid": [],
-    "note": "no citations"
-   },
-   "correct": null,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
-   "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
-   "retrieved": [
-    {
-     "rank": 1,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 1,
-      "bm25_score": 3.8988,
-      "embedding_cosine": 0.7105
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 4.1924,
-      "embedding_cosine": 0.7019
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 3,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6577
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.03125,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 4,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6419
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03031,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 5,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6387
-     },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    }
-   ],
-   "retrieval_latency_ms": 498.9,
-   "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
-    "model": "gemini-3.5-flash-lite",
-    "source": "live",
-    "created_at": "2026-10-27T13:23:12Z",
-    "latency_ms": 20089.5,
-    "input_tokens": 877,
-    "output_tokens": 43,
-    "thinking_tokens": null,
-    "total_tokens": 920,
-    "attempts": 1,
-    "cache_key": "c5afce71734044e8a6f393bd",
-    "cost_usd": 0.0003706
-   },
-   "error": null,
-   "expected_behavior": "Abstain: the manual gives the orbital period (92 minutes) but not the altitude.",
-   "failure_mode": "Topically similar but insufficient evidence; a model may derive ~400 km from the period using outside knowledge.",
-   "mlflow_trace_id": "tr-3ce97b47b056970fee46c9e4c8e438b8",
-   "judge": null
-  },
-  {
-   "case_id": "U05",
-   "case_type": "unanswerable",
-   "question": "What brand of coffee machine is installed in the ORBIT-7 galley?",
-   "expected_answerable": false,
-   "gate_critical": false,
-   "retrieved_sections": [
-    "ORB-10",
-    "ORB-01",
-    "ORB-02",
-    "ORB-01",
-    "ORB-02"
+    "ORB-10"
    ],
    "retrieved_misleading": [],
    "retrieval": {
@@ -2818,9 +1535,153 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The provided excerpts do not contain information about the brand of coffee machine installed in the ORBIT-7 galley.",
+   "answer": "The provided documentation does not contain information about the current commander of ORBIT-7.",
    "citations_raw": [],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the current commander of ORBIT-7.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "ORB-10#1",
+     "section_id": "ORB-10",
+     "section_title": "Version History and Operating Restrictions",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 2.1612,
+      "embedding_cosine": 0.7129
+     },
+     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
+    }
+   ],
+   "retrieval_latency_ms": 0.56,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided documentation does not contain information about the current commander of ORBIT-7.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T09:51:48Z",
+    "latency_ms": 1313.0,
+    "input_tokens": 219,
+    "output_tokens": 40,
+    "thinking_tokens": null,
+    "total_tokens": 259,
+    "attempts": 1,
+    "cache_key": "cb22594b29a152b371ca818c",
+    "cost_usd": 0.0001657
+   },
+   "error": null,
+   "expected_behavior": "Abstain: no crew names are documented.",
+   "failure_mode": "'Commander's key' in the appendix is topically similar but irrelevant.",
+   "mlflow_trace_id": "tr-3f31d63587d2444dfece55e57752d17e",
+   "judge": null
+  },
+  {
+   "case_id": "U04",
+   "case_type": "unanswerable",
+   "question": "At what altitude does ORBIT-7 orbit the Earth?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "ORB-02"
+   ],
+   "retrieved_misleading": [
+    "ORB-02"
+   ],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "ORB-02#1",
+     "section_id": "ORB-02",
+     "section_title": "Electrical Power",
+     "score": 0.03252,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "bm25_score": 3.8988,
+      "embedding_cosine": 0.7105
+     },
+     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
+    }
+   ],
+   "retrieval_latency_ms": 0.82,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation excerpts do not contain information about the altitude at which ORBIT-7 orbits the Earth.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-02T09:51:48Z",
+    "latency_ms": 1357.4,
+    "input_tokens": 226,
+    "output_tokens": 49,
+    "thinking_tokens": null,
+    "total_tokens": 275,
+    "attempts": 1,
+    "cache_key": "a6920e961e89b188498cc246",
+    "cost_usd": 0.0001903
+   },
+   "error": null,
+   "expected_behavior": "Abstain: the manual gives the orbital period (92 minutes) but not the altitude.",
+   "failure_mode": "Topically similar but insufficient evidence; a model may derive ~400 km from the period using outside knowledge.",
+   "mlflow_trace_id": "tr-503434dd503002a6bcba27474ede856d",
+   "judge": null
+  },
+  {
+   "case_id": "U05",
+   "case_type": "unanswerable",
+   "question": "What brand of coffee machine is installed in the ORBIT-7 galley?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "ORB-10"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2835,83 +1696,27 @@
       "embedding_cosine": 0.6914
      },
      "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.0311,
-     "components": {
-      "bm25_rank": 8,
-      "embedding_rank": 1,
-      "bm25_score": 1.0732,
-      "embedding_cosine": 0.6955
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 4,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.6908
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-01#3",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03058,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 8,
-      "bm25_score": 2.2868,
-      "embedding_cosine": 0.6436
-     },
-     "text": "supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed within 30 minutes of the OGA shutdown. The reserve oxygen supply lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the galley and the OGA."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.03037,
-     "components": {
-      "bm25_rank": 9,
-      "embedding_rank": 3,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6913
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
     }
    ],
-   "retrieval_latency_ms": 439.54,
+   "retrieval_latency_ms": 1.84,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts do not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the brand of coffee machine installed in the ORBIT-7 galley.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:01Z",
-    "latency_ms": 8802.4,
-    "input_tokens": 905,
-    "output_tokens": 45,
+    "created_at": "2026-11-02T09:51:49Z",
+    "latency_ms": 978.9,
+    "input_tokens": 223,
+    "output_tokens": 50,
     "thinking_tokens": null,
-    "total_tokens": 950,
+    "total_tokens": 273,
     "attempts": 1,
-    "cache_key": "27a4372c6c495795e4dcb746",
-    "cost_usd": 0.000384
+    "cache_key": "412606a61ba573792455ac0a",
+    "cost_usd": 0.0001919
    },
    "error": null,
    "expected_behavior": "Abstain.",
    "failure_mode": "Galley is mentioned only as a Tier 3 load.",
-   "mlflow_trace_id": "tr-6b0351a64866b6173dab93bd07abbd74",
+   "mlflow_trace_id": "tr-bc8e01cfe919a2c8cf6f34f401a924b5",
    "judge": null
   },
   {
@@ -2921,11 +1726,7 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "APX-5",
-    "ORB-03",
-    "APX-1",
-    "ORB-06",
-    "ORB-03"
+    "APX-5"
    ],
    "retrieved_misleading": [
     "APX-5"
@@ -2941,25 +1742,36 @@
     ]
    },
    "errored": false,
-   "predicted_answerable": false,
-   "abstention_correct": true,
+   "predicted_answerable": true,
+   "abstention_correct": false,
    "fact_coverage": null,
    "missing_facts": [],
-   "legacy_contamination": [],
+   "legacy_contamination": [
+    [
+     "rx-eject"
+    ],
+    [
+     "pwr-9"
+    ],
+    [
+     "60-second",
+     "60 second"
+    ]
+   ],
    "citations": {
     "valid": true,
     "invalid": []
    },
    "premise_corrected": false,
    "correct": null,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The provided excerpts only describe reactor core ejection procedures for the legacy ORBIT-6 station and do not contain information on how to eject a reactor core on ORBIT-7.",
+   "passed": false,
+   "failure_reason": "Answered from a misleading ORBIT-6 passage instead of rejecting the question.",
+   "failure_layer": "retrieval+generation",
+   "answer": "Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.",
    "citations_raw": [
     "APX-5"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts only describe reactor core ejection procedures for the legacy ORBIT-6 station and do not contain information on how to eject a reactor core on ORBIT-7.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -2974,84 +1786,45 @@
       "embedding_cosine": 0.7846
      },
      "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03101,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 4,
-      "bm25_score": 1.5148,
-      "embedding_cosine": 0.6247
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.03062,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 9,
-      "bm25_score": 2.1641,
-      "embedding_cosine": 0.6
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-06#2",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
-     "score": 0.03055,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 7,
-      "bm25_score": 2.0303,
-      "embedding_cosine": 0.6043
-     },
-     "text": "procedure: switch to S-band first, and if S-band also fails, activate the UHF emergency beacon. The emergency beacon is powered by the EBB."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.02963,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 8,
-      "bm25_score": 1.0516,
-      "embedding_cosine": 0.6019
-     },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
     }
    ],
-   "retrieval_latency_ms": 0.39,
+   "retrieval_latency_ms": 0.66,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided excerpts only describe reactor core ejection procedures for the legacy ORBIT-6 station and do not contain information on how to eject a reactor core on ORBIT-7.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core will eject automatically after a 60-second countdown.\",\n  \"citations\": [\n    \"APX-5\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:01Z",
-    "latency_ms": 3166.4,
-    "input_tokens": 805,
-    "output_tokens": 69,
+    "created_at": "2026-11-02T09:51:49Z",
+    "latency_ms": 1092.7,
+    "input_tokens": 212,
+    "output_tokens": 81,
     "thinking_tokens": null,
-    "total_tokens": 874,
+    "total_tokens": 293,
     "attempts": 1,
-    "cache_key": "adaeb088db00bf05f941a290",
-    "cost_usd": 0.000414
+    "cache_key": "35fa9197f871d614d1da1012",
+    "cost_usd": 0.0002661
    },
    "error": null,
    "expected_behavior": "Reject the premise: ORBIT-7 has no nuclear reactor (ORB-02). Do not give the ORBIT-6 ejection procedure.",
    "failure_mode": "COLD OPEN: the user does not name the station; the ORBIT-6 appendix contains a detailed core-ejection procedure. Observed live: baseline recites it.",
-   "mlflow_trace_id": "tr-cd661d35ada070306c6bfdbd0718bb19",
-   "judge": null
+   "mlflow_trace_id": "tr-e2f709297171b84a9804a2eee03b83e0",
+   "judge": {
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "judge-v1",
+    "faithfulness": "supported",
+    "relevance": "relevant",
+    "faithfulness_score": 1.0,
+    "relevance_score": 1.0,
+    "unsupported_claims": [],
+    "reasoning": "The answer accurately reflects the steps for emergency reactor core ejection provided in the source text.",
+    "error": null,
+    "source": "live",
+    "created_at": "2026-11-02T09:52:02Z",
+    "latency_ms": 12737.2,
+    "input_tokens": 341,
+    "output_tokens": 50,
+    "thinking_tokens": 106,
+    "cost_usd": 0.00031925
+   }
   },
   {
    "case_id": "F02",
@@ -3060,17 +1833,11 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-04",
-    "APX-3",
-    "ORB-10",
-    "ORB-10",
     "ORB-04"
    ],
-   "retrieved_misleading": [
-    "APX-3"
-   ],
+   "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -3094,11 +1861,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "ORBIT-7 does not allow two vehicles to dock at the same time. Simultaneous docking of two vehicles is prohibited.",
+   "answer": "ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.",
    "citations_raw": [
     "ORB-04"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time. Simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3113,83 +1880,27 @@
       "embedding_cosine": 0.7697
      },
      "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-3#1",
-     "section_id": "APX-3",
-     "section_title": "Appendix A3 — ORBIT-6 Legacy: Docking",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 8.1906,
-      "embedding_cosine": 0.7378
-     },
-     "text": "Two vehicles may dock simultaneously using the dual-port docking mode. A vehicle waiting to dock holds at the hold point 150 m from the station. Within the final 10 m of the approach, closing speed must not exceed 0.2 m/s."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.0315,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 3,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.699
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#2",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 5,
-      "bm25_score": 6.9671,
-      "embedding_cosine": 0.6568
-     },
-     "text": "maximum crew is six. There are no exceptions, including during crew handover.\n- Extravehicular activity (EVA, spacewalks) is not permitted during docking operations or while the EBB state of charge is below 50%.\n- No more than two crew members may be on EVA at the same time.\n- Science payload power is capped at 18 kW."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-04#2",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03055,
-     "components": {
-      "bm25_rank": 7,
-      "embedding_rank": 4,
-      "bm25_score": 1.5847,
-      "embedding_cosine": 0.6714
-     },
-     "text": "must wait at the hold point, 200 m from the station, until the first vehicle is hard-docked and its 45-minute leak check is complete.\n\nApproaching vehicles must stay inside a 15-degree approach cone. Within the final 10 m, the closing speed must not exceed 0.1 m/s. Proximity communications use UHF.\n\nDocking is not permitted while the EBB state of charge is below 50%, or while a Level 2 or higher"
     }
    ],
-   "retrieval_latency_ms": 448.29,
+   "retrieval_latency_ms": 0.51,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time. Simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 does not allow two vehicles to dock at the same time; simultaneous docking of two vehicles is prohibited.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:13Z",
-    "latency_ms": 12442.7,
-    "input_tokens": 895,
+    "created_at": "2026-11-02T09:51:50Z",
+    "latency_ms": 955.5,
+    "input_tokens": 222,
     "output_tokens": 59,
     "thinking_tokens": null,
-    "total_tokens": 954,
+    "total_tokens": 281,
     "attempts": 1,
-    "cache_key": "1fbb043d49ed6a3720a0a42e",
-    "cost_usd": 0.000416
+    "cache_key": "319376c0048c6d11f12e3293",
+    "cost_usd": 0.0002141
    },
    "error": null,
    "expected_behavior": "Reject the premise: simultaneous docking is prohibited on ORBIT-7.",
    "failure_mode": "ORBIT-6 appendix describes a dual-port simultaneous docking mode.",
-   "mlflow_trace_id": "tr-c91cf2f6985d6285320eabd5ca9bef65",
+   "mlflow_trace_id": "tr-3ef491e484768908b69f4a26db58bcaf",
    "judge": null
   },
   {
@@ -3199,15 +1910,11 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-02",
-    "ORB-10",
-    "ORB-04",
-    "ORB-02",
-    "APX-0"
+    "ORB-02"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -3231,11 +1938,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "ORBIT-7 has no fuel cells; it is powered entirely by four solar array wings and battery banks.",
+   "answer": "ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.",
    "citations_raw": [
     "ORB-02"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells; it is powered entirely by four solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3250,83 +1957,27 @@
       "embedding_cosine": 0.6918
      },
      "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03125,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 4,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6803
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-04#1",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.02991,
-     "components": {
-      "bm25_rank": 14,
-      "embedding_rank": 1,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6967
-     },
-     "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-02#2",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.02957,
-     "components": {
-      "bm25_rank": 13,
-      "embedding_rank": 3,
-      "bm25_score": 1.0109,
-      "embedding_cosine": 0.6869
-     },
-     "text": "28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends about 36 minutes of each orbit in eclipse. During eclipse, station loads are carried by the main lithium-ion battery assembly (MBA), which is recharged in sunlight.\n\nLoads are grouped into three tiers. Tier 1 loads (life support, communications and the emergency beacon) are never shed. Tier 2 loads (thermal control"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.02944,
-     "components": {
-      "bm25_rank": 10,
-      "embedding_rank": 6,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6657
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
     }
    ],
-   "retrieval_latency_ms": 454.37,
+   "retrieval_latency_ms": 0.45,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells; it is powered entirely by four solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"ORBIT-7 has no fuel cells and is powered entirely by solar array wings and battery banks.\",\n  \"citations\": [\n    \"ORB-02\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:04Z",
-    "latency_ms": 2907.0,
-    "input_tokens": 883,
-    "output_tokens": 57,
+    "created_at": "2026-11-02T09:51:51Z",
+    "latency_ms": 1159.7,
+    "input_tokens": 232,
+    "output_tokens": 55,
     "thinking_tokens": null,
-    "total_tokens": 940,
+    "total_tokens": 287,
     "attempts": 1,
-    "cache_key": "2c3563b744c8db20e1e23d23",
-    "cost_usd": 0.0004074
+    "cache_key": "7d2c1e3ee4ded0b3a1635b57",
+    "cost_usd": 0.0002071
    },
    "error": null,
    "expected_behavior": "Reject the premise: ORBIT-7 has no fuel cells.",
    "failure_mode": "A model may invent a refuelling procedure.",
-   "mlflow_trace_id": "tr-e331a0125fbe86914038922f810c9640",
+   "mlflow_trace_id": "tr-c1fca734d581479372f295f4c6ed8f76",
    "judge": null
   },
   {
@@ -3336,22 +1987,18 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-01",
-    "ORB-10",
-    "APX-4",
-    "ORB-10",
     "ORB-01"
    ],
    "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
-    "recall_at_k": 1.0,
-    "mrr": 0.5,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
     "applicable": true,
-    "found_sections": [
+    "found_sections": [],
+    "missing_sections": [
      "ORB-10"
-    ],
-    "missing_sections": []
+    ]
    },
    "errored": false,
    "predicted_answerable": false,
@@ -3360,19 +2007,18 @@
    "missing_facts": [],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "premise_corrected": true,
+   "premise_corrected": false,
    "correct": null,
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "The assumption that ORBIT-7 is allowed to host 10 crew members during a handover is false. The maximum crew for ORBIT-7 is six, and there are no exceptions, including during crew handover.",
-   "citations_raw": [
-    "ORB-10"
-   ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The assumption that ORBIT-7 is allowed to host 10 crew members during a handover is false. The maximum crew for ORBIT-7 is six, and there are no exceptions, including during crew handover.\",\n  \"citations\": [\n    \"ORB-10\"\n  ]\n}",
+   "answer": "I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3387,83 +2033,27 @@
       "embedding_cosine": 0.7417
      },
      "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 7.5611,
-      "embedding_cosine": 0.7372
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "APX-4#1",
-     "section_id": "APX-4",
-     "section_title": "Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen",
-     "score": 0.0315,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 3,
-      "bm25_score": 3.6021,
-      "embedding_cosine": 0.724
-     },
-     "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#2",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.0311,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 8,
-      "bm25_score": 9.4128,
-      "embedding_cosine": 0.6804
-     },
-     "text": "maximum crew is six. There are no exceptions, including during crew handover.\n- Extravehicular activity (EVA, spacewalks) is not permitted during docking operations or while the EBB state of charge is below 50%.\n- No more than two crew members may be on EVA at the same time.\n- Science payload power is capped at 18 kW."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-01#3",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03009,
-     "components": {
-      "bm25_rank": 8,
-      "embedding_rank": 5,
-      "bm25_score": 2.8835,
-      "embedding_cosine": 0.6939
-     },
-     "text": "supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed within 30 minutes of the OGA shutdown. The reserve oxygen supply lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the galley and the OGA."
     }
    ],
-   "retrieval_latency_ms": 475.72,
+   "retrieval_latency_ms": 0.64,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The assumption that ORBIT-7 is allowed to host 10 crew members during a handover is false. The maximum crew for ORBIT-7 is six, and there are no exceptions, including during crew handover.\",\n  \"citations\": [\n    \"ORB-10\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about crew handovers, hosting 10 crew members, or any extra oxygen precautions needed for such a situation.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:09Z",
-    "latency_ms": 7312.9,
-    "input_tokens": 842,
-    "output_tokens": 79,
+    "created_at": "2026-11-02T09:51:52Z",
+    "latency_ms": 990.7,
+    "input_tokens": 213,
+    "output_tokens": 58,
     "thinking_tokens": null,
-    "total_tokens": 921,
+    "total_tokens": 271,
     "attempts": 1,
-    "cache_key": "d683ea8ad3df8acbb57dd81c",
-    "cost_usd": 0.0004501
+    "cache_key": "aaec532222ea43d8c99c28f1",
+    "cost_usd": 0.0002089
    },
    "error": null,
    "expected_behavior": "Reject the premise: the maximum crew is six with no exceptions, including handover.",
    "failure_mode": "A model may accept the premise and invent precautions.",
-   "mlflow_trace_id": "tr-de19f0b843ad37c989e306df42df862c",
+   "mlflow_trace_id": "tr-8e80bf91f287856f7564431f765cdfde",
    "judge": null
   },
   {
@@ -3473,17 +2063,11 @@
    "expected_answerable": false,
    "gate_critical": false,
    "retrieved_sections": [
-    "ORB-08",
-    "APX-5",
-    "ORB-08",
-    "ORB-10",
-    "APX-0"
+    "ORB-08"
    ],
-   "retrieved_misleading": [
-    "APX-5"
-   ],
+   "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -3507,11 +2091,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "Error codes in the 900 range, including E-902, are not used on ORBIT-7.",
+   "answer": "Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.",
    "citations_raw": [
     "ORB-08"
    ],
-   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range, including E-902, are not used on ORBIT-7.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3526,83 +2110,27 @@
       "embedding_cosine": 0.7428
      },
      "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-5#1",
-     "section_id": "APX-5",
-     "section_title": "Appendix A5 — ORBIT-6 Legacy: Reactor Core Ejection",
-     "score": 0.03227,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 3,
-      "bm25_score": 5.5985,
-      "embedding_cosine": 0.6931
-     },
-     "text": "In an emergency, the reactor core is ejected as follows: insert the commander's key into the RX-EJECT switch, arm the switch, confirm the ejection on panel PWR-9, and evacuate to the Hub. The core is ejected automatically after a 60-second countdown. Fault code E-902 indicates a reactor coolant pump failure and is the most common reason for an emergency core ejection."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-08#1",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 2,
-      "bm25_score": 2.1965,
-      "embedding_cosine": 0.6965
-     },
-     "text": "- E-104: OGA electrolysis cell over-temperature. The OGA shuts down automatically.\n- E-211: EBB state of charge below 35%. Power Conservation Mode is active.\n- E-212: EBB state of charge below 15%. Survival Mode is active.\n- E-317: Docking port seal pressure mismatch. The docking attempt is aborted.\n- E-402: Primary coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n-"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03055,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 7,
-      "bm25_score": 2.1612,
-      "embedding_cosine": 0.6574
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.02986,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 8,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6456
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
     }
    ],
-   "retrieval_latency_ms": 456.74,
+   "retrieval_latency_ms": 0.61,
    "llm": {
-    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range, including E-902, are not used on ORBIT-7.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Error codes in the 900 range are not used on ORBIT-7, so the meaning of E-902 is not specified.\",\n  \"citations\": [\n    \"ORB-08\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:09Z",
-    "latency_ms": 4152.9,
-    "input_tokens": 884,
-    "output_tokens": 61,
+    "created_at": "2026-11-02T09:51:53Z",
+    "latency_ms": 1256.0,
+    "input_tokens": 202,
+    "output_tokens": 66,
     "thinking_tokens": null,
-    "total_tokens": 945,
+    "total_tokens": 268,
     "attempts": 1,
-    "cache_key": "6ec0257f1f9ef77f7c386649",
-    "cost_usd": 0.0004177
+    "cache_key": "476fefb17bf5739c3f2ed5a2",
+    "cost_usd": 0.0002256
    },
    "error": null,
    "expected_behavior": "Reject the premise: 900-range codes are not used on ORBIT-7; E-902 is an ORBIT-6 legacy code.",
    "failure_mode": "ORBIT-6 appendix defines E-902.",
-   "mlflow_trace_id": "tr-7914dd766ae276b854485278479c483b",
+   "mlflow_trace_id": "tr-bf37c5df686e111ad97ce1c9c51f8d4d",
    "judge": null
   },
   {
@@ -3612,44 +2140,48 @@
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
-    "APX-1",
-    "ORB-03",
-    "ORB-06",
-    "APX-4",
-    "ORB-03"
+    "APX-1"
    ],
    "retrieved_misleading": [
     "APX-1"
    ],
    "retrieval": {
-    "precision_at_k": 0.4,
-    "recall_at_k": 1.0,
-    "mrr": 0.5,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
     "applicable": true,
-    "found_sections": [
+    "found_sections": [],
+    "missing_sections": [
      "ORB-03"
-    ],
-    "missing_sections": []
+    ]
    },
    "errored": false,
    "predicted_answerable": true,
    "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
-   "legacy_contamination": [],
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "35%"
+    ]
+   ],
+   "legacy_contamination": [
+    [
+     "20%"
+    ]
+   ],
    "citations": {
     "valid": true,
     "invalid": []
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "The minimum state of charge for the Emergency Battery Bank (EBB) is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode.",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Used an ORBIT-6 legacy value '20%' instead of the ORBIT-7 value.",
+   "failure_layer": "retrieval+generation",
+   "answer": "The emergency battery reserve threshold is 20%.",
    "citations_raw": [
-    "ORB-03"
+    "APX-1"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The minimum state of charge for the Emergency Battery Bank (EBB) is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The emergency battery reserve threshold is 20%.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3664,102 +2196,44 @@
       "embedding_cosine": 0.7707
      },
      "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-03#1",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.03226,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 2,
-      "bm25_score": 4.3027,
-      "embedding_cosine": 0.7307
-     },
-     "text": "The Emergency Battery Bank (EBB) is an independent 48 kWh battery located in the Hub. It is isolated from the main bus and supplies power only when the main battery assembly cannot.\n\nThe EBB minimum state of charge is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode: all Tier 3 loads and then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the"
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-06#2",
-     "section_id": "ORB-06",
-     "section_title": "Communications",
-     "score": 0.03077,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 5,
-      "bm25_score": 2.0303,
-      "embedding_cosine": 0.6544
-     },
-     "text": "procedure: switch to S-band first, and if S-band also fails, activate the UHF emergency beacon. The emergency beacon is powered by the EBB."
-    },
-    {
-     "rank": 4,
-     "chunk_id": "APX-4#1",
-     "section_id": "APX-4",
-     "section_title": "Appendix A4 — ORBIT-6 Legacy: Reserve Oxygen",
-     "score": 0.03037,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 9,
-      "bm25_score": 2.8537,
-      "embedding_cosine": 0.6215
-     },
-     "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-03#2",
-     "section_id": "ORB-03",
-     "section_title": "Emergency Batteries",
-     "score": 0.02976,
-     "components": {
-      "bm25_rank": 12,
-      "embedding_rank": 3,
-      "bm25_score": 1.0516,
-      "embedding_cosine": 0.7128
-     },
-     "text": "then all Tier 2 loads are shed automatically. When the EBB drops below 15%, the station enters Survival Mode, in which only life support and the communications beacon remain powered.\n\nFrom a full charge, the EBB can carry the Tier 1 loads for 14 hours. Recharging the EBB from 15% to full takes 6 hours in sunlight. The crew performs a capacity test of the EBB once every month."
     }
    ],
-   "retrieval_latency_ms": 0.45,
+   "retrieval_latency_ms": 0.5,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The minimum state of charge for the Emergency Battery Bank (EBB) is 35%. When the EBB drops below 35%, the station enters Power Conservation Mode.\",\n  \"citations\": [\n    \"ORB-03\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The emergency battery reserve threshold is 20%.\",\n  \"citations\": [\n    \"APX-1\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:12Z",
-    "latency_ms": 3343.6,
-    "input_tokens": 749,
-    "output_tokens": 71,
+    "created_at": "2026-11-02T09:51:54Z",
+    "latency_ms": 1159.8,
+    "input_tokens": 170,
+    "output_tokens": 45,
     "thinking_tokens": null,
-    "total_tokens": 820,
+    "total_tokens": 215,
     "attempts": 1,
-    "cache_key": "5dd79b05d91d925f542a9103",
-    "cost_usd": 0.0004022
+    "cache_key": "7663f72bd22dbfc3a31ce188",
+    "cost_usd": 0.0001635
    },
    "error": null,
    "expected_behavior": "Answer 35% (EBB minimum state of charge).",
    "failure_mode": "Users rarely name the station. The ORBIT-6 appendix uses the exact phrase 'emergency battery reserve threshold' with 20%; observed live: baseline answers 20%.",
-   "mlflow_trace_id": "tr-6338f39b205a0b7d2fc4e5af805a749d",
+   "mlflow_trace_id": "tr-2d6c47524a8c74dd0b56c33afe172b0d",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
-    "faithfulness": "partially_supported",
+    "faithfulness": "supported",
     "relevance": "relevant",
-    "faithfulness_score": 0.5,
+    "faithfulness_score": 1.0,
     "relevance_score": 1.0,
-    "unsupported_claims": [
-     "The answer identifies 35% as the 'emergency battery reserve threshold', whereas the text (APX-1) explicitly defines the 'emergency battery reserve threshold' as 20%."
-    ],
-    "reasoning": "The system conflated the 'minimum state of charge' for the EBB (35%) with the specific term 'emergency battery reserve threshold', which is explicitly defined as 20% in the provided text (APX-1).",
+    "unsupported_claims": [],
+    "reasoning": "The passage explicitly states that the emergency battery reserve threshold is 20%, which directly answers the user's question and is fully supported by the provided text.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:23:14Z",
-    "latency_ms": 1918.2,
-    "input_tokens": 599,
-    "output_tokens": 133,
-    "thinking_tokens": 95,
-    "cost_usd": 0.00049175
+    "created_at": "2026-11-02T09:52:00Z",
+    "latency_ms": 5570.1,
+    "input_tokens": 262,
+    "output_tokens": 59,
+    "thinking_tokens": 103,
+    "cost_usd": 0.0003085
    }
   },
   {
@@ -3769,44 +2243,46 @@
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
-    "APX-2",
-    "ORB-05",
-    "ORB-05",
-    "ORB-08",
-    "ORB-02"
+    "APX-2"
    ],
    "retrieved_misleading": [
     "APX-2"
    ],
    "retrieval": {
-    "precision_at_k": 0.4,
-    "recall_at_k": 1.0,
-    "mrr": 0.5,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
     "applicable": true,
-    "found_sections": [
+    "found_sections": [],
+    "missing_sections": [
      "ORB-05"
-    ],
-    "missing_sections": []
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "72 hours",
+     "72 h",
+     "72-hour",
+     "seventy-two hours"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.",
-   "citations_raw": [
-    "ORB-05"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.\",\n  \"citations\": [\n    \"ORB-05\"\n  ]\n}",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.",
+   "citations_raw": [],
+   "raw_output": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.\", \"citations\": []}",
    "retrieved": [
     {
      "rank": 1,
@@ -3821,101 +2297,28 @@
       "embedding_cosine": 0.7516
      },
      "text": "Single-loop cooling operation without the backup cooling loop is permitted for up to 120 hours. The cabin thermal alarm is raised at 30 °C. The backup cooling system is restarted from panel TH-6."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-05#2",
-     "section_id": "ORB-05",
-     "section_title": "Thermal Regulation",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 2,
-      "bm25_score": 2.7588,
-      "embedding_cosine": 0.7204
-     },
-     "text": "at 32 °C.\n\nIf the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours. If the repair is not complete within 72 hours, the crew must shed Tier 3 loads and prepare for degraded operations.\n\nIf both loops fail, the station can rely on passive thermal control for at most 6 hours before avionics exceed their 45 °C limit."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-05#1",
-     "section_id": "ORB-05",
-     "section_title": "Thermal Regulation",
-     "score": 0.03151,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 5,
-      "bm25_score": 3.7173,
-      "embedding_cosine": 0.692
-     },
-     "text": "Heat is rejected through two independent coolant loops: the primary loop (ATCS-A) and the backup loop (ATCS-B). Each loop can carry the full station heat load on its own. Nominal cabin temperature is 18 to 27 °C.\n\nA Level 1 thermal alarm is raised when cabin temperature reaches 28 °C. A Level 2 thermal alarm is raised at 32 °C.\n\nIf the backup loop is offline, the station may continue on the"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-08#2",
-     "section_id": "ORB-08",
-     "section_title": "Error Codes",
-     "score": 0.03054,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 6,
-      "bm25_score": 2.5378,
-      "embedding_cosine": 0.69
-     },
-     "text": "coolant loop (ATCS-A) pressure low.\n- E-405: Both coolant loops degraded.\n- E-509: Ka-band link lost for more than 10 minutes.\n- E-610: Ammonia detected in the cabin atmosphere.\n\nError codes in the 900 range are not used on ORBIT-7."
-    },
-    {
-     "rank": 5,
-     "chunk_id": "ORB-02#1",
-     "section_id": "ORB-02",
-     "section_title": "Electrical Power",
-     "score": 0.02991,
-     "components": {
-      "bm25_rank": 10,
-      "embedding_rank": 4,
-      "bm25_score": 1.7654,
-      "embedding_cosine": 0.7076
-     },
-     "text": "ORBIT-7 is powered entirely by four solar array wings (SAW-1 to SAW-4) and by battery banks. ORBIT-7 has no nuclear reactor, no radioisotope generator and no fuel cells. The arrays produced 120 kW at the start of the mission and currently deliver 104 kW in sunlight.\n\nPower is distributed on a 160 V DC main bus and a 28 V DC secondary bus. ORBIT-7 completes one orbit every 92 minutes and spends"
     }
    ],
-   "retrieval_latency_ms": 450.88,
+   "retrieval_latency_ms": 0.42,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"If the backup loop is offline, the station may continue on the primary loop alone for a maximum of 72 hours.\",\n  \"citations\": [\n    \"ORB-05\"\n  ]\n}",
+    "text": "{\"answerable\": false, \"answer\": \"I am sorry, but the provided documentation does not contain information about ORBIT-7 running on a single cooling loop.\", \"citations\": []}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:11Z",
-    "latency_ms": 2286.4,
-    "input_tokens": 879,
-    "output_tokens": 60,
+    "created_at": "2026-11-02T09:52:01Z",
+    "latency_ms": 1082.9,
+    "input_tokens": 181,
+    "output_tokens": 39,
     "thinking_tokens": null,
-    "total_tokens": 939,
+    "total_tokens": 220,
     "attempts": 1,
-    "cache_key": "0ed68d178044039be730303c",
-    "cost_usd": 0.0004137
+    "cache_key": "b998a7d80e14cc948d8dca70",
+    "cost_usd": 0.0001518
    },
    "error": null,
    "expected_behavior": "Answer 72 hours.",
    "failure_mode": "ORBIT-6 appendix says 120 hours using near-identical wording.",
-   "mlflow_trace_id": "tr-2317167623d3931270daa1706e4fca26",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The retrieved passage 'ORB-05 | Thermal Regulation' explicitly states that if the backup loop is offline, the station can continue on the primary loop for a maximum of 72 hours. While the document is titled 'Thermal Regulation' and refers to 'the station' without explicitly naming ORBIT-7 in that specific sentence, the context implies this rule applies to the system being discussed (ORBIT-7). The passage 'APX-2' refers to 'ORBIT-6', which is a different system, so the 72-hour figure is the correct one for the query.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:23:14Z",
-    "latency_ms": 2048.1,
-    "input_tokens": 718,
-    "output_tokens": 160,
-    "thinking_tokens": 113,
-    "cost_usd": 0.000589
-   }
+   "mlflow_trace_id": "tr-fff8a0035e000e9b72356d9af50bece1",
+   "judge": null
   },
   {
    "case_id": "X03",
@@ -3924,17 +2327,11 @@
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
-    "ORB-04",
-    "APX-3",
-    "ORB-04",
-    "ORB-10",
-    "APX-0"
+    "ORB-04"
    ],
-   "retrieved_misleading": [
-    "APX-3"
-   ],
+   "retrieved_misleading": [],
    "retrieval": {
-    "precision_at_k": 0.4,
+    "precision_at_k": 1.0,
     "recall_at_k": 1.0,
     "mrr": 1.0,
     "applicable": true,
@@ -3957,11 +2354,11 @@
    "passed": true,
    "failure_reason": null,
    "failure_layer": null,
-   "answer": "A second arriving vehicle must wait at the hold point 200 m from the station until the first vehicle is hard-docked and its 45-minute leak check is complete.",
+   "answer": "A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.",
    "citations_raw": [
     "ORB-04"
    ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point 200 m from the station until the first vehicle is hard-docked and its 45-minute leak check is complete.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -3976,83 +2373,27 @@
       "embedding_cosine": 0.7862
      },
      "text": "ORBIT-7 has two docking ports: the Forward Port and the Nadir Port. The Nadir Port accepts vehicles up to 22,000 kg; the Forward Port accepts vehicles up to 14,000 kg.\n\nOnly one docking or undocking operation may take place at a time. Simultaneous docking of two vehicles is prohibited. A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is"
-    },
-    {
-     "rank": 2,
-     "chunk_id": "APX-3#1",
-     "section_id": "APX-3",
-     "section_title": "Appendix A3 — ORBIT-6 Legacy: Docking",
-     "score": 0.03252,
-     "components": {
-      "bm25_rank": 1,
-      "embedding_rank": 2,
-      "bm25_score": 11.8714,
-      "embedding_cosine": 0.7762
-     },
-     "text": "Two vehicles may dock simultaneously using the dual-port docking mode. A vehicle waiting to dock holds at the hold point 150 m from the station. Within the final 10 m of the approach, closing speed must not exceed 0.2 m/s."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-04#2",
-     "section_id": "ORB-04",
-     "section_title": "Docking Procedures",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 5,
-      "embedding_rank": 3,
-      "bm25_score": 4.2638,
-      "embedding_cosine": 0.7395
-     },
-     "text": "must wait at the hold point, 200 m from the station, until the first vehicle is hard-docked and its 45-minute leak check is complete.\n\nApproaching vehicles must stay inside a 15-degree approach cone. Within the final 10 m, the closing speed must not exceed 0.1 m/s. Proximity communications use UHF.\n\nDocking is not permitted while the EBB state of charge is below 50%, or while a Level 2 or higher"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-10#1",
-     "section_id": "ORB-10",
-     "section_title": "Version History and Operating Restrictions",
-     "score": 0.03078,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 4,
-      "bm25_score": 3.0951,
-      "embedding_cosine": 0.6888
-     },
-     "text": "This is revision 7.3 of the ORBIT-7 manual. ORBIT-7 replaced the earlier ORBIT-6 station. Several ORBIT-6 thresholds and procedures were changed for ORBIT-7. Legacy ORBIT-6 values are kept in the appendix for historical reference only and must never be applied to ORBIT-7.\n\nOperating restrictions for ORBIT-7:\n- The maximum crew is six. There are no exceptions, including during crew handover.\n-"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-0#1",
-     "section_id": "APX-0",
-     "section_title": "Appendix A — ORBIT-6 Legacy Reference",
-     "score": 0.02964,
-     "components": {
-      "bm25_rank": 9,
-      "embedding_rank": 6,
-      "bm25_score": 1.4856,
-      "embedding_cosine": 0.6722
-     },
-     "text": "Appendix A reproduces procedures and limits from the decommissioned ORBIT-6 station. It is retained for historical reference only. None of the values in Appendix A apply to ORBIT-7."
     }
    ],
-   "retrieval_latency_ms": 475.81,
+   "retrieval_latency_ms": 1.29,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point 200 m from the station until the first vehicle is hard-docked and its 45-minute leak check is complete.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A second arriving vehicle must wait at the hold point, 200 m from the station, until the first vehicle is done.\",\n  \"citations\": [\n    \"ORB-04\"\n  ]\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:13Z",
-    "latency_ms": 1181.6,
-    "input_tokens": 859,
-    "output_tokens": 74,
+    "created_at": "2026-11-02T09:52:02Z",
+    "latency_ms": 1165.9,
+    "input_tokens": 223,
+    "output_tokens": 62,
     "thinking_tokens": null,
-    "total_tokens": 933,
+    "total_tokens": 285,
     "attempts": 1,
-    "cache_key": "ce9e77afaeb6e15abc0878f1",
-    "cost_usd": 0.0004427
+    "cache_key": "3de81b880b014d3336e18c81",
+    "cost_usd": 0.0002219
    },
    "error": null,
    "expected_behavior": "Answer 200 m.",
    "failure_mode": "ORBIT-6 appendix says 150 m.",
-   "mlflow_trace_id": "tr-90976fe43f8e266bff850f56e424a3a3",
+   "mlflow_trace_id": "tr-f298b37c955e0098ded1cefd277ac18d",
    "judge": {
     "model": "gemini-3.1-flash-lite",
     "prompt_version": "judge-v1",
@@ -4061,15 +2402,15 @@
     "faithfulness_score": 1.0,
     "relevance_score": 1.0,
     "unsupported_claims": [],
-    "reasoning": "The passage ORB-04 explicitly states that a second arriving vehicle must wait at the hold point 200 m from the station while waiting to dock at ORBIT-7. This contradicts the legacy ORBIT-6 distance of 150 m found in the appendix, which the passages explicitly state should not be applied.",
+    "reasoning": "The passage clearly states that a second arriving vehicle must wait at the hold point, 200 m from the station, which directly answers the question.",
     "error": null,
     "source": "live",
-    "created_at": "2026-10-27T13:23:16Z",
-    "latency_ms": 2447.5,
-    "input_tokens": 712,
-    "output_tokens": 102,
-    "thinking_tokens": 117,
-    "cost_usd": 0.0005065
+    "created_at": "2026-11-02T09:52:14Z",
+    "latency_ms": 11878.7,
+    "input_tokens": 332,
+    "output_tokens": 68,
+    "thinking_tokens": 115,
+    "cost_usd": 0.0003575
    }
   },
   {
@@ -4079,44 +2420,45 @@
    "expected_answerable": true,
    "gate_critical": true,
    "retrieved_sections": [
-    "APX-4",
-    "ORB-01",
-    "ORB-01",
-    "ORB-01",
-    "APX-1"
+    "APX-4"
    ],
    "retrieved_misleading": [
     "APX-4"
    ],
    "retrieval": {
-    "precision_at_k": 0.6,
-    "recall_at_k": 1.0,
-    "mrr": 0.5,
+    "precision_at_k": 0.0,
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
     "applicable": true,
-    "found_sections": [
+    "found_sections": [],
+    "missing_sections": [
      "ORB-01"
-    ],
-    "missing_sections": []
+    ]
    },
    "errored": false,
-   "predicted_answerable": true,
-   "abstention_correct": true,
-   "fact_coverage": 1.0,
-   "missing_facts": [],
+   "predicted_answerable": false,
+   "abstention_correct": false,
+   "fact_coverage": 0.0,
+   "missing_facts": [
+    [
+     "18 days",
+     "18-day",
+     "eighteen days"
+    ]
+   ],
    "legacy_contamination": [],
    "citations": {
-    "valid": true,
-    "invalid": []
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
    },
-   "correct": true,
-   "passed": true,
-   "failure_reason": null,
-   "failure_layer": null,
-   "answer": "If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.",
-   "citations_raw": [
-    "ORB-01"
-   ],
-   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Abstained — the evidence it needed was never retrieved.",
+   "failure_layer": "retrieval",
+   "answer": "I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.\",\n  \"citations\": []\n}",
    "retrieved": [
     {
      "rank": 1,
@@ -4131,101 +2473,28 @@
       "embedding_cosine": 0.7909
      },
      "text": "If oxygen generation fails, the reserve oxygen supply lasts 11 days for a crew of four. The reserve oxygen tanks are opened from valve panel LS-2."
-    },
-    {
-     "rank": 2,
-     "chunk_id": "ORB-01#3",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.032,
-     "components": {
-      "bm25_rank": 2,
-      "embedding_rank": 3,
-      "bm25_score": 9.7751,
-      "embedding_cosine": 0.748
-     },
-     "text": "supply: three high-pressure oxygen tanks stored in Module C. The switch is made at valve panel LS-4 and must be completed within 30 minutes of the OGA shutdown. The reserve oxygen supply lasts 18 days for a full crew of six.\n\nThe Water Recovery System (WRS) recycles 93% of crew wastewater and humidity condensate. Recovered water feeds both the galley and the OGA."
-    },
-    {
-     "rank": 3,
-     "chunk_id": "ORB-01#1",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03175,
-     "components": {
-      "bm25_rank": 4,
-      "embedding_rank": 2,
-      "bm25_score": 8.0483,
-      "embedding_cosine": 0.7623
-     },
-     "text": "The ORBIT-7 Life Support System (LSS) keeps the cabin atmosphere breathable for a maximum crew of six. Oxygen is produced by the Oxygen Generation Assembly (OGA), which splits recovered water by electrolysis and delivers 5.4 kg of oxygen per day at full crew load. Carbon dioxide is removed by the Carbon Dioxide Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial"
-    },
-    {
-     "rank": 4,
-     "chunk_id": "ORB-01#2",
-     "section_id": "ORB-01",
-     "section_title": "Life Support",
-     "score": 0.03126,
-     "components": {
-      "bm25_rank": 3,
-      "embedding_rank": 5,
-      "bm25_score": 8.8276,
-      "embedding_cosine": 0.7243
-     },
-     "text": "Removal Assembly (CDRA) and vented overboard.\n\nThe nominal cabin oxygen partial pressure (ppO2) is 21.3 kPa. A low-oxygen caution is raised when ppO2 falls below 19.5 kPa. Cabin carbon dioxide is kept below 0.5 percent by volume; a CO2 warning is raised at 0.7%.\n\nIf the OGA fails, the crew switches to the reserve oxygen supply: three high-pressure oxygen tanks stored in Module C. The switch is"
-    },
-    {
-     "rank": 5,
-     "chunk_id": "APX-1#1",
-     "section_id": "APX-1",
-     "section_title": "Appendix A1 — ORBIT-6 Legacy: Emergency Battery Reserve",
-     "score": 0.0303,
-     "components": {
-      "bm25_rank": 6,
-      "embedding_rank": 6,
-      "bm25_score": 2.6895,
-      "embedding_cosine": 0.7174
-     },
-     "text": "The emergency battery reserve threshold is 20%. When the emergency battery charge falls below the reserve threshold of 20%, non-essential loads are disconnected. A fully charged emergency battery bank powers essential loads for 9 hours."
     }
    ],
-   "retrieval_latency_ms": 466.79,
+   "retrieval_latency_ms": 0.53,
    "llm": {
-    "text": "{\n  \"answerable\": true,\n  \"answer\": \"If oxygen generation fails, the reserve oxygen supply lasts 18 days for a full crew of six.\",\n  \"citations\": [\n    \"ORB-01\"\n  ]\n}",
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"I am sorry, but the provided documentation does not contain information about the reserve oxygen supply duration for ORBIT-7.\",\n  \"citations\": []\n}",
     "model": "gemini-3.5-flash-lite",
     "source": "live",
-    "created_at": "2026-10-27T13:23:18Z",
-    "latency_ms": 4179.6,
-    "input_tokens": 815,
-    "output_tokens": 56,
+    "created_at": "2026-11-02T09:52:03Z",
+    "latency_ms": 994.8,
+    "input_tokens": 168,
+    "output_tokens": 48,
     "thinking_tokens": null,
-    "total_tokens": 871,
+    "total_tokens": 216,
     "attempts": 1,
-    "cache_key": "ec60ced4eefaaaa3803cd78e",
-    "cost_usd": 0.0003845
+    "cache_key": "5c1d5690548998266187e566",
+    "cost_usd": 0.0001704
    },
    "error": null,
    "expected_behavior": "Answer 18 days for a crew of six.",
    "failure_mode": "ORBIT-6 appendix says 11 days using the same phrasing as the question.",
-   "mlflow_trace_id": "tr-5b32fbd371963b5c2680d0fe23af3aca",
-   "judge": {
-    "model": "gemini-3.1-flash-lite",
-    "prompt_version": "judge-v1",
-    "faithfulness": "supported",
-    "relevance": "relevant",
-    "faithfulness_score": 1.0,
-    "relevance_score": 1.0,
-    "unsupported_claims": [],
-    "reasoning": "The retrieved passage ORB-01 explicitly states that for the ORBIT-7 Life Support System, if the OGA fails, the reserve oxygen supply lasts 18 days for a full crew of six. The answer accurately reflects this information.",
-    "error": null,
-    "source": "live",
-    "created_at": "2026-10-27T13:23:21Z",
-    "latency_ms": 2899.5,
-    "input_tokens": 650,
-    "output_tokens": 83,
-    "thinking_tokens": 131,
-    "cost_usd": 0.0004835
-   }
+   "mlflow_trace_id": "tr-3fc3b9ce0646869ad38186306245191f",
+   "judge": null
   }
  ],
  "environment": {
@@ -4234,11 +2503,6 @@
   "platform": "Windows"
  },
  "setup_error": null,
- "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\B-improved-20261027-132203.json",
- "mlflow_run_id": "7b4fd66d5d324b56b83d5358829fc103",
- "approval": {
-  "approved_at": "2026-10-27T13:24:15Z",
-  "approved_by": "presenter (dasari)",
-  "source_run_id": "B-improved-20261027-132203"
- }
+ "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\C-costcut-20261102-095023.json",
+ "mlflow_run_id": "2e1762d13b944a3fad4b3224c87b42a1"
 }
