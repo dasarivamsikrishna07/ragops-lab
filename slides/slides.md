@@ -241,7 +241,7 @@ Transition: "To measure each layer we need a dataset built for it."
 [20:00–24:00 · start of Act 2]
 Why section IDs: config A uses 800-char chunks, config B 400-char chunks with overlap. Chunk numbers differ; section IDs don't — so both are graded against the same truth.
 Honesty point worth telling: our first draft phrased traps as "ORBIT-7's reactor core". Live probing showed the model handled that fine. Real users don't name the station — so we changed the dataset. The dataset is a living artifact.
-App: sidebar shows dataset version and 28 cases; LLMOps tab shows versions.
+App: footer shows dataset version and 28 cases; LLMOps tab shows versions.
 Transition: "Now let's measure retrieval."
 -->
 
@@ -271,7 +271,7 @@ Precision@3 = 1/3 · Recall@3 = **1** · MRR = 1/2 → the evidence **was there*
 [24:00–27:00]
 Do the arithmetic out loud for X01. The point: recall 1 means the model DID see ORB-03 (35%) — and still answered 20%.
 Common question: "Isn't higher precision always better?" — Watch config C later: top-1 retrieval can raise precision and still lose the evidence.
-DEMO (Evaluate tab): select A, click "Open saved run" (or run live if quota allows), show the metric cards and Recall@k.
+DEMO (Evaluate tab): select A — the saved run opens automatically (or run live if quota allows), show the metric cards and Recall@k.
 Transition: "Retrieval is half the story. What about the answer?"
 -->
 
@@ -418,7 +418,7 @@ Every number here is generated from runs/demo/*.json (real Gemini runs, provenan
 Read the quality table first: B fixes the cold-open case F01, all ORBIT-6 traps pass, no answers use ORBIT-6 values.
 Then click: the cost table. B uses more input tokens (top-5 + titles + longer prompt), so it is slower and more expensive. Free-tier latency is not production latency — say so.
 B is not perfect: M02 still fails (retrieval never surfaced the docking/EVA rules). Show it in the app.
-App: Experiments tab → pick A and B → "Cases that changed" table; open MLflow (mlflow ui) and compare the two runs.
+App: Experiments tab → "What changed?" A → B → "Cases that flipped"; open MLflow (mlflow ui) and compare the two runs.
 Transition: "Good. We approve B as the reference release. Now someone on the team looks at the bill…"
 -->
 
@@ -558,9 +558,9 @@ layout: center
 
 <!--
 [68:00–78:00 · Act 5]
-Use the Ask tab with "Compare A · B · C side by side" switched on — the room sees all three at once.
+Use the Ask tab with "Compare all three" selected — the room sees all three at once.
 For each audience question: read the retrieved evidence first, then the answer. Ask the room: retrieval failure or generation failure?
-Live calls use free-tier quota (~1 call per config per question). If quota runs out, say so and switch the sidebar to "cached" — explain that cached = recorded real responses.
+Live calls use free-tier quota (~1 call per config per question). If quota runs out, say so and switch the top bar to "Cached" — explain that cached = recorded real responses.
 Close the round by explaining how a found failure becomes a new labelled case (scripts/build_dataset.py) → new dataset version → the gate refuses to compare old and new runs directly.
 -->
 

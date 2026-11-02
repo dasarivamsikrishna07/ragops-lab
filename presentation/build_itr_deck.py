@@ -346,9 +346,8 @@ def content_slide(prs, layout, title):
 
 # ================================================================ slide builders
 def build_coldopen(s):
-    pic = s.shapes.add_picture(str(IMG / "app-ask-A-coldopen.png"), Inches(X0), Inches(1.05), width=Inches(7.55))
-    pic.crop_left, pic.crop_right, pic.crop_top, pic.crop_bottom = 0.2375, 0.05, 0.258, 0.067
-    pic.height = int(pic.width * (1350 * (1 - 0.258 - 0.067)) / (2400 * (1 - 0.2375 - 0.05)))
+    # the screenshot is the A answer card itself (no cropping needed)
+    pic = s.shapes.add_picture(str(IMG / "app-ask-A-coldopen.png"), Inches(X0), Inches(1.15), width=Inches(7.55))
     pic.line.color.rgb = LINE
     big = text(s, 8.25, 1.15, 4.65, 1.3, [[("ORBIT-7 has ", {}), ("no reactor.", {"color": RED})]], size=30, bold=True, color=NAVY)
     expl = text(s, 8.25, 2.55, 4.6, 1.9,
@@ -588,7 +587,7 @@ def build_arch(s):
     g2 += [plus, arrow(s, X0 + 2.56 + 2.2, 4.02, X0 + 2.56 * 2, 4.02), arrow(s, X0 + 2.56 * 2 + 2.2, 4.02, X0 + 2.56 * 3, 4.02),
            arrow(s, X0 + 2.56 * 3 + 2.2, 4.02, X0 + 2.56 * 4, 4.02)]
     stack = text(s, X0, 5.0, W, 1.2, [
-        [("Stack: ", {"bold": True, "color": NAVY}), ("Python 3.12 · Streamlit · google-genai (Gemini free tier) · scikit-learn · rank-bm25 · "
+        [("Stack: ", {"bold": True, "color": NAVY}), ("Python 3.12 · FastAPI + React · google-genai (Gemini free tier) · scikit-learn · rank-bm25 · "
                                                     "MLflow 3 (local SQLite, no Docker) · pytest · GitHub Actions · Slidev", {})],
         [("Models: ", {"bold": True, "color": NAVY}),
          (f"generator {RUNS['B']['models']['generator']['model']} · judge {RUNS['B']['models']['judge']['model']} · "
@@ -1082,7 +1081,6 @@ def main() -> int:
         set_heading_pair(next(s for s in sl.placeholders), head, sub)
         pic = next(s for s in sl.shapes if s.shape_type == 13 and s.name == "Picture 4")
         replace_picture(sl, pic, IMG / img)
-        pic.crop_left, pic.crop_bottom = 0.19, 0.19   # drop the app sidebar, keep the 16:9 frame
         pic.line.color.rgb = DARK
         pic.line.width = Pt(2.5)
         slides[key] = sl

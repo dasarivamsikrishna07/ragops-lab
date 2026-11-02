@@ -34,6 +34,6 @@ try {
   }
   "slides: " + $pres.Slides.Count
   $pres.Close()
-} finally { $app.Quit() }
+} finally { if ($app.Presentations.Count -eq 0) { $app.Quit() } }   # never close a PowerPoint the user has open
 $results | ConvertTo-Json -Depth 4 | Out-File -Encoding utf8 $Report
 $results | ForEach-Object { "{0,2}  anim={1,2}  notes={2,4}  overflow={3}" -f $_.slide, $_.animations, $_.notes_chars, ($_.overflow -join " | ") }

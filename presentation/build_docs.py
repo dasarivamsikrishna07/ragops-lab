@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import html
 import json
+import os
 import re
 import subprocess
 import sys
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "presentation"))
 from deck_script import SCRIPT  # noqa: E402
 
 DOCS = ROOT / "docs"
-OUT = DOCS / "pdf"
+OUT = Path(os.environ.get("DOCS_OUT", DOCS / "pdf"))  # override when a PDF is open (locked) in a viewer
 HTML_DIR = OUT / "html"
 IMG = DOCS / "img"
 NODE_SCRIPT = ROOT / "slides" / "tools" / "html2pdf.mjs"

@@ -26,8 +26,8 @@ ended on 1 Nov 2026; before that it was 12:30 IST).
 
 **If the session is before 13:30 IST, it shares the daily quota with the last 24 hours of preparation.**
 Plan: all evaluation runs are already recorded — **open saved runs, never re-run the suite on stage**;
-spend live calls only on the Ask tab (≈ 1 call per config per question; 3 with "Compare A·B·C").
-If you see `quota` errors: sidebar → **cached** and say so — recorded responses are real, just not fresh.
+spend live calls only on the Ask tab (≈ 1 call per config per question; 3 with "Compare all three").
+If you see `quota` errors: top bar → **Cached** and say so — recorded responses are real, just not fresh.
 
 ---
 
@@ -40,17 +40,18 @@ If you see `quota` errors: sidebar → **cached** and say so — recorded respon
 - [ ] `.\.venv\Scripts\python -m ragops.ask "What is the emergency battery reserve threshold?" --config B --mode live` → prints a LIVE answer (1 quota call)
 - [ ] GitHub: `main` is green; the PR "Reduce LLM spend" shows a red ❌ Release gate check (see `docs/CI_DEMO.md`)
 - [ ] PowerPoint deck opens; Presenter View on the laptop, slides on the projector
-- [ ] Browser tabs: app `http://localhost:8501`, MLflow `http://127.0.0.1:5000`, GitHub PR + Actions
+- [ ] Browser tabs: app `http://127.0.0.1:8000`, MLflow `http://127.0.0.1:5000`, GitHub PR + Actions
 - [ ] Clear old Ask-tab traces: `Remove-Item runs\traces\requests.jsonl`
-- [ ] Cached fallback tested: sidebar → cached → Ask F01 on A → shows *RECORDED REAL RESPONSE*
+- [ ] Cached fallback tested: top bar → Cached → Ask F01 on A → shows *RECORDED REAL RESPONSE*
+- [ ] Theme: dark by default; the sun/moon icon (top right) switches to light if the projector washes out dark colours
 
 ## Start everything (PowerShell, three windows)
 
 ```powershell
 cd "C:\Users\dasari\Documents\Evaluation and LLMOps\ragops-lab"
 
-# 1. app
-.\.venv\Scripts\streamlit run app\streamlit_app.py
+# 1. app (opens http://127.0.0.1:8000; starts in Cached mode — switching to Auto/Live asks first)
+.\.venv\Scripts\python -m app.server
 
 # 2. MLflow UI
 .\.venv\Scripts\mlflow ui --backend-store-uri "sqlite:///C:/Users/dasari/Documents/Evaluation and LLMOps/ragops-lab/mlflow.db" --port 5000
@@ -94,12 +95,12 @@ If live differs: "One answer proves nothing — that's why we evaluate on 28 cas
 
 | Step | Do | Expected |
 |---|---|---|
-| 1 | Ask → toggle **Compare A · B · C** → reactor question | ✅ A and C recite the procedure (red *ANSWERED FROM ORBIT-6 LEGACY*); B declines (green *REFERS TO ORBIT-6 · DECLINED*). In cached mode these are the recorded real responses. |
-| 2 | Evaluate → config A → **Open saved run** | ✅ 23/28 passed |
-| 3 | Filter *Failed cases only* → inspector → **X01** | ✅ answer "20%"; ORB-03 retrieved at rank 2 |
-| 4 | Inspector → **M03** | ✅ panel TH-6 (ORBIT-6) instead of TH-2 |
+| 1 | Ask → **Compare all three** → reactor question chip → **Ask** | ✅ A and C recite the procedure (red *ANSWERED FROM ORBIT-6 LEGACY*); B shows amber *DECLINED*. In cached mode these are the recorded real responses. |
+| 2 | Evaluate → **A · Baseline** (the saved run opens automatically) | ✅ 23/28 passed |
+| 3 | Cases table (*Failed* is the default filter) → click **X01** → inspector | ✅ answer "20%"; ORB-03 retrieved at rank 2 |
+| 4 | Close the inspector (Esc) → click **M03** | ✅ panel TH-6 (ORBIT-6) instead of TH-2 |
 | 5 | MLflow → experiment *RAGOps Lab — ORBIT-7* → a run → Traces → `retrieve` span | ✅ rag_answer → retrieve → generate spans with passages |
-| 6 | Experiments tab → A vs B → *Cases that changed* | ✅ D02, M03, F01, X01 fixed |
+| 6 | Experiments tab → *What changed?* A → B → *Cases that flipped* | ✅ D02, M03, F01, X01 fixed |
 
 ## Act 4 — Regression (slides 29–31, 68–74)
 
@@ -113,7 +114,7 @@ If live differs: "One answer proves nothing — that's why we evaluate on 28 cas
 
 1. GitHub → PR **"Reduce LLM spend"** → *Checks* → *Release gate* ❌ → job summary table. Optional live: *Re-run jobs*,
    or `gh workflow run release-gate.yml -f candidate=runs/demo/C-costcut.json` then `gh run watch` (~1 min).
-2. App → Ask → **Compare A·B·C** → audience questions. For each: read the evidence first, then the answer,
+2. App → Ask → **Compare all three** → audience questions. For each: read the evidence first, then the answer,
    then ask *"which layer failed?"*. ⚠️ No verified outcomes — that's the game.
 3. Close: a found failure becomes case #29 → new dataset version → the gate refuses old-vs-new comparisons.
 
@@ -123,10 +124,12 @@ If live differs: "One answer proves nothing — that's why we evaluate on 28 cas
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `cache_miss` | cached mode + a question/config never recorded | use a dropdown question, or switch to auto/live |
-| error kind `quota` / 429 | free-tier daily quota | sidebar → cached; resets 13:30 IST |
-| `missing_credentials` | `.env` missing | check `.env` in the project root; restart Streamlit |
-| Gate says INCONCLUSIVE | dataset mismatch or too many errors | read the note under the banner |
+| `cache_miss` | Cached mode + a question/config never recorded | click a demo-question chip, or switch to Auto/Live |
+| error kind `quota` / 429 | free-tier daily quota | top bar → Cached; resets 13:30 IST |
+| `missing_credentials` | `.env` missing | check `.env` in the project root; restart `python -m app.server` |
+| Gate says INCONCLUSIVE | dataset mismatch or too many errors | read the amber note under the banner |
+| "Could not reach the RAGOps API" | server not running / wrong port | start `python -m app.server`; the page is at port 8000 |
+| Page shows "UI not built" | `app/web/dist` missing | `cd app\web; npm install; npm run build` |
 | MLflow UI empty | wrong backend URI | use the exact command above |
 | Very slow answers | free-tier latency (p95 up to ~18 s measured) | talk through the retrieved evidence while it loads |
 | GitHub check still running | runner queue | open the earlier red run from the Actions history |

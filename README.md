@@ -24,7 +24,7 @@ The session follows five acts, each backed by real, recorded Gemini runs:
 | `prompts/prompt_v{1,2,3}.txt` | Versioned prompts |
 | `configs/models.yaml`, `pricing.yaml`, `gate.yaml` | Models, list prices, release-gate rules |
 | `ragops/` | The package: chunking, retrieval, Gemini client + cache, metrics, judge, evaluation, gate, tracking |
-| `app/streamlit_app.py` | Workshop app: Ask · Evaluate · Experiments · Release Gate · LLMOps |
+| `app/server.py`, `app/web/` | Workshop web app (FastAPI + React): Ask · Evaluate · Experiments · Release Gate · LLMOps; dark/light themes |
 | `runs/` | Run files (source of truth), `reference.json`, `demo/`, recorded real responses in `cache/` |
 | `.github/workflows/release-gate.yml` | CI: unit tests + release gate (no API key needed) |
 | `slides/` | Slidev deck (16 slides, presenter notes); numbers come from `slides/data/results.json` |
@@ -49,7 +49,7 @@ flowchart LR
   GATE -->|exit 0/1/2| CI[GitHub Actions]
 ```
 
-**Technology choices.** Python 3.12 · Streamlit · `google-genai` (Gemini) · scikit-learn TF-IDF · `rank-bm25` ·
+**Technology choices.** Python 3.12 · FastAPI + React (Vite, Tailwind) · `google-genai` (Gemini) · scikit-learn TF-IDF · `rank-bm25` ·
 MLflow 3 (local SQLite, no Docker) · pytest · Slidev + Mermaid. Core metrics are implemented directly
 (transparent, no fragile evaluation-framework dependency); DeepEval/Ragas/Promptfoo are discussed as alternatives.
 
@@ -69,7 +69,7 @@ and replay **recorded real responses** (`cached` mode). Nothing is fabricated.
 
 ```powershell
 # app
-.\.venv\Scripts\streamlit run app\streamlit_app.py
+.\.venv\Scripts\python -m app.server                    # opens http://127.0.0.1:8000
 
 # ask one question (A / B / C)
 .\.venv\Scripts\python -m ragops.ask "How do I eject the reactor core in an emergency?" --config A

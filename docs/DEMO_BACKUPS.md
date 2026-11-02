@@ -22,11 +22,11 @@ say so, show the recorded run, and use it as the point of the session — *one a
 
 ## If the API fails on stage (network, quota, 5xx)
 
-1. In the app sidebar switch **Inference mode → cached**.
+1. In the app's top bar switch the mode to **Cached** (the default when the app starts).
    Recorded **real** responses replay for every dataset question on configs A, B and C. The app labels them `RECORDED REAL RESPONSE · <timestamp>` — say the label out loud.
-2. Use the **Demo questions** dropdown (they are dataset questions verbatim, so they replay). Free-typed
+2. Use the **demo-question chips** under the question box (they are dataset questions verbatim, so they replay). Free-typed
    audience questions will show `cache_miss` in cached mode — explain that nothing is invented.
-3. Evaluate tab → **Open saved run** instead of running the suite.
+3. Evaluate tab → pick the configuration; its saved run opens automatically — don't run the suite.
 4. Release Gate tab works fully offline (it only reads run files).
 5. Slides never need the API.
 
@@ -54,7 +54,7 @@ the Ask tab. A paid key removes this constraint (a full A+B+C evaluation costs a
 ## Five-minute fallback demo (if time is cut)
 
 1. ITR slide 3 (recorded cold open) — 1 min
-2. App → Evaluate → open saved A run → filter failed → inspect X01 — 1.5 min
+2. App → Evaluate → A · Baseline → failed cases → click X01 — 1.5 min
 3. Experiments tab → A vs B table — 1 min
 4. Release Gate tab → candidate C → **Run release gate** → FAIL — 1 min
 5. One sentence: "evaluate before release, trace to debug, monitor after release" — 0.5 min

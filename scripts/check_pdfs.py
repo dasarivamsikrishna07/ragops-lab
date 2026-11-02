@@ -8,13 +8,14 @@ for visual review. Exit code 1 if any problem is found.
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
 import pypdfium2 as pdfium
 
 ROOT = Path(__file__).resolve().parent.parent
-PDFS = sorted((ROOT / "docs" / "pdf").glob("*.pdf")) + [ROOT / "slides" / "RAGOps_Lab.pdf"]
+PDFS = sorted(Path(os.environ.get("DOCS_OUT", ROOT / "docs" / "pdf")).glob("*.pdf")) + [ROOT / "slides" / "RAGOps_Lab.pdf"]
 ERROR_MARKERS = ["An error occurred", "Check the terminal", "Error:", "Traceback", "undefined", "NaN", "pending"]
 
 

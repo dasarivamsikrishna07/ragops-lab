@@ -33,14 +33,14 @@ INCONCLUSIVE: datasets differ · > 25% calls failed · missing metrics. Exit cod
 ## Commands
 ```powershell
 .\.venv\Scripts\python -m ragops.quota                                     # free-tier calls left today
-.\.venv\Scripts\streamlit run app\streamlit_app.py
+.\.venv\Scripts\python -m app.server                      # app -> http://127.0.0.1:8000
 .\.venv\Scripts\mlflow ui --backend-store-uri "sqlite:///C:/Users/dasari/Documents/Evaluation and LLMOps/ragops-lab/mlflow.db" --port 5000
 .\.venv\Scripts\python -m ragops.gate --candidate runs\demo\C-costcut.json        # FAIL, exit 1
 gh workflow run release-gate.yml -f candidate=runs/demo/C-costcut.json; gh run watch
 ```
 
 ## If something breaks
-- `quota` / 429 → sidebar **cached** (recorded real responses). Resets 13:30 IST.
-- `cache_miss` → use a dropdown demo question.
-- Never re-run the full suite on stage — **Open saved run**.
+- `quota` / 429 → top bar **Cached** (recorded real responses). Resets 13:30 IST.
+- `cache_miss` → click one of the demo-question chips.
+- Never re-run the full suite on stage — Evaluate opens the saved run automatically.
 - Slow answer → talk through the retrieved evidence while it loads.

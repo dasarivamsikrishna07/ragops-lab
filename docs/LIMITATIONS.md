@@ -26,7 +26,7 @@ RAGOps Lab is a teaching project. Passing its gate does not make anything produc
 - **Latency** measured on the free tier (p50 ≈ 5–8 s per answer, p95 up to ~17 s) is not representative of paid-tier or production latency.
 - **Cost** is estimated from provider-reported tokens × list prices in `configs/pricing.yaml` (checked 2026-10-27). Embedding cost is not priced (embeddings are computed once and cached). Free-tier calls are not actually billed.
 - **Tracing** stores questions, retrieved text and answers. With real data this would need retention limits and PII redaction.
-- **No authentication, rate limiting, or deployment.** The Streamlit app is a local demo.
+- **No authentication, rate limiting, or deployment.** The web app (FastAPI + React) is a local demo bound to 127.0.0.1.
 
 ## Release gate
 - Thresholds (90% abstention, 5 pp drops, 5% errors) are illustrative and sized for 28 cases.
