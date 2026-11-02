@@ -207,6 +207,8 @@ def load_run(path: Path | str) -> dict[str, Any]:
 def list_runs() -> list[dict[str, Any]]:
     out = []
     for p in sorted(RUNS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if p.name == REFERENCE_PATH.name:  # a copy of an approved run, not a separate run
+            continue
         try:
             r = load_run(p)
         except (json.JSONDecodeError, OSError):

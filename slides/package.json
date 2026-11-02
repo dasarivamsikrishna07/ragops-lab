@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "slidev slides.md --open",
     "build": "slidev build slides.md",
-    "export": "slidev export slides.md --output RAGOps_Lab.pdf --timeout 120000",
+    "export": "slidev export slides.md --output RAGOps_Lab.pdf --timeout 120000 --wait 3000 --wait-until networkidle",
     "export-notes": "slidev export-notes slides.md --output RAGOps_Lab_notes.pdf"
   },
   "dependencies": {

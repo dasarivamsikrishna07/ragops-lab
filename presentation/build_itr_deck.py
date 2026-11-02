@@ -1088,6 +1088,7 @@ def main() -> int:
         slides[key] = sl
     # content
     for key, (title, fn) in BUILDERS.items():
+        assert BY_KEY[key]["title"] == title, f"title drift on {key}: deck={title!r} script={BY_KEY[key]['title']!r}"
         sl = content_slide(prs, layout, title)
         fn(sl)
         slides[key] = sl

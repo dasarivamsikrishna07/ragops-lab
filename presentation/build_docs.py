@@ -38,18 +38,21 @@ CSS = """
 @page { size: A4; }
 * { box-sizing: border-box; }
 body { font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif; color: #262633; font-size: 10.5pt; line-height: 1.5; margin: 0; }
-.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always;
+.cover { height: 240mm; break-inside: avoid; display: flex; flex-direction: column; justify-content: center; page-break-after: always;
   border-left: 10px solid #2A2A86; padding-left: 14mm; position: relative; }
 .cover:after { content: ''; position: absolute; left: -10px; bottom: 0; width: 10px; height: 35%; background: #F46F21; }
 .cover img { width: 46mm; margin-bottom: 18mm; }
-.cover h1 { font-size: 30pt; color: #2A2A86; margin: 0 0 4mm; line-height: 1.1; }
+.cover h1 { font-size: 30pt; color: #2A2A86; margin: 0 0 4mm; line-height: 1.1;
+  page-break-before: avoid; break-before: avoid; border-bottom: none; padding-bottom: 0; }
 .cover .sub { font-size: 14pt; color: #F46F21; font-weight: 600; margin-bottom: 10mm; }
 .cover .meta { color: #6b6b80; font-size: 10pt; }
 .cover .disc { margin-top: 14mm; background: #fff4e5; border: 1px solid #FBAE40; color: #8a5a00; padding: 3mm 4mm;
   border-radius: 4px; font-size: 9pt; max-width: 150mm; }
 h1 { color: #2A2A86; font-size: 19pt; border-bottom: 3px solid #F46F21; padding-bottom: 2mm; margin-top: 0; page-break-before: always; }
 h1.first { page-break-before: avoid; }
-h2 { color: #2A2A86; font-size: 13.5pt; margin-top: 7mm; }
+h2 { color: #2A2A86; font-size: 13.5pt; margin-top: 7mm; break-after: avoid; page-break-after: avoid; }
+h3 { break-after: avoid; page-break-after: avoid; }
+pre { break-inside: avoid; page-break-inside: avoid; }
 h3 { color: #7030A0; font-size: 11.5pt; margin-top: 5mm; }
 a { color: #2A2A86; }
 code { font-family: Consolas, monospace; background: #f1f1f8; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
@@ -59,6 +62,7 @@ table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 9pt; p
 th { background: #2A2A86; color: white; text-align: left; padding: 1.6mm 2mm; }
 td { border-bottom: 1px solid #e0e0ea; padding: 1.4mm 2mm; vertical-align: top; }
 tr:nth-child(even) td { background: #f6f6fb; }
+table.compact td { padding: 0.7mm 2mm; font-size: 8.6pt; }
 blockquote { margin: 3mm 0; padding: 2mm 4mm; background: #fff4e5; border-left: 4px solid #FBAE40; color: #6b4a00; }
 img.shot { width: 100%; border: 1px solid #d9d9e8; border-radius: 4px; margin: 2mm 0; }
 .slide { border: 1px solid #e0e0ea; border-left: 5px solid #2A2A86; border-radius: 4px; padding: 3mm 4mm; margin: 3mm 0;
@@ -161,7 +165,7 @@ same script as section 2 of this handbook. A Slidev deck in <code>slides/</code>
 “mixed” = generator responses replayed from the recorded live run, judge called live.</p>
 <img class="shot" src="{img_uri('app-ask-compare-ABC.png')}">
 <p><i>The same question through A, B and C (recorded real responses): A and C recite the ORBIT-6 procedure, B declines.</i></p>
-<h1>1 · Session timeline (ITR deck)</h1><table><tr><th>Slide</th><th>Minutes</th><th>Title</th></tr>{timeline}</table>
+<h1>1 · Session timeline (ITR deck)</h1><table class="compact"><tr><th>Slide</th><th>Minutes</th><th>Title</th></tr>{timeline}</table>
 <h1>2 · Slide-by-slide script</h1>{''.join(slides)}
 """
     rest = (md(read("RUNBOOK.md").replace("# Presenter runbook", "# 3 · Presenter runbook", 1))
