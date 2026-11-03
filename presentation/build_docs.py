@@ -227,7 +227,16 @@ def study_guide() -> str:
             + render_study_guide())
 
 
+def quick_guide() -> str:
+    from study_guide_data import render_quick_guide  # noqa: E402
+
+    return (cover("Quick Guide", "Evaluation & LLMOps — just what you need for today, in pictures",
+                  "For the presenter · RAGOps Lab (Nimbus HR) · 3 November 2026 · the short version")
+            + render_quick_guide())
+
+
 DOCS_TO_BUILD = {
+    "00_Quick_Guide": ("Quick Guide", quick_guide),
     "00_Study_Guide": ("Study Guide", study_guide),
     "01_Presenter_Handbook": ("Presenter Handbook", handbook),
     "02_Concepts_and_Metrics_Guide": ("Concepts & Metrics Guide", lambda: cover(
@@ -256,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
         if only and name not in only:
             continue
         h = HTML_DIR / f"{name}.html"
-        css = CSS + (STUDY_CSS if name == "00_Study_Guide" else "")
+        css = CSS + (STUDY_CSS if name in ("00_Study_Guide", "00_Quick_Guide") else "")
         h.write_text(page(title, fn(), css), encoding="utf-8")
         pdf = OUT / f"{name}.pdf"
         subprocess.run(["node", str(NODE_SCRIPT), str(h), str(pdf), f"Evaluation & LLMOps — {title}"],

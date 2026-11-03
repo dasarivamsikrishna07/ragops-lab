@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOC_DIR = Path(os.environ.get("DOCS_OUT", ROOT / "docs" / "pdf"))
 # Deliverables that must exist (the study guide's "results pending" box also trips the 'pending' marker below,
 # so a guide built before runs/retrieval/benchmark.json or the D run existed is reported as a problem).
-EXPECTED = ["00_Study_Guide.pdf", "01_Presenter_Handbook.pdf", "02_Concepts_and_Metrics_Guide.pdf", "03_QA_Bank.pdf",
+EXPECTED = ["00_Quick_Guide.pdf", "00_Study_Guide.pdf", "01_Presenter_Handbook.pdf", "02_Concepts_and_Metrics_Guide.pdf", "03_QA_Bank.pdf",
             "04_Cheat_Sheet.pdf", "05_Project_Guide.pdf"]
 PDFS = sorted(DOC_DIR.glob("*.pdf")) + [ROOT / "slides" / "RAGOps_Lab.pdf"]
 # CHECK_ONLY=00_Study_Guide.pdf (comma-separated) restricts the check to some files, e.g. when DOCS_OUT is a temp build dir

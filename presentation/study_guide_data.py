@@ -476,13 +476,14 @@ DATA = {
 }
 
 
-def render_study_guide() -> str:
-    md_text = (ROOT / "docs" / "STUDY_GUIDE.md").read_text(encoding="utf-8")
+def render_study_guide(name: str = "STUDY_GUIDE.md", breaks: tuple[str, ...] = ("9 · Research corner", "13 · Glossary", "Appendix A"),
+                       strip_fig_numbers: bool = False) -> str:
+    md_text = (ROOT / "docs" / name).read_text(encoding="utf-8")
     md_body = re.sub(r"\n(\*\*Q\d)", r"\n\n\1", md_text)  # each "Check yourself" question on its own line
     out = markdown.markdown(md_body, extensions=["tables", "fenced_code", "sane_lists", "md_in_html"])
     out = out.replace("<h1>", '<h1 class="first">', 1)
     # chapters flow on (saves half-empty pages); force a new page only before these
-    for start in ("9 · Research corner", "13 · Glossary", "Appendix A"):
+    for start in breaks:
         out = out.replace(f"<h1>{start}", f'<h1 class="brk">{start}', 1)
 
     def sub(m):
@@ -497,4 +498,10 @@ def render_study_guide() -> str:
     left = re.findall(r"\[\[(?:FIG|DATA):\w+\]\]", out)
     if left:
         raise ValueError(f"Unresolved placeholders: {left}")
+    if strip_fig_numbers:  # the quick guide reuses the big guide's figures; drop their "Figure 9.6 — " numbering
+        out = re.sub(r"(?<=<figcaption>)Figure [0-9]+[.][0-9]+ [—-] ", "", out)
     return out
+
+
+def render_quick_guide() -> str:
+    return render_study_guide("QUICK_GUIDE.md", breaks=(), strip_fig_numbers=True)

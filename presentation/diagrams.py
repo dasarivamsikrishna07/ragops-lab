@@ -632,7 +632,7 @@ def fig_faithful_correct() -> str:
 # ====================================================================== chapter 8 — experiment
 def fig_configs() -> str:
     f = Fig(1000, 330)
-    f.text(500, 22, "Three configurations, one dataset (D is the STAIR-inspired variant of B, Chapter 9)", 15, NAVY, bold=True)
+    f.text(500, 22, "Three configurations, one dataset (D = B + STAIR-inspired ToC route)", 15, NAVY, bold=True)
     hdr = ["", "Retrieval", "Chunks", "top-k", "Prompt", "Context"]
     xs = [20, 150, 400, 530, 620, 850]
     ws = [120, 240, 120, 80, 220, 130]
@@ -919,7 +919,28 @@ def fig_tools() -> str:
     return f.figure("Figure 12.1 — Many tools cover several boxes (e.g. Langfuse and LangSmith also run evaluations; MLflow also traces).")
 
 
+def fig_session_map() -> str:
+    f = Fig(1000, 310)
+    f.text(500, 22, "The session in one picture: a wrong answer → measure → fix → gate → CI", 17, NAVY, bold=True)
+    steps = [("1 · Cold open", "Bot A explains\nthe 2025 LE-9\nencashment form", "bad"),
+             ("2 · Measure", "28 labelled\ncases, scored\nthe same way", "lpurple"),
+             ("3 · Find why", "retrieval or\ngeneration?\nread failures", "lnavy"),
+             ("4 · Fix = B", "hybrid search\n+ titles + rules\n→ 28 / 28", "good"),
+             ("5 · Gate", "cheap C looks\nOK on average;\ngate says FAIL", "lorange"),
+             ("6 · CI", "every PR re-runs\nthe gate;\nPR #1 turns red", "lnavy")]
+    boxes = []
+    for i, (t, lab, kind) in enumerate(steps):
+        boxes.append(f.box(12 + i * 165, 50, 145, 130, lab, kind, 14, title=t, title_fs=15))
+    for a, b in zip(boxes, boxes[1:]):
+        f.harrow(a, b)
+    r = f.box(260, 225, 480, 72, "D = B + a Table-of-Contents router (IBM STAIR idea)\nbetter ranking; gate FAIL because of one scorer mistake (M03)",
+              "lpurple", 14, title="Research corner · STAIR", title_fs=15, dash=True)
+    f.arrow([(boxes[3]["cx"], boxes[3]["b"]), (boxes[3]["cx"], r["t"] - 2)], color=PURPLE, dash=True)
+    return f.figure("The 90-minute story. Everything after the cold open turns \"it looks fine\" into a measured, repeatable decision.")
+
+
 FIGS = {
+    "session_map": fig_session_map,
     "prompt_anatomy": fig_prompt_anatomy, "tokens": fig_tokens, "temperature": fig_temperature, "context_window": fig_context_window,
     "rag_architecture": fig_rag_architecture, "chunking": fig_chunking, "vectors": fig_vectors,
     "lexical_semantic": fig_lexical_semantic, "bm25_saturation": fig_bm25_saturation, "rrf": fig_rrf,
