@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { Ban, ChevronDown, CircleCheck, Clock, Coins, Database, Radio, Rocket, Search, ShieldAlert, Sparkles, TriangleAlert, Type } from "lucide-react";
 import { useState } from "react";
-import { api, CONFIG_KEYS, type AskRecord, type ConfigKey } from "../api";
+import { api, availableKeys, type AskRecord, type ConfigKey } from "../api";
+import { TocRoutePanel } from "../components/TocRoute";
 import { Badge, Button, Card, ErrorNote, SectionChip, SeriesDot } from "../components/ui";
 import { cx, ms, shortDate, usd, verdictOf, type Verdict } from "../lib";
 import { useStore } from "../store";
@@ -45,6 +46,13 @@ function EvidenceList({ rec }: { rec: AskRecord }) {
               <SectionChip id={r.section_id} onClick={() => openManual(r.section_id)} />
               <span className="text-[0.85rem] text-ink-2 truncate flex-1" title={r.section_title}>{r.section_title}</span>
               {legacy && <Badge tone="fail">2025</Badge>}
+              {r.components?.toc_rank != null && (
+                <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[0.68rem] text-muted shrink-0" title="Rank of this chunk in each list fused by RRF: BM25 · embeddings · ToC route">
+                  <span className="rounded bg-surface-3 px-1">BM25 {r.components.bm25_rank ?? "—"}</span>
+                  <span className="rounded bg-surface-3 px-1">Emb {r.components.embedding_rank ?? "—"}</span>
+                  <span className="rounded bg-surface-3 px-1 text-ink-2">ToC {r.components.toc_rank}</span>
+                </span>
+              )}
               <div className="w-16 h-1.5 rounded-full bg-surface-3 overflow-hidden shrink-0" title={`score ${r.score.toFixed(3)}`}>
                 <motion.div
                   className="h-full rounded-full"
@@ -69,7 +77,11 @@ function EvidenceList({ rec }: { rec: AskRecord }) {
                   {r.components && (r.components.bm25_rank != null || r.components.embedding_rank != null) && (
                     <p className="text-[0.75rem] text-muted mt-1 font-mono">
                       score {r.score.toFixed(3)} · BM25 rank {r.components.bm25_rank ?? "—"} · embedding rank {r.components.embedding_rank ?? "—"}
+                      {r.components.toc_rank != null && <> · ToC rank {r.components.toc_rank}</>}
                     </p>
+                  )}
+                  {r.components?.toc_path && (
+                    <p className="text-[0.75rem] text-muted mt-0.5">ToC path: {r.components.toc_path}</p>
                   )}
                 </motion.div>
               )}
@@ -87,6 +99,7 @@ function AnswerCard({ k, rec, index, compact }: { k: ConfigKey; rec: AskRecord; 
   const vd = VERDICT[v];
   const cfg = meta?.configs[k];
   const usesLegacy = rec.retrieved.some((r) => r.section_id.startsWith("APX"));
+  const usesToc = rec.retrieval.strategy === "toc" || rec.retrieval.strategy === "hybrid_toc";
   return (
     <motion.div
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -154,9 +167,14 @@ function AnswerCard({ k, rec, index, compact }: { k: ConfigKey; rec: AskRecord; 
           </div>
         )}
 
+        {usesToc && <TocRoutePanel question={rec.question} />}
+
         <div>
-          <div className="flex items-center gap-2 mb-2">
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
             <span className="text-[0.8rem] font-semibold uppercase tracking-wider text-muted">Retrieved evidence · {rec.retrieved.length} chunk{rec.retrieved.length === 1 ? "" : "s"}</span>
+            {usesToc && rec.retrieved.some((r) => r.components?.toc_rank != null) && (
+              <span className="text-[0.74rem] text-muted">RRF of BM25 + embeddings + ToC ranks</span>
+            )}
             {usesLegacy && <span className="text-[0.78rem] text-fail font-medium flex items-center gap-1"><TriangleAlert size={13} /> includes superseded 2025 text</span>}
           </div>
           <EvidenceList rec={rec} />
@@ -176,9 +194,12 @@ function AnswerCard({ k, rec, index, compact }: { k: ConfigKey; rec: AskRecord; 
   );
 }
 
+const gridCls = (n: number) =>
+  n === 3 ? "lg:grid-cols-3" : n === 2 || n === 4 ? "lg:grid-cols-2" : "grid-cols-1 max-w-[1100px]";
+
 function LoadingCards({ keys }: { keys: ConfigKey[] }) {
   return (
-    <div className={cx("grid gap-5", keys.length === 3 ? "lg:grid-cols-3" : keys.length === 2 ? "lg:grid-cols-2" : "grid-cols-1")}>
+    <div className={cx("grid gap-5", gridCls(keys.length))}>
       {keys.map((k) => (
         <Card key={k} className="p-5 space-y-4">
           <div className="flex items-center gap-2 text-ink-2 font-semibold"><SeriesDot k={k} /> Configuration {k}</div>
@@ -198,6 +219,7 @@ function LoadingCards({ keys }: { keys: ConfigKey[] }) {
 
 export default function AskPage() {
   const { meta, mode, refreshQuota } = useStore();
+  const KEYS = availableKeys(meta);
   const [question, setQuestion] = useState("");
   const [selected, setSelected] = useState<ConfigKey[]>(["A"]);
   const [loading, setLoading] = useState(false);
@@ -205,7 +227,7 @@ export default function AskPage() {
   const [result, setResult] = useState<{ question: string; records: Partial<Record<ConfigKey, AskRecord>> } | null>(null);
 
   const toggle = (k: ConfigKey) =>
-    setSelected((s) => (s.includes(k) ? (s.length > 1 ? s.filter((x) => x !== k) : s) : CONFIG_KEYS.filter((x) => s.includes(x) || x === k)));
+    setSelected((s) => (s.includes(k) ? (s.length > 1 ? s.filter((x) => x !== k) : s) : KEYS.filter((x) => s.includes(x) || x === k)));
 
   const ask = async (q = question) => {
     if (!q.trim()) return;
@@ -222,7 +244,7 @@ export default function AskPage() {
     }
   };
 
-  const keys = result ? (CONFIG_KEYS.filter((k) => result.records[k]) as ConfigKey[]) : [];
+  const keys = result ? (KEYS.filter((k) => result.records[k]) as ConfigKey[]) : [];
 
   return (
     <div className="space-y-6">
@@ -274,7 +296,7 @@ export default function AskPage() {
           <div className="lg:w-[380px]">
             <div className="text-[0.78rem] font-semibold uppercase tracking-wider text-muted mb-2">Configurations · pick one or compare</div>
             <div className="space-y-2">
-              {CONFIG_KEYS.map((k) => {
+              {KEYS.map((k) => {
                 const cfg = meta?.configs[k];
                 const on = selected.includes(k);
                 return (
@@ -302,7 +324,7 @@ export default function AskPage() {
               })}
             </div>
             <div className="flex gap-2 mt-2">
-              <button className="text-[0.82rem] text-accent hover:underline cursor-pointer" onClick={() => setSelected([...CONFIG_KEYS])}>Compare all three</button>
+              <button className="text-[0.82rem] text-accent hover:underline cursor-pointer" onClick={() => setSelected([...KEYS])}>Compare all ({KEYS.join("·")})</button>
               <span className="text-muted">·</span>
               <span className="text-[0.82rem] text-muted">Mode: <b className="text-ink-2">{mode}</b></span>
             </div>
@@ -319,7 +341,7 @@ export default function AskPage() {
           <div className="text-[0.85rem] text-muted mb-3">
             Question: <span className="text-ink font-medium">“{result.question}”</span>
           </div>
-          <div className={cx("grid gap-5 items-stretch", keys.length === 3 ? "lg:grid-cols-3" : keys.length === 2 ? "lg:grid-cols-2" : "grid-cols-1 max-w-[1100px]")}>
+          <div className={cx("grid gap-5 items-stretch", gridCls(keys.length))}>
             {keys.map((k, i) => (
               <AnswerCard key={`${result.question}-${k}`} k={k} rec={result.records[k]!} index={i} compact={keys.length > 1} />
             ))}

@@ -1,0 +1,118 @@
+# Table of Contents (ToC) of the Nimbus Employee Handbook 2026 — used by the STAIR-inspired retriever.
+#
+# STAIR (IBM, arXiv 2609.03874) retrieves by predicting the most relevant LEAF section of a document's
+# ToC. In the paper, a fine-tuned Mistral model learns that mapping from synthetic questions that
+# Mixtral-8x7B generated for every paragraph.
+#
+# Our zero-shot, STAIR-INSPIRED version has no fine-tuning. Instead, each leaf carries a few
+# HAND-WRITTEN synthetic questions (standing in for the paper's generated ones), and the router
+# matches the user question against "chapter path + leaf title + synthetic questions".
+#
+# Rules:
+# - Leaf IDs are the handbook's stable section IDs, so the router can only ever return a real section
+#   (our analogue of the paper's constrained decoding over valid leaf nodes).
+# - A chapter marked `superseded: true` is history. The router ranks its leaves below every current
+#   leaf (a structure prior; this is OUR addition, it is not part of the STAIR paper).
+# - Synthetic questions must NOT copy evaluation questions (tests/test_toc.py checks this): training
+#   on the test set would make the benchmark meaningless (data leakage).
+# - This file is not part of the dataset version hash; runs that use it record its own hash (toc_hash).
+title: Nimbus Technologies — Employee Handbook 2026
+chapters:
+  - id: CH-1
+    title: Time and Leave
+    leaves:
+      - id: HR-01
+        synthetic_questions:
+          - What time does the working day start and end?
+          - Is overtime paid, or do I get time off instead?
+          - What happens if I forget to check in on PeopleHub?
+          - Can I start work later in the morning?
+      - id: HR-02
+        synthetic_questions:
+          - How much annual leave is credited each month?
+          - How far in advance must I apply for planned leave?
+          - Can unused annual leave roll over into next year?
+          - When do I need a doctor's note for sick days?
+      - id: HR-03
+        synthetic_questions:
+          - How many public holidays does the company observe?
+          - When is the holiday list published?
+          - Can I use a floating holiday for a personal occasion?
+  - id: CH-2
+    title: Ways of Working
+    leaves:
+      - id: HR-04
+        synthetic_questions:
+          - Which day must everyone come to the office?
+          - How do I request remote work days for next week?
+          - Is there an allowance for home broadband?
+  - id: CH-3
+    title: Travel and Expenses
+    leaves:
+      - id: HR-05
+        synthetic_questions:
+          - Which class are flights booked in for work trips?
+          - What is the hotel limit per night when travelling?
+          - When do I need original receipts for a claim?
+          - What is the deadline for filing travel costs?
+  - id: CH-4
+    title: IT and Security
+    leaves:
+      - id: HR-06
+        synthetic_questions:
+          - Is multi-factor authentication required for the VPN?
+          - Can I install my own software on the work laptop?
+          - What should I do if my laptop is stolen?
+          - What must I hand back when I leave the company?
+  - id: CH-5
+    title: Career
+    leaves:
+      - id: HR-07
+        synthetic_questions:
+          - When is my confirmation review?
+          - How much notice must I give before leaving the company?
+          - Can my notice period be shortened?
+      - id: HR-08
+        synthetic_questions:
+          - When are annual appraisals held?
+          - By when must yearly goals be set?
+          - Do I need approval before enrolling in a paid course?
+  - id: CH-6
+    title: Benefits
+    leaves:
+      - id: HR-09
+        synthetic_questions:
+          - Who is covered by the medical insurance policy?
+          - Can I add my parents to the health cover?
+          - How long do I have to submit a hospital reimbursement claim?
+  - id: CH-7
+    title: Policy Changes and General Rules
+    leaves:
+      - id: HR-10
+        synthetic_questions:
+          - What changed in the handbook in 2026?
+          - Can leave still be paid out in cash?
+          - Does the company provide transport to the office?
+          - What rules are different for interns?
+  - id: CH-A
+    title: Appendix — Superseded 2025 Policies
+    superseded: true
+    leaves:
+      - id: APX-0
+        synthetic_questions:
+          - What did the old 2025 handbook say?
+      - id: APX-1
+        synthetic_questions:
+          - What was the 2025 annual leave entitlement?
+      - id: APX-2
+        synthetic_questions:
+          - What was the 2025 work-from-home rule?
+      - id: APX-3
+        synthetic_questions:
+          - What was the 2025 notice period?
+      - id: APX-4
+        synthetic_questions:
+          - What was the 2025 expense claim deadline?
+      - id: APX-5
+        synthetic_questions:
+          - How did leave encashment work under the 2025 policy?

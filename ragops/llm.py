@@ -12,6 +12,7 @@ import json
 import os
 import random
 import re
+import threading
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -95,6 +96,26 @@ class Embedder(Protocol):
 
 
 # --------------------------------------------------------------------------- Gemini
+_PACE_LOCK = threading.Lock()
+_LAST_CALL = [0.0]
+
+
+def _pace() -> None:
+    """Optional client-side pacing for free-tier per-minute limits.
+    RAGOPS_MIN_CALL_INTERVAL=4.5 keeps generation under ~13 requests/minute. Off (0) by default."""
+    try:
+        gap = float(os.environ.get("RAGOPS_MIN_CALL_INTERVAL", "0") or 0)
+    except ValueError:
+        gap = 0.0
+    if gap <= 0:
+        return
+    with _PACE_LOCK:
+        wait = _LAST_CALL[0] + gap - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_CALL[0] = time.monotonic()
+
+
 class GeminiClient:
     """Thin wrapper over google-genai with retries and error classification."""
 
@@ -122,7 +143,11 @@ class GeminiClient:
             code = getattr(exc, "code", None)
             low = msg.lower()
             if code == 429:
-                kind = "quota" if ("quota" in low and "exhaust" in low) or "per day" in low else "rate_limit"
+                # Per-minute limits recover in seconds (retry); per-day quota does not (fail fast).
+                if "per minute" in low or "perminute" in low:
+                    kind = "rate_limit"
+                else:
+                    kind = "quota" if ("quota" in low and "exhaust" in low) or "per day" in low else "rate_limit"
                 return LLMError(kind, msg)
             if code in (401, 403):
                 return LLMError("missing_credentials", f"Authentication failed ({code}). Check GEMINI_API_KEY.")
@@ -175,6 +200,7 @@ class GeminiClient:
             cfg["response_json_schema"] = json_schema
 
         def call():
+            _pace()
             t0 = time.perf_counter()
             resp = self.client.models.generate_content(
                 model=settings.model, contents=user, config=types.GenerateContentConfig(**cfg))

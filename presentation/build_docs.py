@@ -81,6 +81,44 @@ img.shot { width: 100%; border: 1px solid #d9d9e8; border-radius: 4px; margin: 2
 """
 
 
+STUDY_CSS = """
+body { font-size: 10.3pt; }
+h2 { margin-top: 5mm; }
+h3 { margin-top: 4mm; margin-bottom: 1.5mm; }
+h1 { page-break-before: auto; break-before: auto; margin-top: 11mm; break-after: avoid; page-break-after: avoid; }
+h1.first { margin-top: 0; }
+h1.brk { page-break-before: always; break-before: page; margin-top: 0; }
+.one { break-before: avoid; page-break-before: avoid; }
+p { margin: 1.6mm 0; }
+.one { background: #ECECF8; border-left: 5px solid #2A2A86; border-radius: 4px; padding: 2.5mm 4mm; margin: 2mm 0 3mm;
+  font-size: 11pt; break-inside: avoid; }
+.one p { margin: 0; }
+figure.fig { margin: 3mm 0 4mm; break-inside: avoid; page-break-inside: avoid; text-align: center; }
+figure.fig svg { display: block; width: 100%; height: auto; }
+figure.fig.narrow svg { width: 82%; margin: 0 auto; }
+figcaption { font-size: 8.4pt; color: #55556a; text-align: left; margin-top: 1.5mm; line-height: 1.35; }
+.pending { border: 2px dashed #C98A00; background: #FFF6E0; color: #6b4a00; padding: 3mm 4mm; border-radius: 4px; margin: 3mm 0;
+  break-inside: avoid; }
+.pending b { color: #8a5a00; }
+.datanote { font-size: 8.4pt; color: #55556a; margin-top: -1mm; }
+.interp { background: #F5EDFB; border-left: 5px solid #7030A0; padding: 2.5mm 4mm; border-radius: 4px; margin: 3mm 0; break-inside: avoid; }
+.interp p { margin: 1mm 0; }
+.cheat { break-before: page; page-break-before: always; font-size: 9.2pt; line-height: 1.38; }
+.cheat h2 { margin-top: 0; }
+.cheat table { font-size: 8.4pt; }
+.cheat p { margin: 1.3mm 0; }
+table { break-inside: auto; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+td.num, th.num { text-align: right; }
+td.best { font-weight: 700; color: #2A2A86; background: #FFF1E7 !important; }
+.contents ul { columns: 2; column-gap: 8mm; padding-left: 0; list-style: none; margin: 1mm 0; }
+th code { background: rgba(255,255,255,.18); color: #fff; }
+h1.nobreak { page-break-before: avoid; break-before: avoid; margin-top: 8mm; }
+.contents li { margin: 0.8mm 0; break-inside: avoid; }
+td code { font-size: 8.3pt; }
+"""
+
+
 def logo_data_uri() -> str:
     return "data:image/png;base64," + base64.b64encode((IMG / "itr_logo.png").read_bytes()).decode()
 
@@ -108,9 +146,9 @@ def cover(title: str, sub: str, meta: str) -> str:
             'This is not real HR, legal or payroll guidance.</div></div>')
 
 
-def page(title: str, body: str) -> str:
+def page(title: str, body: str, css: str = CSS) -> str:
     return (f'<!doctype html><html><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
-            f'<style>{CSS}</style></head><body>{body}</body></html>')
+            f'<style>{css}</style></head><body>{body}</body></html>')
 
 
 def runs_table() -> str:
@@ -181,7 +219,16 @@ same script as section 2 of this handbook. A Slidev deck in <code>slides/</code>
             + intro + rest + shots)
 
 
+def study_guide() -> str:
+    from study_guide_data import render_study_guide  # noqa: E402  (presentation/study_guide_data.py)
+
+    return (cover("Study Guide", "Evaluation & LLMOps — every concept from zero, with diagrams",
+                  "For the presenter · RAGOps Lab (Nimbus HR) · 3 November 2026")
+            + render_study_guide())
+
+
 DOCS_TO_BUILD = {
+    "00_Study_Guide": ("Study Guide", study_guide),
     "01_Presenter_Handbook": ("Presenter Handbook", handbook),
     "02_Concepts_and_Metrics_Guide": ("Concepts & Metrics Guide", lambda: cover(
         "Concepts & Metrics Guide", "Evaluation & LLMOps explained with an HR assistant", "For interns · 3 November 2026")
@@ -197,11 +244,20 @@ DOCS_TO_BUILD = {
 }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    """Build all documents, or only the ones named on the command line (e.g. `build_docs.py 00_Study_Guide`)."""
+    only = set(argv or [])
+    unknown = only - set(DOCS_TO_BUILD)
+    if unknown:
+        print(f"Unknown document(s): {sorted(unknown)}. Choose from {list(DOCS_TO_BUILD)}")
+        return 2
     HTML_DIR.mkdir(parents=True, exist_ok=True)
     for name, (title, fn) in DOCS_TO_BUILD.items():
+        if only and name not in only:
+            continue
         h = HTML_DIR / f"{name}.html"
-        h.write_text(page(title, fn()), encoding="utf-8")
+        css = CSS + (STUDY_CSS if name == "00_Study_Guide" else "")
+        h.write_text(page(title, fn(), css), encoding="utf-8")
         pdf = OUT / f"{name}.pdf"
         subprocess.run(["node", str(NODE_SCRIPT), str(h), str(pdf), f"Evaluation & LLMOps — {title}"],
                        check=True, cwd=str(ROOT / "slides"))
@@ -209,4 +265,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

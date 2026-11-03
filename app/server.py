@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import threading
 import uuid
 import webbrowser
@@ -34,13 +35,15 @@ from ragops.dataset import load_dataset
 from ragops.documents import load_document
 from ragops.evaluate import REFERENCE_PATH, approve_reference, list_runs, load_run, run_evaluation
 from ragops.gate import evaluate_gate
-from ragops.llm import build_backends, get_api_key
+from ragops.llm import LLMError, build_backends, get_api_key
 from ragops.pipeline import RAGPipeline
 from ragops.tracking import tracking_uri
 from ragops.traces import append_trace, read_traces
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = Path(__file__).resolve().parent / "web" / "dist"
+BENCHMARK_PATH = RUNS_DIR / "retrieval" / "benchmark.json"
+TOC_STRATEGIES = ("toc", "hybrid_toc")
 DEMO_CASE_IDS = ("F01", "X01", "X04", "M03", "M02", "F05", "U04")
 MODES = ("cached", "auto", "live")
 
@@ -182,6 +185,75 @@ def ask(req: AskRequest) -> dict[str, Any]:
         rec["config_label"] = cfg.label
         out[key] = rec
     return {"question": question, "mode": mode, "records": out}
+
+
+# ------------------------------------------------------------------ ToC router (STAIR-inspired)
+def _toc_config_key() -> str | None:
+    """The named configuration whose retriever uses the ToC router (D), if any."""
+    for k in NAMED_CONFIGS:
+        try:
+            if resolve_config(k).retrieval.strategy in TOC_STRATEGIES:
+                return k
+        except Exception:  # noqa: BLE001 — a broken config must not take down /api/toc
+            continue
+    return None
+
+
+@lru_cache(maxsize=1)
+def _toc_router():
+    """TocRouter over the handbook, built with CACHED backends only (never calls an API)."""
+    from ragops import toc as toc_mod  # added alongside config D; import lazily
+
+    key = _toc_config_key()
+    if key is not None:
+        router = getattr(_pipeline(key, "cached").retriever, "router", None)
+        if router is not None:
+            return router
+    return toc_mod.TocRouter(_toc_tree(), _backends("cached").embeddings)
+
+
+@lru_cache(maxsize=1)
+def _toc_tree():
+    from ragops import toc as toc_mod
+
+    return toc_mod.load_toc({s.section_id: s.title for s in load_document(MANUAL_PATH)})
+
+
+@app.get("/api/toc")
+def toc(question: str | None = None) -> dict[str, Any]:
+    try:
+        from ragops import toc as toc_mod  # noqa: F401
+    except ImportError as exc:
+        raise HTTPException(404, "ToC router not available (ragops.toc missing)") from exc
+    out: dict[str, Any] = dict(_toc_tree().to_record())
+    out.update(question=question.strip() if question else None, route=None, note=None,
+               label="STAIR-inspired (zero-shot ToC router) — not the STAIR model")
+    if not out["question"]:
+        out["note"] = "No question given — returning the ToC only."
+        return out
+    try:
+        with _lock:
+            router = _toc_router()
+        out["route"] = router.route(out["question"])
+    except LLMError as exc:
+        if exc.kind == "cache_miss":
+            out["note"] = ("not recorded — this question's embedding is not in runs/cache, so the ToC route "
+                           "cannot be computed in cached mode (no API calls are made).")
+        else:
+            out["note"] = f"ToC route unavailable ({exc.kind}): {exc.message}"
+    except Exception as exc:  # noqa: BLE001 — never crash the demo
+        out["note"] = f"ToC route unavailable: {exc}"
+    return out
+
+
+@app.get("/api/retrieval-benchmark")
+def retrieval_benchmark() -> dict[str, Any]:
+    if not BENCHMARK_PATH.exists():
+        raise HTTPException(404, "retrieval benchmark not generated yet (runs/retrieval/benchmark.json)")
+    try:
+        return json.loads(BENCHMARK_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(500, f"benchmark.json unreadable: {exc}") from exc
 
 
 # ------------------------------------------------------------------ runs, compare

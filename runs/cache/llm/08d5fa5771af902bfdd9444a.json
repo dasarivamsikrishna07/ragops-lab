@@ -1,0 +1,18 @@
+{
+ "key": "08d5fa5771af902bfdd9444a",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "b by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about Nimbus Technologies' revenue.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:32Z",
+  "latency_ms": 1816.7,
+  "input_tokens": 886,
+  "output_tokens": 37,
+  "thinking_tokens": null,
+  "total_tokens": 923,
+  "attempts": 1,
+  "cache_key": "08d5fa5771af902bfdd9444a"
+ }
+}

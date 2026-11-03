@@ -1,0 +1,18 @@
+{
+ "key": "639262a0091302de46949187",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": " manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused ",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"The notice period for resignation is 15 days during probation. The company laptop and access card must be returned on your last day.\",\n  \"citations\": [\n    \"HR-07\",\n    \"HR-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:26Z",
+  "latency_ms": 944.2,
+  "input_tokens": 850,
+  "output_tokens": 69,
+  "thinking_tokens": null,
+  "total_tokens": 919,
+  "attempts": 1,
+  "cache_key": "639262a0091302de46949187"
+ }
+}

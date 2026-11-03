@@ -20,14 +20,15 @@ CACHE_DIR = RUNS_DIR / "cache"
 MANUAL_PATH = ROOT / "data" / "handbook" / "nimbus_hr_handbook.md"
 DATASET_PATH = ROOT / "data" / "evaluation" / "hr_eval.jsonl"
 
-# The three demonstration configurations, in story order.
+# The demonstration configurations, in story order (D = hybrid + STAIR-inspired ToC routing).
 NAMED_CONFIGS = {
     "A": CONFIG_DIR / "baseline.yaml",
     "B": CONFIG_DIR / "improved.yaml",
     "C": CONFIG_DIR / "regression.yaml",
+    "D": CONFIG_DIR / "D-hybrid-stair.yaml",
 }
 
-VALID_STRATEGIES = {"tfidf", "bm25", "embedding", "hybrid"}
+VALID_STRATEGIES = {"tfidf", "bm25", "embedding", "hybrid", "toc", "hybrid_toc"}
 VALID_CONTEXT_FORMATS = {"ids", "titled"}
 
 
@@ -96,7 +97,12 @@ class RAGConfig:
             "prompt_file": self.generation.prompt_file,
             "prompt_hash": self.generation.prompt_hash,
             "context_format": self.generation.context_format,
+            **({"toc_hash": _toc_hash()} if self.retrieval.strategy in ("toc", "hybrid_toc") else {}),
         }
+
+
+def _toc_hash() -> str:
+    return sha256_text((ROOT / "data" / "handbook" / "toc.yaml").read_text(encoding="utf-8"))
 
 
 def load_rag_config(path: Path | str) -> RAGConfig:

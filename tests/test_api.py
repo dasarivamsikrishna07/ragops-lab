@@ -36,7 +36,9 @@ def demo(name):
 
 def test_meta_describes_configs_dataset_and_demo_questions(client):
     m = client.get("/api/meta").json()
-    assert set(m["configs"]) == {"A", "B", "C"}
+    assert set(m["configs"]) == {"A", "B", "C", "D"}
+    assert m["configs"]["D"]["retrieval_strategy"] == "hybrid_toc"
+    assert m["configs"]["D"]["label"] == "D · Hybrid + STAIR"
     assert m["dataset"]["cases"] == 28
     assert m["dataset"]["version"] == demo("B-improved")["dataset"]["version"]
     assert [d["case_id"] for d in m["demo_questions"]] == ["F01", "X01", "X04", "M03", "M02", "F05", "U04"]
@@ -97,8 +99,11 @@ def test_run_detail_matches_the_file(client):
     ("C-costcut", "FAIL", 1),
     ("A-baseline", "FAIL", 1),
     ("C-costcut-quota-exhausted", "INCONCLUSIVE", 2),
+    ("D-hybrid-stair", "FAIL", 1),  # correctness_drop only: M03 is an evaluator false negative
 ])
 def test_gate_verdicts_match_the_cli(client, name, decision, code):
+    if not (DEMO / f"{name}.json").exists():
+        pytest.skip(f"runs/demo/{name}.json not generated yet")
     g = client.post("/api/gate", json={"candidate": demo(name)["run_id"]}).json()
     assert g["decision"] == decision and g["exit_code"] == code
     assert g["cli"].startswith("python -m ragops.gate --reference runs/reference.json --candidate ")
@@ -141,3 +146,70 @@ def test_prompts_traces_quota(client):
 
 def test_unknown_api_route_is_404_not_the_spa(client):
     assert client.get("/api/nope").status_code == 404
+
+
+# ------------------------------------------------------------------ config D (Hybrid + STAIR-inspired ToC)
+D_RUN = DEMO / "D-hybrid-stair.json"
+
+
+def test_toc_endpoint_returns_the_tree_and_never_crashes(client):
+    t = client.get("/api/toc").json()
+    assert t["route"] is None and t["toc_hash"] and "not the STAIR model" in t["label"]
+    chapters = t["chapters"]
+    assert chapters and all({"id", "title", "superseded", "leaves"} <= set(c) for c in chapters)
+    superseded = [c for c in chapters if c["superseded"]]
+    assert superseded and all(l["id"].startswith("APX") for c in superseded for l in c["leaves"])
+    leaf_ids = {l["id"] for c in chapters for l in c["leaves"]}
+    assert leaf_ids == {s["section_id"] for s in client.get("/api/manual").json()}
+    # An unrecorded question in cached mode: route is null with a clear note, not a 500.
+    r = client.get("/api/toc", params={"question": "A question nobody has ever recorded 12345?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["route"] is None and "not recorded" in body["note"]
+
+
+def test_toc_route_for_a_recorded_question_ranks_current_leaves_first(client):
+    q = next(d["question"] for d in client.get("/api/meta").json()["demo_questions"] if d["case_id"] == "F01")
+    t = client.get("/api/toc", params={"question": q}).json()
+    if t["route"] is None:
+        pytest.skip(f"ToC leaf/question embeddings not recorded yet: {t['note']}")
+    route = t["route"]
+    n_leaves = sum(len(c["leaves"]) for c in t["chapters"])
+    assert len(route) == n_leaves and [r["rank"] for r in route] == list(range(1, n_leaves + 1))
+    assert {"section_id", "title", "path", "chapter_id", "superseded", "score"} <= set(route[0])
+    flags = [r["superseded"] for r in route]
+    assert flags == sorted(flags)  # every current leaf before every superseded one
+
+
+def test_retrieval_benchmark_endpoint(client, monkeypatch, tmp_path):
+    path = server.BENCHMARK_PATH
+    if path.exists():
+        b = client.get("/api/retrieval-benchmark").json()
+        assert b == json.loads(path.read_text(encoding="utf-8"))
+        assert {"hybrid", "hybrid_toc"} <= set(b["results"])
+        for s in b["strategies"]:
+            assert set(map(str, b["ks"])) <= set(b["results"][s["key"]])
+    monkeypatch.setattr(server, "BENCHMARK_PATH", tmp_path / "missing.json")
+    assert client.get("/api/retrieval-benchmark").status_code == 404
+
+
+def test_gate_and_compare_accept_the_d_run(client):
+    if not D_RUN.exists():
+        pytest.skip("runs/demo/D-hybrid-stair.json not generated yet")
+    d = demo("D-hybrid-stair")
+    assert d["run_id"] in {r["run_id"] for r in client.get("/api/runs").json()}
+    g = client.post("/api/gate", json={"candidate": d["run_id"]}).json()
+    assert g["decision"] in {"PASS", "FAIL", "INCONCLUSIVE"} and g["candidate_config"]
+    c = client.get("/api/compare", params={"a": demo("B-improved")["run_id"], "b": d["run_id"]}).json()
+    assert c["same_dataset"] is True
+
+
+def test_ask_d_cached_shows_three_component_ranks(client):
+    if not D_RUN.exists():
+        pytest.skip("runs/demo/D-hybrid-stair.json not generated yet")
+    q = next(d["question"] for d in client.get("/api/meta").json()["demo_questions"] if d["case_id"] == "F01")
+    rec = client.post("/api/ask", json={"question": q, "configs": ["D"], "mode": "cached"}).json()["records"]["D"]
+    assert rec["error"] is None and rec["llm"]["source"] == "cache"
+    assert rec["retrieval"]["strategy"] == "hybrid_toc"
+    for hit in rec["retrieved"]:
+        assert {"bm25_rank", "embedding_rank", "toc_rank", "toc_path"} <= set(hit["components"])

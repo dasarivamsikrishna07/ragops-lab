@@ -1,0 +1,18 @@
+{
+ "key": "de4eef1dce83e0fb6e3cb0f4",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "me is ₹1,000 per month.\n\n[HR-04 | Hybrid Work and Work From Home]\nof ₹1,500 per month, paid with the salary. When working from home you must be online and reach",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"When working from home, you must be online and reachable during core hours (10:00 to 16:00 IST). Full-time employees receive an internet allowance of ₹1,500 per month, paid with the salary.\",\n  \"citations\": [\n    \"HR-01\",\n    \"HR-04\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:29Z",
+  "latency_ms": 1006.4,
+  "input_tokens": 764,
+  "output_tokens": 94,
+  "thinking_tokens": null,
+  "total_tokens": 858,
+  "attempts": 1,
+  "cache_key": "de4eef1dce83e0fb6e3cb0f4"
+ }
+}

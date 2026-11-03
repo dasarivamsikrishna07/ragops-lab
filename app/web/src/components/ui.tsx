@@ -265,6 +265,6 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 }
 
 export function SeriesDot({ k, size = 10 }: { k: string; size?: number }) {
-  const color = ({ A: "var(--series-a)", B: "var(--series-b)", C: "var(--series-c)" } as Record<string, string>)[k];
+  const color = ({ A: "var(--series-a)", B: "var(--series-b)", C: "var(--series-c)", D: "var(--series-d)" } as Record<string, string>)[k];
   return <span aria-hidden className="inline-block rounded-full shrink-0" style={{ width: size, height: size, background: color }} />;
 }

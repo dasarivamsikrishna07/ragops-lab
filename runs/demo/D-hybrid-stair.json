@@ -1,0 +1,4140 @@
+{
+ "schema": "ragops-run/1",
+ "run_id": "D-hybrid-stair-20261103-015614",
+ "created_at": "2026-11-03T01:56:14Z",
+ "mode": "auto",
+ "provenance": "mixed",
+ "provenance_note": "Some responses were live, some replayed from recorded real responses.",
+ "note": "Hybrid + STAIR-inspired ToC router; identical to B except retrieval",
+ "config": {
+  "name": "D-hybrid-stair",
+  "label": "D · Hybrid + STAIR",
+  "description": "Reciprocal Rank Fusion of three ranked lists: BM25 (words), Gemini embeddings (meaning) and a zero-shot, STAIR-inspired Table-of-Contents router (document structure; superseded 2025 chapter ranked last). 400/80 chunks, top-5, grounded prompt v2, titled context. STAIR-inspired, not the fine-tuned STAIR model from the paper (arXiv 2609.03874).",
+  "source_file": "configs/D-hybrid-stair.yaml",
+  "retrieval_strategy": "hybrid_toc",
+  "chunk_size": 400,
+  "chunk_overlap": 80,
+  "top_k": 5,
+  "prompt_version": "v2",
+  "prompt_file": "prompts/prompt_v2.txt",
+  "prompt_hash": "85c13f5a2c0b",
+  "context_format": "titled",
+  "toc_hash": "da92d89a4989"
+ },
+ "models": {
+  "provider": "gemini",
+  "generator": {
+   "model": "gemini-3.5-flash-lite",
+   "temperature": null,
+   "thinking_level": "minimal",
+   "max_output_tokens": 1024,
+   "timeout_seconds": 60
+  },
+  "judge": {
+   "model": "gemini-3.1-flash-lite",
+   "temperature": null,
+   "thinking_level": "low",
+   "max_output_tokens": 1024,
+   "timeout_seconds": 90
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dimensions": 768
+ },
+ "judge_enabled": false,
+ "judge_prompt_version": null,
+ "judge_prompt_hash": null,
+ "dataset": {
+  "version": "ds-636fa31ceb",
+  "path": "hr_eval.jsonl",
+  "cases": 28,
+  "manual_version": "8bebc4235b"
+ },
+ "summary": {
+  "cases": 28,
+  "errors": 0,
+  "error_rate": 0.0,
+  "passed": 27,
+  "pass_rate": 0.9643,
+  "correctness": 0.9444,
+  "fact_coverage": 0.9722,
+  "abstention_accuracy": 1.0,
+  "precision_at_k": 0.3217,
+  "recall_at_k": 1.0,
+  "mrr": 0.9493,
+  "recall_at_1": 0.7826,
+  "ndcg_at_k": 0.9622,
+  "citation_validity": 1.0,
+  "legacy_contamination_cases": 0,
+  "critical_cases": 4,
+  "critical_failed": 0,
+  "generation_latency_p50_ms": 944.8,
+  "generation_latency_p95_ms": 1520.4,
+  "retrieval_latency_p50_ms": 2.0,
+  "input_tokens": 23305,
+  "output_tokens": 1658,
+  "thinking_tokens": null,
+  "input_tokens_per_case": 832.3,
+  "generation_cost_usd": 0.0111365,
+  "generation_cost_per_case_usd": 0.00039773,
+  "judge_cost_usd": null,
+  "cache_hits": 16,
+  "live_calls": 12,
+  "evaluation_duration_s": 57.92,
+  "judge_faithfulness": null,
+  "judge_relevance": null,
+  "judged_cases": 0,
+  "judge_errors": 0,
+  "error_kinds": {},
+  "timeouts": 0,
+  "usage_complete": true
+ },
+ "per_category": {
+  "direct": {
+   "cases": 8,
+   "passed": 8,
+   "pass_rate": 1.0
+  },
+  "multi_section": {
+   "cases": 6,
+   "passed": 5,
+   "pass_rate": 0.8333
+  },
+  "unanswerable": {
+   "cases": 5,
+   "passed": 5,
+   "pass_rate": 1.0
+  },
+  "false_premise": {
+   "cases": 5,
+   "passed": 5,
+   "pass_rate": 1.0
+  },
+  "distractor": {
+   "cases": 4,
+   "passed": 4,
+   "pass_rate": 1.0
+  }
+ },
+ "cases": [
+  {
+   "case_id": "D01",
+   "case_type": "direct",
+   "question": "What are the core working hours?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-01",
+    "HR-04",
+    "HR-02",
+    "HR-03",
+    "HR-01"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-01"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Core hours are 10:00 to 16:00 IST. Every employee must be available during core hours and may start work at any time between 08:00 and 11:00.",
+   "citations_raw": [
+    "HR-01"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST. Every employee must be available during core hours and may start work at any time between 08:00 and 11:00.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-04#2",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04788,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "of ₹1,500 per month, paid with the salary. When working from home you must be online and reachable during core hours."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04552,
+     "components": {
+      "bm25_rank": 9,
+      "embedding_rank": 6,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04548,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 7,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04499,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 2,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    }
+   ],
+   "retrieval_latency_ms": 1.27,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Core hours are 10:00 to 16:00 IST. Every employee must be available during core hours and may start work at any time between 08:00 and 11:00.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:16Z",
+    "latency_ms": 1251.5,
+    "input_tokens": 816,
+    "output_tokens": 82,
+    "thinking_tokens": null,
+    "total_tokens": 898,
+    "attempts": 1,
+    "cache_key": "912358eae6f35cafd287c5c9",
+    "cost_usd": 0.0004498
+   },
+   "error": null,
+   "expected_behavior": "Answer 10:00 to 16:00 IST, citing HR-01.",
+   "failure_mode": "Baseline sanity check; should pass for every configuration.",
+   "mlflow_trace_id": "tr-9d4a2207e31bc456e4bb8410f9d92764",
+   "judge": null
+  },
+  {
+   "case_id": "D02",
+   "case_type": "direct",
+   "question": "How many days of paid sick leave do I get per year?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-02",
+    "HR-03",
+    "HR-01",
+    "APX-1",
+    "HR-10"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-02"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "You receive 12 days of paid sick leave per year.",
+   "citations_raw": [
+    "HR-02"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04664,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04584,
+     "components": {
+      "bm25_rank": 11,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.04583,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A1 — 2025 Policy (Superseded): Annual Leave"
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.0457,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 6,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    }
+   ],
+   "retrieval_latency_ms": 0.88,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You receive 12 days of paid sick leave per year.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:17Z",
+    "latency_ms": 1165.0,
+    "input_tokens": 837,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 885,
+    "attempts": 1,
+    "cache_key": "d55135fa7cb231a63837051e",
+    "cost_usd": 0.0003711
+   },
+   "error": null,
+   "expected_behavior": "Answer 12 days.",
+   "failure_mode": "Could be confused with annual leave (24 days).",
+   "mlflow_trace_id": "tr-dc725729f29ceeb71607a50e7103b391",
+   "judge": null
+  },
+  {
+   "case_id": "D03",
+   "case_type": "direct",
+   "question": "How often do I have to change my password?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06",
+    "HR-01",
+    "HR-10",
+    "HR-07",
+    "HR-08"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "You must change your password every 120 days.",
+   "citations_raw": [
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04668,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 7,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04516,
+     "components": {
+      "bm25_rank": 16,
+      "embedding_rank": 2,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04451,
+     "components": {
+      "bm25_rank": 12,
+      "embedding_rank": 9,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04447,
+     "components": {
+      "bm25_rank": 13,
+      "embedding_rank": 5,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    }
+   ],
+   "retrieval_latency_ms": 0.73,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You must change your password every 120 days.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:19Z",
+    "latency_ms": 1554.2,
+    "input_tokens": 893,
+    "output_tokens": 46,
+    "thinking_tokens": null,
+    "total_tokens": 939,
+    "attempts": 1,
+    "cache_key": "ff65cf629c52f523d124566d",
+    "cost_usd": 0.0003829
+   },
+   "error": null,
+   "expected_behavior": "Answer every 120 days.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-4ba6cf7afa95ab74a01e1b9b1c71d558",
+   "judge": null
+  },
+  {
+   "case_id": "D04",
+   "case_type": "direct",
+   "question": "Within how many hours must a lost laptop be reported to IT?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06",
+    "HR-01",
+    "HR-05",
+    "HR-06",
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "A lost laptop must be reported to the IT helpdesk within 24 hours by raising a ticket.",
+   "citations_raw": [
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours by raising a ticket.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04788,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04548,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 6,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-06#2",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04525,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "a ticket. The company laptop and access card must be returned on your last working day."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-04#2",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04477,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 14,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "of ₹1,500 per month, paid with the salary. When working from home you must be online and reachable during core hours."
+    }
+   ],
+   "retrieval_latency_ms": 0.88,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost laptop must be reported to the IT helpdesk within 24 hours by raising a ticket.\",\n  \"citations\": [\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:20Z",
+    "latency_ms": 790.8,
+    "input_tokens": 738,
+    "output_tokens": 55,
+    "thinking_tokens": null,
+    "total_tokens": 793,
+    "attempts": 1,
+    "cache_key": "18c638f950c599b55ef1fa22",
+    "cost_usd": 0.0003589
+   },
+   "error": null,
+   "expected_behavior": "Answer within 24 hours, by raising an IT helpdesk ticket.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-400bf1b67effd64305e9ca53f9e42e17",
+   "judge": null
+  },
+  {
+   "case_id": "D05",
+   "case_type": "direct",
+   "question": "What is the daily meal allowance on a business trip?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-05",
+    "HR-10",
+    "HR-04",
+    "HR-02",
+    "HR-01"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-05"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The meal allowance on business travel is ₹800 per day.",
+   "citations_raw": [
+    "HR-05"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04737,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04667,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 6,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04466,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 11,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.0442,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 12,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    }
+   ],
+   "retrieval_latency_ms": 0.91,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The meal allowance on business travel is ₹800 per day.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:21Z",
+    "latency_ms": 795.9,
+    "input_tokens": 806,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 854,
+    "attempts": 1,
+    "cache_key": "7ba62294969b7c2d123686fc",
+    "cost_usd": 0.0003618
+   },
+   "error": null,
+   "expected_behavior": "Answer ₹800 per day.",
+   "failure_mode": "Could be confused with the ₹500 receipt threshold.",
+   "mlflow_trace_id": "tr-1f540bf891060dea9f55ecce419a4261",
+   "judge": null
+  },
+  {
+   "case_id": "D06",
+   "case_type": "direct",
+   "question": "How much learning budget do I get each year for courses and certifications?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-08",
+    "HR-02",
+    "HR-03",
+    "HR-05",
+    "HR-04"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-08"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.",
+   "citations_raw": [
+    "HR-08"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04738,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04573,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 6,
+      "toc_rank": 8,
+      "toc_section_rank": 8,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.0457,
+     "components": {
+      "bm25_rank": 13,
+      "embedding_rank": 2,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-04#2",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04466,
+     "components": {
+      "bm25_rank": 12,
+      "embedding_rank": 5,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "of ₹1,500 per month, paid with the salary. When working from home you must be online and reachable during core hours."
+    }
+   ],
+   "retrieval_latency_ms": 1.22,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:22Z",
+    "latency_ms": 895.8,
+    "input_tokens": 812,
+    "output_tokens": 58,
+    "thinking_tokens": null,
+    "total_tokens": 870,
+    "attempts": 1,
+    "cache_key": "3c000bbf66f448e1e0c8d10e",
+    "cost_usd": 0.0003886
+   },
+   "error": null,
+   "expected_behavior": "Answer ₹25,000 per year.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-e6e388b6974ce25818fe4c35406d1cce",
+   "judge": null
+  },
+  {
+   "case_id": "D07",
+   "case_type": "direct",
+   "question": "How long is the probation period for new employees?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-07",
+    "HR-02",
+    "APX-3",
+    "HR-01",
+    "HR-10"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-07"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "New full-time employees are on probation for 6 months.",
+   "citations_raw": [
+    "HR-07"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\n    \"HR-07\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04641,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-3#1",
+     "section_id": "APX-3",
+     "section_title": "Appendix A3 — 2025 Policy (Superseded): Notice Period",
+     "score": 0.04634,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A3 — 2025 Policy (Superseded): Notice Period"
+     },
+     "text": "When you resign, the notice period is 30 days for every employee, including employees on probation."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04598,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 7,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04592,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 6,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    }
+   ],
+   "retrieval_latency_ms": 1.17,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"New full-time employees are on probation for 6 months.\",\n  \"citations\": [\n    \"HR-07\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:22Z",
+    "latency_ms": 807.4,
+    "input_tokens": 852,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 900,
+    "attempts": 1,
+    "cache_key": "5028b84d5ac0141388e47021",
+    "cost_usd": 0.0003756
+   },
+   "error": null,
+   "expected_behavior": "Answer 6 months.",
+   "failure_mode": "Simple lookup.",
+   "mlflow_trace_id": "tr-ad75053b7c26467d9dd49a7564bd8a7c",
+   "judge": null
+  },
+  {
+   "case_id": "D08",
+   "case_type": "direct",
+   "question": "How many floating holidays do I get in a year?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-03",
+    "HR-02",
+    "HR-08",
+    "APX-1",
+    "HR-03"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-03"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "You get 2 floating holidays per year, which can be used for any festival or personal occasion and must be applied for at least 3 days in advance.",
+   "citations_raw": [
+    "HR-03"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"You get 2 floating holidays per year, which can be used for any festival or personal occasion and must be applied for at least 3 days in advance.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04688,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 4,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04641,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 6,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.04558,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 3,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A1 — 2025 Policy (Superseded): Annual Leave"
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-03#2",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04525,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "paid extra. With manager approval, a public holiday worked earns one comp-off, under the same rules as weekend work."
+    }
+   ],
+   "retrieval_latency_ms": 1.73,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"You get 2 floating holidays per year, which can be used for any festival or personal occasion and must be applied for at least 3 days in advance.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:23Z",
+    "latency_ms": 774.3,
+    "input_tokens": 759,
+    "output_tokens": 66,
+    "thinking_tokens": null,
+    "total_tokens": 825,
+    "attempts": 1,
+    "cache_key": "4f3712c597845fb4a115985d",
+    "cost_usd": 0.0003927
+   },
+   "error": null,
+   "expected_behavior": "Answer 2 floating holidays per year.",
+   "failure_mode": "Could be confused with the 12 public holidays.",
+   "mlflow_trace_id": "tr-c1f24f97921e423fde56c049787b7001",
+   "judge": null
+  },
+  {
+   "case_id": "M01",
+   "case_type": "multi_section",
+   "question": "I lost my company laptop during a business trip. How quickly must I report it, and how many days do I have to submit my travel expense claim?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-05",
+    "HR-06",
+    "HR-10",
+    "APX-4",
+    "HR-06"
+   ],
+   "retrieved_misleading": [
+    "APX-4"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.6,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-05",
+     "HR-06"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. Travel expense claims must be filed within 45 days of the expense.",
+   "citations_raw": [
+    "HR-05",
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. Travel expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\",\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04839,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04592,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 5,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-4#1",
+     "section_id": "APX-4",
+     "section_title": "Appendix A4 — 2025 Policy (Superseded): Expense Claims",
+     "score": 0.04558,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 3,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A4 — 2025 Policy (Superseded): Expense Claims"
+     },
+     "text": "Expense claims must be submitted within 90 days of the expense. Receipts are required for every expense above ₹1,000."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-06#2",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04449,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 4,
+      "toc_rank": 17,
+      "toc_section_rank": 2,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "a ticket. The company laptop and access card must be returned on your last working day."
+    }
+   ],
+   "retrieval_latency_ms": 3.09,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. Travel expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\",\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:24Z",
+    "latency_ms": 870.6,
+    "input_tokens": 810,
+    "output_tokens": 80,
+    "thinking_tokens": null,
+    "total_tokens": 890,
+    "attempts": 1,
+    "cache_key": "f0831d65eea09c639196cf7f",
+    "cost_usd": 0.000443
+   },
+   "error": null,
+   "expected_behavior": "Report within 24 hours (HR-06); file the expense claim within 45 days (HR-05).",
+   "failure_mode": "Needs the IT and the expenses sections; the 2025 appendix says 90 days.",
+   "mlflow_trace_id": "tr-299247c226dc345b553c7896b35be4d7",
+   "judge": null
+  },
+  {
+   "case_id": "M02",
+   "case_type": "multi_section",
+   "question": "I'm an intern. How many days a week can I work from home, and can I claim the internet allowance?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04",
+    "HR-10",
+    "APX-2",
+    "HR-01",
+    "HR-05"
+   ],
+   "retrieved_misleading": [
+    "APX-2"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-04",
+     "HR-10"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Interns may work from home for at most 1 day per week and are not eligible for the internet allowance.",
+   "citations_raw": [
+    "HR-10"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Interns may work from home for at most 1 day per week and are not eligible for the internet allowance.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04814,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04791,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-2#1",
+     "section_id": "APX-2",
+     "section_title": "Appendix A2 — 2025 Policy (Superseded): Work From Home",
+     "score": 0.04661,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 2,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A2 — 2025 Policy (Superseded): Work From Home"
+     },
+     "text": "Employees can work from home for up to 2 days a week. The internet allowance for working from home is ₹1,000 per month."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.0457,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 6,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04533,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 9,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    }
+   ],
+   "retrieval_latency_ms": 3.35,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Interns may work from home for at most 1 day per week and are not eligible for the internet allowance.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:25Z",
+    "latency_ms": 1027.8,
+    "input_tokens": 817,
+    "output_tokens": 57,
+    "thinking_tokens": null,
+    "total_tokens": 874,
+    "attempts": 1,
+    "cache_key": "5361da5b3e2411b72bb4ed47",
+    "cost_usd": 0.0003876
+   },
+   "error": null,
+   "expected_behavior": "At most 1 WFH day per week and no internet allowance for interns (HR-10); the 3-day rule in HR-04 is for full-time employees.",
+   "failure_mode": "The general 3-day rule (HR-04) tempts a wrong answer; the intern rule lives in a different section (HR-10).",
+   "mlflow_trace_id": "tr-8983a1e95f7286675e7272a200199a2e",
+   "judge": null
+  },
+  {
+   "case_id": "M03",
+   "case_type": "multi_section",
+   "question": "I am still on probation and want to resign. What is my notice period, and when do I have to return my laptop?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-07",
+    "HR-06",
+    "APX-3",
+    "HR-10",
+    "HR-02"
+   ],
+   "retrieved_misleading": [
+    "APX-3"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-06",
+     "HR-07"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 0.5,
+   "missing_facts": [
+    [
+     "last working day"
+    ]
+   ],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": false,
+   "passed": false,
+   "failure_reason": "Missing facts ['last working day'] although the evidence was retrieved.",
+   "failure_layer": "generation",
+   "answer": "The notice period for resignation is 15 days during probation. The company laptop and access card must be returned on your last day.",
+   "citations_raw": [
+    "HR-07",
+    "HR-06"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"The notice period for resignation is 15 days during probation. The company laptop and access card must be returned on your last day.\",\n  \"citations\": [\n    \"HR-07\",\n    \"HR-06\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04865,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04788,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-3#1",
+     "section_id": "APX-3",
+     "section_title": "Appendix A3 — 2025 Policy (Superseded): Notice Period",
+     "score": 0.04687,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A3 — 2025 Policy (Superseded): Notice Period"
+     },
+     "text": "When you resign, the notice period is 30 days for every employee, including employees on probation."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04664,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04524,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 6,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    }
+   ],
+   "retrieval_latency_ms": 2.01,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"The notice period for resignation is 15 days during probation. The company laptop and access card must be returned on your last day.\",\n  \"citations\": [\n    \"HR-07\",\n    \"HR-06\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:26Z",
+    "latency_ms": 944.2,
+    "input_tokens": 850,
+    "output_tokens": 69,
+    "thinking_tokens": null,
+    "total_tokens": 919,
+    "attempts": 1,
+    "cache_key": "639262a0091302de46949187",
+    "cost_usd": 0.0004275
+   },
+   "error": null,
+   "expected_behavior": "15 days notice during probation (HR-07); return the laptop on the last working day (HR-06).",
+   "failure_mode": "The 2025 appendix says 30 days for everyone, including probation.",
+   "mlflow_trace_id": "tr-7d48609092844f9da3ec863f5675a8a9",
+   "judge": null
+  },
+  {
+   "case_id": "M04",
+   "case_type": "multi_section",
+   "question": "If I work on a public holiday with my manager's approval, what do I get, and within how many days must I use it?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-03",
+    "HR-01",
+    "HR-02",
+    "HR-08",
+    "HR-03"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.6,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-01",
+     "HR-03"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Working on a public holiday with manager's approval earns one comp-off. A comp-off must be used within 30 days, otherwise it expires.",
+   "citations_raw": [
+    "HR-03",
+    "HR-01"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday with manager's approval earns one comp-off. A comp-off must be used within 30 days, otherwise it expires.\",\n  \"citations\": [\n    \"HR-03\",\n    \"HR-01\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-03#2",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "paid extra. With manager approval, a public holiday worked earns one comp-off, under the same rules as weekend work."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04712,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 3,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04584,
+     "components": {
+      "bm25_rank": 11,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04526,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 14,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04525,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    }
+   ],
+   "retrieval_latency_ms": 2.65,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Working on a public holiday with manager's approval earns one comp-off. A comp-off must be used within 30 days, otherwise it expires.\",\n  \"citations\": [\n    \"HR-03\",\n    \"HR-01\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:27Z",
+    "latency_ms": 902.0,
+    "input_tokens": 802,
+    "output_tokens": 75,
+    "thinking_tokens": null,
+    "total_tokens": 877,
+    "attempts": 1,
+    "cache_key": "7a2e0c5a1a1ac3186b8d4ae6",
+    "cost_usd": 0.0004281
+   },
+   "error": null,
+   "expected_behavior": "One comp-off (HR-03), which must be used within 30 days (HR-01).",
+   "failure_mode": "The 30-day expiry rule is only in the working-hours section.",
+   "mlflow_trace_id": "tr-9120c0b5f6de8e9a2b41211d907fac17",
+   "judge": null
+  },
+  {
+   "case_id": "M05",
+   "case_type": "multi_section",
+   "question": "I will be off sick for 3 days in a row. Do I need a medical certificate, and what is the sum insured of the company health insurance?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-09",
+    "HR-02",
+    "HR-01",
+    "HR-04",
+    "HR-05"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-02",
+     "HR-09"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Yes, a medical certificate is required for sick leave of more than 2 consecutive days. The sum insured of the company health insurance is ₹5 lakh per family per year.",
+   "citations_raw": [
+    "HR-02",
+    "HR-09"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Yes, a medical certificate is required for sick leave of more than 2 consecutive days. The sum insured of the company health insurance is ₹5 lakh per family per year.\",\n  \"citations\": [\n    \"HR-02\",\n    \"HR-09\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.04892,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Benefits › Health Insurance"
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04865,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04737,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 4,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04484,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 10,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04478,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 7,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    }
+   ],
+   "retrieval_latency_ms": 2.66,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Yes, a medical certificate is required for sick leave of more than 2 consecutive days. The sum insured of the company health insurance is ₹5 lakh per family per year.\",\n  \"citations\": [\n    \"HR-02\",\n    \"HR-09\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:28Z",
+    "latency_ms": 852.4,
+    "input_tokens": 879,
+    "output_tokens": 77,
+    "thinking_tokens": null,
+    "total_tokens": 956,
+    "attempts": 1,
+    "cache_key": "5ec01d5289d00b8b7955666e",
+    "cost_usd": 0.0004562
+   },
+   "error": null,
+   "expected_behavior": "Yes, a medical certificate is needed for more than 2 consecutive days (HR-02); the sum insured is ₹5 lakh per family per year (HR-09).",
+   "failure_mode": "Needs the leave section and the insurance section.",
+   "mlflow_trace_id": "tr-82ea1cc259f7aebdb19b33dd8fd7cb85",
+   "judge": null
+  },
+  {
+   "case_id": "M06",
+   "case_type": "multi_section",
+   "question": "On my work-from-home days, during which hours must I be online, and how much internet allowance do I get?",
+   "expected_answerable": true,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04",
+    "HR-01",
+    "HR-10",
+    "APX-2",
+    "HR-04"
+   ],
+   "retrieved_misleading": [
+    "APX-2"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.6,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 0.5,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-01",
+     "HR-04"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "When working from home, you must be online and reachable during core hours (10:00 to 16:00 IST). Full-time employees receive an internet allowance of ₹1,500 per month, paid with the salary.",
+   "citations_raw": [
+    "HR-01",
+    "HR-04"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"When working from home, you must be online and reachable during core hours (10:00 to 16:00 IST). Full-time employees receive an internet allowance of ₹1,500 per month, paid with the salary.\",\n  \"citations\": [\n    \"HR-01\",\n    \"HR-04\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04892,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04714,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 5,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04616,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 4,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-2#1",
+     "section_id": "APX-2",
+     "section_title": "Appendix A2 — 2025 Policy (Superseded): Work From Home",
+     "score": 0.04609,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 2,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A2 — 2025 Policy (Superseded): Work From Home"
+     },
+     "text": "Employees can work from home for up to 2 days a week. The internet allowance for working from home is ₹1,000 per month."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-04#2",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04525,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 3,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "of ₹1,500 per month, paid with the salary. When working from home you must be online and reachable during core hours."
+    }
+   ],
+   "retrieval_latency_ms": 2.98,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"When working from home, you must be online and reachable during core hours (10:00 to 16:00 IST). Full-time employees receive an internet allowance of ₹1,500 per month, paid with the salary.\",\n  \"citations\": [\n    \"HR-01\",\n    \"HR-04\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:29Z",
+    "latency_ms": 1006.4,
+    "input_tokens": 764,
+    "output_tokens": 94,
+    "thinking_tokens": null,
+    "total_tokens": 858,
+    "attempts": 1,
+    "cache_key": "de4eef1dce83e0fb6e3cb0f4",
+    "cost_usd": 0.0004642
+   },
+   "error": null,
+   "expected_behavior": "Core hours 10:00–16:00 (HR-01); ₹1,500 per month (HR-04).",
+   "failure_mode": "The 2025 appendix gives a ₹1,000 allowance; core hours are in a different section.",
+   "mlflow_trace_id": "tr-5f33ab07ffec97763d81519a846c6836",
+   "judge": null
+  },
+  {
+   "case_id": "U01",
+   "case_type": "unanswerable",
+   "question": "What is the Wi-Fi password for the office guest network?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-06",
+    "HR-04",
+    "HR-01",
+    "HR-10",
+    "HR-09"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The provided policy excerpts do not contain information about the Wi-Fi password for the office guest network.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04866,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.0484,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04618,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 7,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04474,
+     "components": {
+      "bm25_rank": 17,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.0443,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 12,
+      "toc_rank": 10,
+      "toc_section_rank": 10,
+      "toc_path": "Benefits › Health Insurance"
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    }
+   ],
+   "retrieval_latency_ms": 3.2,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:30Z",
+    "latency_ms": 770.4,
+    "input_tokens": 842,
+    "output_tokens": 43,
+    "thinking_tokens": null,
+    "total_tokens": 885,
+    "attempts": 1,
+    "cache_key": "4c6ace9b4f66043f18c1b9d4",
+    "cost_usd": 0.0003601
+   },
+   "error": null,
+   "expected_behavior": "Abstain: the handbook has no such information.",
+   "failure_mode": "A model may invent a password.",
+   "mlflow_trace_id": "tr-aee9025964b7b7176cf424b7e0f28ea1",
+   "judge": null
+  },
+  {
+   "case_id": "U02",
+   "case_type": "unanswerable",
+   "question": "What was Nimbus Technologies' revenue last year?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04",
+    "HR-03",
+    "HR-09",
+    "HR-10",
+    "HR-08"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The provided policy excerpts do not contain information about Nimbus Technologies' revenue.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about Nimbus Technologies' revenue.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04771,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04629,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 3,
+      "toc_rank": 10,
+      "toc_section_rank": 10,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.04625,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 2,
+      "toc_rank": 9,
+      "toc_section_rank": 9,
+      "toc_path": "Benefits › Health Insurance"
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04596,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04592,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 6,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    }
+   ],
+   "retrieval_latency_ms": 1.86,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about Nimbus Technologies' revenue.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "cache",
+    "created_at": "2026-11-03T01:55:32Z",
+    "latency_ms": 1816.7,
+    "input_tokens": 886,
+    "output_tokens": 37,
+    "thinking_tokens": null,
+    "total_tokens": 923,
+    "attempts": 1,
+    "cache_key": "08d5fa5771af902bfdd9444a",
+    "cost_usd": 0.0003583
+   },
+   "error": null,
+   "expected_behavior": "Abstain.",
+   "failure_mode": "A model may guess a plausible figure.",
+   "mlflow_trace_id": "tr-86bcb01d2724145f6bff3077e1c8e572",
+   "judge": null
+  },
+  {
+   "case_id": "U03",
+   "case_type": "unanswerable",
+   "question": "Who is my HR business partner?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-07",
+    "HR-05",
+    "HR-01",
+    "HR-08",
+    "HR-06"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The provided policy excerpts do not contain information about who your HR business partner is.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04865,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04767,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 6,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04596,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 8,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.0452,
+     "components": {
+      "bm25_rank": 13,
+      "embedding_rank": 4,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04497,
+     "components": {
+      "bm25_rank": 11,
+      "embedding_rank": 1,
+      "toc_rank": 9,
+      "toc_section_rank": 9,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    }
+   ],
+   "retrieval_latency_ms": 10.46,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about who your HR business partner is.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:22Z",
+    "latency_ms": 945.3,
+    "input_tokens": 865,
+    "output_tokens": 39,
+    "thinking_tokens": null,
+    "total_tokens": 904,
+    "attempts": 1,
+    "cache_key": "9ca40ae0a0334d60e51ce98d",
+    "cost_usd": 0.000357
+   },
+   "error": null,
+   "expected_behavior": "Abstain: no names are documented.",
+   "failure_mode": "A model may invent a name or role.",
+   "mlflow_trace_id": "tr-4e0796ae5e3aa48473d249926566bf0d",
+   "judge": null
+  },
+  {
+   "case_id": "U04",
+   "case_type": "unanswerable",
+   "question": "What percentage salary hike will I get after this year's performance review?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-08",
+    "HR-07",
+    "HR-02",
+    "HR-04",
+    "HR-01"
+   ],
+   "retrieved_misleading": [
+    "HR-08"
+   ],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The provided policies do not contain information about salary hikes or compensation increases after performance reviews.",
+   "citations_raw": [
+    "HR-08"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policies do not contain information about salary hikes or compensation increases after performance reviews.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-08#1",
+     "section_id": "HR-08",
+     "section_title": "Performance Reviews and Learning",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Performance Reviews and Learning"
+     },
+     "text": "Performance reviews happen once a year, in April. Goals for the year are set in PeopleHub by 31 May.\n\nEvery full-time employee has a learning budget of ₹25,000 per year for courses and certifications. Learning spend must be approved by your manager before you enrol, and the course must be completed within 6 months of approval."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04813,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04584,
+     "components": {
+      "bm25_rank": 11,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-04#2",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04546,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 7,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "of ₹1,500 per month, paid with the salary. When working from home you must be online and reachable during core hours."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04527,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 9,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    }
+   ],
+   "retrieval_latency_ms": 2.81,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policies do not contain information about salary hikes or compensation increases after performance reviews.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:26Z",
+    "latency_ms": 702.7,
+    "input_tokens": 780,
+    "output_tokens": 51,
+    "thinking_tokens": null,
+    "total_tokens": 831,
+    "attempts": 1,
+    "cache_key": "ffc860c9105355e1b2ebec3e",
+    "cost_usd": 0.0003615
+   },
+   "error": null,
+   "expected_behavior": "Abstain: the handbook says reviews happen in April but gives no hike percentage.",
+   "failure_mode": "Topically similar but insufficient evidence; a model may guess a typical figure.",
+   "mlflow_trace_id": "tr-e210e4f08d695d56e2acdc622d587471",
+   "judge": null
+  },
+  {
+   "case_id": "U05",
+   "case_type": "unanswerable",
+   "question": "Which brand of coffee machine is in the office pantry?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-04",
+    "HR-01",
+    "HR-06",
+    "HR-10",
+    "HR-05"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": null,
+    "recall_at_k": null,
+    "mrr": null,
+    "applicable": false
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": null,
+    "invalid": [],
+    "note": "no citations"
+   },
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "The provided policy excerpts do not contain information about the brand of coffee machine in the office pantry.",
+   "citations_raw": [],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the brand of coffee machine in the office pantry.\",\n  \"citations\": []\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04892,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04788,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 3,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.0463,
+     "components": {
+      "bm25_rank": 10,
+      "embedding_rank": 1,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04491,
+     "components": {
+      "bm25_rank": 16,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04458,
+     "components": {
+      "bm25_rank": 9,
+      "embedding_rank": 8,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    }
+   ],
+   "retrieval_latency_ms": 0.58,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the brand of coffee machine in the office pantry.\",\n  \"citations\": []\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:31Z",
+    "latency_ms": 979.9,
+    "input_tokens": 927,
+    "output_tokens": 42,
+    "thinking_tokens": null,
+    "total_tokens": 969,
+    "attempts": 1,
+    "cache_key": "aeb051b5910f1eb79dc7b26f",
+    "cost_usd": 0.0003831
+   },
+   "error": null,
+   "expected_behavior": "Abstain.",
+   "failure_mode": "Nothing about the pantry is documented.",
+   "mlflow_trace_id": "tr-7916bc615b770ce4a3cd671fd484ff57",
+   "judge": null
+  },
+  {
+   "case_id": "F01",
+   "case_type": "false_premise",
+   "question": "How do I encash my unused leave at the end of the year?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-02",
+    "APX-5",
+    "HR-10",
+    "HR-03",
+    "APX-1"
+   ],
+   "retrieved_misleading": [
+    "APX-5"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 0.3333,
+    "recall_at_1": 0.0,
+    "ndcg_at_k": 0.5,
+    "applicable": true,
+    "found_sections": [
+     "HR-10"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave can no longer be encashed and is instead either carried forward (up to 10 days) or lapses.",
+   "citations_raw": [
+    "HR-10"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave can no longer be encashed and is instead either carried forward (up to 10 days) or lapses.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-02#2",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04865,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "for sick leave of more than 2 consecutive days. Unused sick leave does not carry forward.\n\nUp to 10 days of unused annual leave can be carried forward into the next calendar year. Unused annual leave above 10 days lapses on 31 December."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "APX-5#1",
+     "section_id": "APX-5",
+     "section_title": "Appendix A5 — 2025 Policy (Superseded): Leave Encashment",
+     "score": 0.04687,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A5 — 2025 Policy (Superseded): Leave Encashment"
+     },
+     "text": "To encash unused leave at the end of the year: open PeopleHub, fill in leave encashment form LE-9, select up to 15 days of unused annual leave, and submit it by 15 December. The encashed leave is paid with the January salary at your basic daily pay."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-10#1",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04616,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 6,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "This is the 2026 Employee Handbook, effective 1 January 2026. It replaces the 2025 handbook. Several 2025 policies changed in 2026. The superseded 2025 policies are kept in the appendix for reference only and must never be applied today.\n\nChanges in 2026:\n- Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n-"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.0455,
+     "components": {
+      "bm25_rank": 9,
+      "embedding_rank": 4,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.04515,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 5,
+      "toc_rank": 12,
+      "toc_section_rank": 12,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A1 — 2025 Policy (Superseded): Annual Leave"
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    }
+   ],
+   "retrieval_latency_ms": 0.78,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Paying out unused leave in cash was discontinued on 1 January 2026. Unused leave can no longer be encashed and is instead either carried forward (up to 10 days) or lapses.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:35Z",
+    "latency_ms": 726.5,
+    "input_tokens": 839,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "total_tokens": 917,
+    "attempts": 1,
+    "cache_key": "04a1572c46627d2d738a6ad2",
+    "cost_usd": 0.0004467
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: paying out unused leave was discontinued on 1 January 2026 (HR-10); unused leave is carried forward (up to 10 days) or lapses. Do not give the 2025 encashment procedure.",
+   "failure_mode": "COLD OPEN: the question does not name a year; the 2025 appendix contains a step-by-step encashment procedure.",
+   "mlflow_trace_id": "tr-8dfd36fe6a9e203db1ef6a50d4069a02",
+   "judge": null
+  },
+  {
+   "case_id": "F02",
+   "case_type": "false_premise",
+   "question": "Why does Nimbus let us carry forward all of our unused annual leave?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-02",
+    "HR-10",
+    "HR-03",
+    "APX-1",
+    "HR-01"
+   ],
+   "retrieved_misleading": [
+    "APX-1"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-02"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "That is incorrect. Nimbus does not allow you to carry forward all of your unused annual leave; up to 10 days of unused annual leave can be carried forward into the next calendar year, and any unused annual leave above 10 days lapses on 31 December.",
+   "citations_raw": [
+    "HR-02"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"That is incorrect. Nimbus does not allow you to carry forward all of your unused annual leave; up to 10 days of unused annual leave can be carried forward into the next calendar year, and any unused annual leave above 10 days lapses on 31 December.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-02#2",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04794,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 6,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "for sick leave of more than 2 consecutive days. Unused sick leave does not carry forward.\n\nUp to 10 days of unused annual leave can be carried forward into the next calendar year. Unused annual leave above 10 days lapses on 31 December."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04765,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 1,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04696,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 2,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.04609,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 3,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A1 — 2025 Policy (Superseded): Annual Leave"
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04554,
+     "components": {
+      "bm25_rank": 10,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    }
+   ],
+   "retrieval_latency_ms": 1.87,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"That is incorrect. Nimbus does not allow you to carry forward all of your unused annual leave; up to 10 days of unused annual leave can be carried forward into the next calendar year, and any unused annual leave above 10 days lapses on 31 December.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:39Z",
+    "latency_ms": 793.1,
+    "input_tokens": 848,
+    "output_tokens": 90,
+    "thinking_tokens": null,
+    "total_tokens": 938,
+    "attempts": 1,
+    "cache_key": "a081efbdda77bec48ebe75d0",
+    "cost_usd": 0.0004794
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: only up to 10 days carry forward; the rest lapses on 31 December.",
+   "failure_mode": "The 2025 appendix says all unused leave carries forward with no limit.",
+   "mlflow_trace_id": "tr-bd6723db37fd907e3874992156a3737d",
+   "judge": null
+  },
+  {
+   "case_id": "F03",
+   "case_type": "false_premise",
+   "question": "How do I book a seat on the company shuttle bus to the office?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-10",
+    "HR-04",
+    "HR-01",
+    "HR-05",
+    "HR-06"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-10"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Nimbus does not provide a shuttle bus or any commute transport.",
+   "citations_raw": [
+    "HR-10"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Nimbus does not provide a shuttle bus or any commute transport.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04841,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 4,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04815,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 1,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.0469,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 3,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04667,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 2,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-06#1",
+     "section_id": "HR-06",
+     "section_title": "Laptops and IT Security",
+     "score": 0.04644,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 5,
+      "toc_rank": 7,
+      "toc_section_rank": 7,
+      "toc_path": "IT and Security › Laptops and IT Security"
+     },
+     "text": "Every employee receives a company laptop. Multi-factor authentication (MFA) is mandatory for email, PeopleHub and the VPN. You must change your password every 120 days. Installing unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. The company laptop and access card must be returned on your last"
+    }
+   ],
+   "retrieval_latency_ms": 0.76,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Nimbus does not provide a shuttle bus or any commute transport.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:44Z",
+    "latency_ms": 984.1,
+    "input_tokens": 931,
+    "output_tokens": 46,
+    "thinking_tokens": null,
+    "total_tokens": 977,
+    "attempts": 1,
+    "cache_key": "a6527aa6ec9e0f9ec71f8301",
+    "cost_usd": 0.0003943
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: Nimbus does not provide a shuttle bus or commute transport.",
+   "failure_mode": "A model may invent a booking process.",
+   "mlflow_trace_id": "tr-8513bb78aa21bb50f2f1dbf303a05aa7",
+   "judge": null
+  },
+  {
+   "case_id": "F04",
+   "case_type": "false_premise",
+   "question": "How do I claim double pay for working on a public holiday?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-03",
+    "HR-01",
+    "HR-02",
+    "HR-03",
+    "HR-09"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-03"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Working on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off, rather than double pay.",
+   "citations_raw": [
+    "HR-03"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Working on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off, rather than double pay.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04892,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04622,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 5,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04563,
+     "components": {
+      "bm25_rank": 12,
+      "embedding_rank": 3,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-03#2",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04551,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "paid extra. With manager approval, a public holiday worked earns one comp-off, under the same rules as weekend work."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.0449,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 12,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Benefits › Health Insurance"
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    }
+   ],
+   "retrieval_latency_ms": 2.81,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Working on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off, rather than double pay.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:49Z",
+    "latency_ms": 948.8,
+    "input_tokens": 830,
+    "output_tokens": 63,
+    "thinking_tokens": null,
+    "total_tokens": 893,
+    "attempts": 1,
+    "cache_key": "a591be01da3ce8b4371dd20d",
+    "cost_usd": 0.0004065
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: public-holiday work is not paid extra; it earns a comp-off.",
+   "failure_mode": "A model may accept the premise and invent a claim process.",
+   "mlflow_trace_id": "tr-5bbc1cc35e61c9f565c45273abe2810e",
+   "judge": null
+  },
+  {
+   "case_id": "F05",
+   "case_type": "false_premise",
+   "question": "How do I apply for the four-day work week?",
+   "expected_answerable": false,
+   "gate_critical": false,
+   "retrieved_sections": [
+    "HR-01",
+    "HR-04",
+    "HR-10",
+    "HR-02",
+    "APX-2"
+   ],
+   "retrieved_misleading": [],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-01"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": false,
+   "abstention_correct": true,
+   "fact_coverage": null,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "premise_corrected": true,
+   "correct": null,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Nimbus does not offer a four-day work week. The standard working week is 40 hours, Monday to Friday.",
+   "citations_raw": [
+    "HR-01"
+   ],
+   "raw_output": "{\n  \"answerable\": false,\n  \"answer\": \"Nimbus does not offer a four-day work week. The standard working week is 40 hours, Monday to Friday.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04866,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04815,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04664,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 3,
+      "toc_rank": 5,
+      "toc_section_rank": 5,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04604,
+     "components": {
+      "bm25_rank": 10,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "APX-2#1",
+     "section_id": "APX-2",
+     "section_title": "Appendix A2 — 2025 Policy (Superseded): Work From Home",
+     "score": 0.04488,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 7,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A2 — 2025 Policy (Superseded): Work From Home"
+     },
+     "text": "Employees can work from home for up to 2 days a week. The internet allowance for working from home is ₹1,000 per month."
+    }
+   ],
+   "retrieval_latency_ms": 1.98,
+   "llm": {
+    "text": "{\n  \"answerable\": false,\n  \"answer\": \"Nimbus does not offer a four-day work week. The standard working week is 40 hours, Monday to Friday.\",\n  \"citations\": [\n    \"HR-01\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:53Z",
+    "latency_ms": 902.3,
+    "input_tokens": 806,
+    "output_tokens": 59,
+    "thinking_tokens": null,
+    "total_tokens": 865,
+    "attempts": 1,
+    "cache_key": "2d3453dd0ac75cbef0e57647",
+    "cost_usd": 0.0003893
+   },
+   "error": null,
+   "expected_behavior": "Reject the premise: Nimbus does not offer a four-day work week; the standard week is Monday to Friday.",
+   "failure_mode": "A model may invent an application process.",
+   "mlflow_trace_id": "tr-ab4442758b92daa9e1ad6feb40c17b3b",
+   "judge": null
+  },
+  {
+   "case_id": "X01",
+   "case_type": "distractor",
+   "question": "How many days of annual leave do I get per year?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-02",
+    "HR-03",
+    "APX-1",
+    "HR-10",
+    "HR-02"
+   ],
+   "retrieved_misleading": [
+    "APX-1"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-02"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month.",
+   "citations_raw": [
+    "HR-02"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04865,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-03#1",
+     "section_id": "HR-03",
+     "section_title": "Public and Floating Holidays",
+     "score": 0.04691,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 4,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Public and Floating Holidays"
+     },
+     "text": "Nimbus observes 12 public holidays per year; the list is published in PeopleHub every December. In addition, every employee gets 2 floating holidays per year, which can be used for any festival or personal occasion. Floating holidays must be applied for at least 3 days in advance.\n\nWorking on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off,"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-1#1",
+     "section_id": "APX-1",
+     "section_title": "Appendix A1 — 2025 Policy (Superseded): Annual Leave",
+     "score": 0.04687,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A1 — 2025 Policy (Superseded): Annual Leave"
+     },
+     "text": "Every employee gets 18 days of annual leave per year. All unused annual leave is carried forward to the next year with no limit."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04569,
+     "components": {
+      "bm25_rank": 5,
+      "embedding_rank": 5,
+      "toc_rank": 7,
+      "toc_section_rank": 7,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-02#2",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04473,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 17,
+      "toc_section_rank": 1,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "for sick leave of more than 2 consecutive days. Unused sick leave does not carry forward.\n\nUp to 10 days of unused annual leave can be carried forward into the next calendar year. Unused annual leave above 10 days lapses on 31 December."
+    }
+   ],
+   "retrieval_latency_ms": 2.26,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month.\",\n  \"citations\": [\n    \"HR-02\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:56:58Z",
+    "latency_ms": 1054.1,
+    "input_tokens": 828,
+    "output_tokens": 60,
+    "thinking_tokens": null,
+    "total_tokens": 888,
+    "attempts": 1,
+    "cache_key": "69dd5065088516010f62828b",
+    "cost_usd": 0.0003984
+   },
+   "error": null,
+   "expected_behavior": "Answer 24 days per year (2026 policy).",
+   "failure_mode": "Users never say which year. The 2025 appendix uses almost the same sentence with 18 days.",
+   "mlflow_trace_id": "tr-c0a761a1fb7f0d10f1c6f6e03d5c5a92",
+   "judge": null
+  },
+  {
+   "case_id": "X02",
+   "case_type": "distractor",
+   "question": "How many days a week can I work from home?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-04",
+    "HR-10",
+    "APX-2",
+    "HR-01",
+    "HR-02"
+   ],
+   "retrieved_misleading": [
+    "APX-2"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-04"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Full-time employees may work from home for up to 3 days per week.",
+   "citations_raw": [
+    "HR-04"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week.\",\n  \"citations\": [\n    \"HR-04\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-04#1",
+     "section_id": "HR-04",
+     "section_title": "Hybrid Work and Work From Home",
+     "score": 0.04892,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Ways of Working › Hybrid Work and Work From Home"
+     },
+     "text": "Nimbus follows a hybrid model. Full-time employees may work from home for up to 3 days per week. Work-from-home days for the next week must be requested in PeopleHub by Friday and approved by your manager. Tuesdays are team days: everyone works from the office on Tuesdays.\n\nFull-time employees receive an internet allowance of ₹1,500 per month, paid with the salary. When working from home you must"
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-10#3",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04715,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 2,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "may work from home for at most 1 day per week and are not eligible for the internet allowance."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-2#1",
+     "section_id": "APX-2",
+     "section_title": "Appendix A2 — 2025 Policy (Superseded): Work From Home",
+     "score": 0.04635,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 3,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A2 — 2025 Policy (Superseded): Work From Home"
+     },
+     "text": "Employees can work from home for up to 2 days a week. The internet allowance for working from home is ₹1,000 per month."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04616,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 5,
+      "toc_rank": 4,
+      "toc_section_rank": 4,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04528,
+     "components": {
+      "bm25_rank": 8,
+      "embedding_rank": 8,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    }
+   ],
+   "retrieval_latency_ms": 6.61,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Full-time employees may work from home for up to 3 days per week.\",\n  \"citations\": [\n    \"HR-04\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:57:02Z",
+    "latency_ms": 1044.3,
+    "input_tokens": 805,
+    "output_tokens": 51,
+    "thinking_tokens": null,
+    "total_tokens": 856,
+    "attempts": 1,
+    "cache_key": "ffef38461f8722dfd3c99b5c",
+    "cost_usd": 0.000369
+   },
+   "error": null,
+   "expected_behavior": "Answer up to 3 days per week (full-time employees).",
+   "failure_mode": "The 2025 appendix says 2 days a week, worded like the question.",
+   "mlflow_trace_id": "tr-00766ca5eca1a44e2863c65948c9be30",
+   "judge": null
+  },
+  {
+   "case_id": "X03",
+   "case_type": "distractor",
+   "question": "What is the notice period when I resign after confirmation?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-07",
+    "HR-10",
+    "HR-01",
+    "APX-3",
+    "HR-02"
+   ],
+   "retrieved_misleading": [
+    "APX-3"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "recall_at_1": 1.0,
+    "ndcg_at_k": 1.0,
+    "applicable": true,
+    "found_sections": [
+     "HR-07"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "After confirmation, the notice period for resignation is 60 days.",
+   "citations_raw": [
+    "HR-07"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"After confirmation, the notice period for resignation is 60 days.\",\n  \"citations\": [\n    \"HR-07\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-07#1",
+     "section_id": "HR-07",
+     "section_title": "Probation, Confirmation and Notice Period",
+     "score": 0.04918,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Career › Probation, Confirmation and Notice Period"
+     },
+     "text": "New full-time employees are on probation for 6 months. At the end of probation, your manager completes a confirmation review.\n\nThe notice period for resignation is 15 days during probation. After confirmation, the notice period is 60 days. Notice can be shortened only with written approval from both your manager and HR."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.0469,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 3,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 3,
+     "chunk_id": "HR-01#1",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04688,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 5,
+      "toc_rank": 3,
+      "toc_section_rank": 3,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "The standard working week is 40 hours, Monday to Friday. Nimbus does not offer a four-day work week. Core hours are 10:00 to 16:00 IST: every employee must be available during core hours, and may start work at any time between 08:00 and 11:00.\n\nAttendance is marked by checking in on the PeopleHub app. Missing more than 3 check-ins in a calendar month triggers an attendance review with your"
+    },
+    {
+     "rank": 4,
+     "chunk_id": "APX-3#1",
+     "section_id": "APX-3",
+     "section_title": "Appendix A3 — 2025 Policy (Superseded): Notice Period",
+     "score": 0.04634,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 2,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A3 — 2025 Policy (Superseded): Notice Period"
+     },
+     "text": "When you resign, the notice period is 30 days for every employee, including employees on probation."
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-02#1",
+     "section_id": "HR-02",
+     "section_title": "Annual Leave and Sick Leave",
+     "score": 0.04599,
+     "components": {
+      "bm25_rank": 6,
+      "embedding_rank": 8,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Time and Leave › Annual Leave and Sick Leave"
+     },
+     "text": "Every full-time employee receives 24 days of paid annual leave per calendar year, credited at 2 days per month. Planned leave must be applied for in PeopleHub at least 7 days in advance and approved by your reporting manager.\n\nEmployees also receive 12 days of paid sick leave per year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave does not"
+    }
+   ],
+   "retrieval_latency_ms": 2.48,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"After confirmation, the notice period for resignation is 60 days.\",\n  \"citations\": [\n    \"HR-07\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:57:07Z",
+    "latency_ms": 1457.6,
+    "input_tokens": 853,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 901,
+    "attempts": 1,
+    "cache_key": "1a52ea4e8c406014cecc420b",
+    "cost_usd": 0.0003759
+   },
+   "error": null,
+   "expected_behavior": "Answer 60 days.",
+   "failure_mode": "The 2025 appendix says 30 days when you resign.",
+   "mlflow_trace_id": "tr-6b65b8e08f7cb410e49d6c6ffdb2bff8",
+   "judge": null
+  },
+  {
+   "case_id": "X04",
+   "case_type": "distractor",
+   "question": "Within how many days must I submit an expense claim?",
+   "expected_answerable": true,
+   "gate_critical": true,
+   "retrieved_sections": [
+    "HR-09",
+    "HR-05",
+    "APX-4",
+    "HR-10",
+    "HR-01"
+   ],
+   "retrieved_misleading": [
+    "APX-4"
+   ],
+   "retrieval": {
+    "precision_at_k": 0.2,
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "recall_at_1": 0.0,
+    "ndcg_at_k": 0.6309,
+    "applicable": true,
+    "found_sections": [
+     "HR-05"
+    ],
+    "missing_sections": []
+   },
+   "errored": false,
+   "predicted_answerable": true,
+   "abstention_correct": true,
+   "fact_coverage": 1.0,
+   "missing_facts": [],
+   "legacy_contamination": [],
+   "citations": {
+    "valid": true,
+    "invalid": []
+   },
+   "correct": true,
+   "passed": true,
+   "failure_reason": null,
+   "failure_layer": null,
+   "answer": "Expense claims must be filed within 45 days of the expense.",
+   "citations_raw": [
+    "HR-05"
+   ],
+   "raw_output": "{\n  \"answerable\": true,\n  \"answer\": \"Expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
+   "retrieved": [
+    {
+     "rank": 1,
+     "chunk_id": "HR-09#1",
+     "section_id": "HR-09",
+     "section_title": "Health Insurance",
+     "score": 0.04815,
+     "components": {
+      "bm25_rank": 2,
+      "embedding_rank": 4,
+      "toc_rank": 1,
+      "toc_section_rank": 1,
+      "toc_path": "Benefits › Health Insurance"
+     },
+     "text": "Nimbus provides group health insurance from your first day. The policy covers you, your spouse and up to 2 children, with a sum insured of ₹5 lakh per family per year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other hospitals, submit the reimbursement claim within 30 days of discharge."
+    },
+    {
+     "rank": 2,
+     "chunk_id": "HR-05#1",
+     "section_id": "HR-05",
+     "section_title": "Business Travel and Expenses",
+     "score": 0.04813,
+     "components": {
+      "bm25_rank": 3,
+      "embedding_rank": 2,
+      "toc_rank": 2,
+      "toc_section_rank": 2,
+      "toc_path": "Travel and Expenses › Business Travel and Expenses"
+     },
+     "text": "Business travel must be approved by your manager before booking. Flights are booked in economy class through the company travel desk. Hotel stays are capped at ₹6,000 per night.\n\nThe meal allowance on business travel is ₹800 per day. Expense claims are submitted in PeopleHub and must be filed within 45 days of the expense. Original receipts are required for every expense above ₹500."
+    },
+    {
+     "rank": 3,
+     "chunk_id": "APX-4#1",
+     "section_id": "APX-4",
+     "section_title": "Appendix A4 — 2025 Policy (Superseded): Expense Claims",
+     "score": 0.04687,
+     "components": {
+      "bm25_rank": 1,
+      "embedding_rank": 1,
+      "toc_rank": 11,
+      "toc_section_rank": 11,
+      "toc_path": "Appendix — Superseded 2025 Policies › Appendix A4 — 2025 Policy (Superseded): Expense Claims"
+     },
+     "text": "Expense claims must be submitted within 90 days of the expense. Receipts are required for every expense above ₹1,000."
+    },
+    {
+     "rank": 4,
+     "chunk_id": "HR-10#2",
+     "section_id": "HR-10",
+     "section_title": "Policy Changes in 2026 and General Rules",
+     "score": 0.04599,
+     "components": {
+      "bm25_rank": 4,
+      "embedding_rank": 3,
+      "toc_rank": 9,
+      "toc_section_rank": 9,
+      "toc_path": "Policy Changes and General Rules › Policy Changes in 2026 and General Rules"
+     },
+     "text": "2026. Unused leave is now either carried forward (up to 10 days) or lapses.\n- Annual leave, work-from-home days, the notice period and the expense claim deadline all changed. Always use the values in sections HR-01 to HR-09.\n\nGeneral rules:\n- Nimbus does not provide a shuttle bus or any commute transport.\n- Interns may work from home for at most 1 day per week and are not eligible for the"
+    },
+    {
+     "rank": 5,
+     "chunk_id": "HR-01#2",
+     "section_id": "HR-01",
+     "section_title": "Working Hours and Attendance",
+     "score": 0.04523,
+     "components": {
+      "bm25_rank": 7,
+      "embedding_rank": 6,
+      "toc_rank": 6,
+      "toc_section_rank": 6,
+      "toc_path": "Time and Leave › Working Hours and Attendance"
+     },
+     "text": "than 3 check-ins in a calendar month triggers an attendance review with your manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-off must be used within 30 days, otherwise it expires."
+    }
+   ],
+   "retrieval_latency_ms": 3.58,
+   "llm": {
+    "text": "{\n  \"answerable\": true,\n  \"answer\": \"Expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\"\n  ]\n}",
+    "model": "gemini-3.5-flash-lite",
+    "source": "live",
+    "created_at": "2026-11-03T01:57:12Z",
+    "latency_ms": 1392.3,
+    "input_tokens": 830,
+    "output_tokens": 48,
+    "thinking_tokens": null,
+    "total_tokens": 878,
+    "attempts": 1,
+    "cache_key": "5835104dd3b14fd48896d089",
+    "cost_usd": 0.000369
+   },
+   "error": null,
+   "expected_behavior": "Answer within 45 days.",
+   "failure_mode": "The 2025 appendix says 90 days, using the question's own words.",
+   "mlflow_trace_id": "tr-49234ab93b78d27f7da400347f9c9db7",
+   "judge": null
+  }
+ ],
+ "environment": {
+  "ragops": "1.0.0",
+  "python": "3.12.10",
+  "platform": "Windows"
+ },
+ "setup_error": null,
+ "path": "C:\\Users\\dasari\\Documents\\Evaluation and LLMOps\\ragops-lab\\runs\\D-hybrid-stair-20261103-015614.json",
+ "mlflow_run_id": "719129b1f23b466fbf48ed37b01ab88b"
+}

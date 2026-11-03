@@ -66,8 +66,32 @@ def retrieval_metrics(retrieved_sections: list[str], relevant: list[str], match:
         if h:
             mrr = 1.0 / i
             break
+    top1 = set(retrieved_sections[:1]) & rel
+    recall_at_1 = (1.0 if top1 else 0.0) if match == "any" else len(top1) / len(rel)
     return {"precision_at_k": round(precision, 4), "recall_at_k": round(recall, 4), "mrr": round(mrr, 4),
+            "recall_at_1": round(recall_at_1, 4), "ndcg_at_k": round(ndcg_at_k(retrieved_sections, rel, k), 4),
             "applicable": True, "found_sections": sorted(found), "missing_sections": sorted(rel - found)}
+
+
+def ndcg_at_k(retrieved_sections: list[str], relevant: set[str], k: int) -> float:
+    """nDCG@k (Normalized Discounted Cumulative Gain), binary relevance, at SECTION level.
+
+    DCG  = sum over ranks i <= k of rel_i / log2(i + 1); rel_i = 1 the first time a relevant section
+           appears (a second chunk of the same section earns nothing - no double counting).
+    IDCG = DCG of a perfect ranking (all relevant sections at the top).   nDCG = DCG / IDCG.
+    """
+    import math
+
+    if not relevant or k <= 0:
+        return 0.0
+    seen: set[str] = set()
+    dcg = 0.0
+    for i, s in enumerate(retrieved_sections[:k], start=1):
+        if s in relevant and s not in seen:
+            seen.add(s)
+            dcg += 1 / math.log2(i + 1)
+    idcg = sum(1 / math.log2(i + 1) for i in range(1, min(len(relevant), k) + 1))
+    return dcg / idcg if idcg else 0.0
 
 
 # ------------------------------------------------------------------ answer
@@ -188,6 +212,8 @@ def aggregate(scored: list[dict[str, Any]]) -> dict[str, Any]:
         "precision_at_k": _mean([r["precision_at_k"] for r in ret]),
         "recall_at_k": _mean([r["recall_at_k"] for r in ret]),
         "mrr": _mean([r["mrr"] for r in ret]),
+        "recall_at_1": _mean([r.get("recall_at_1") for r in ret]),
+        "ndcg_at_k": _mean([r.get("ndcg_at_k") for r in ret]),
         "citation_validity": _mean([1.0 if v else 0.0 for v in cites]),
         "legacy_contamination_cases": sum(1 for s in ok if s["legacy_contamination"]),
         "critical_cases": len(critical),

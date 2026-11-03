@@ -1,0 +1,18 @@
+{
+ "key": "ffc860c9105355e1b2ebec3e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "r manager.\n\nOvertime is not paid in cash. Weekend work that your manager approved in advance earns one compensatory day off (comp-off) per day worked. A comp-of",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policies do not contain information about salary hikes or compensation increases after performance reviews.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:56:26Z",
+  "latency_ms": 702.7,
+  "input_tokens": 780,
+  "output_tokens": 51,
+  "thinking_tokens": null,
+  "total_tokens": 831,
+  "attempts": 1,
+  "cache_key": "ffc860c9105355e1b2ebec3e"
+ }
+}

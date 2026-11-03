@@ -1,0 +1,18 @@
+{
+ "key": "a591be01da3ce8b4371dd20d",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ar. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For other ",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"Working on a public holiday is not paid extra. With manager approval, a public holiday worked earns one comp-off, rather than double pay.\",\n  \"citations\": [\n    \"HR-03\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:56:49Z",
+  "latency_ms": 948.8,
+  "input_tokens": 830,
+  "output_tokens": 63,
+  "thinking_tokens": null,
+  "total_tokens": 893,
+  "attempts": 1,
+  "cache_key": "a591be01da3ce8b4371dd20d"
+ }
+}

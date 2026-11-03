@@ -1,4 +1,5 @@
-"""Retrievers: TF-IDF (baseline), BM25, Gemini embeddings, and hybrid (BM25 + embeddings via RRF)."""
+"""Retrievers: TF-IDF (baseline), BM25, Gemini embeddings, hybrid (BM25 + embeddings via RRF),
+and the STAIR-inspired ToC strategies: toc (structure only) and hybrid_toc (BM25 + embeddings + ToC route via RRF)."""
 from __future__ import annotations
 
 import re
@@ -117,11 +118,92 @@ class HybridRetriever:
                 for r, i in enumerate(order)]
 
 
+def _chunk_toc_order(chunks: list[Chunk], route: list[dict], within: np.ndarray) -> list[int]:
+    """Chunk indices in ToC-route order. Round-robin over routed sections (best chunk of section 1,
+    best chunk of section 2, ... then second chunks), so a top-k list covers several sections."""
+    by_section: dict[str, list[int]] = {}
+    for i, c in enumerate(chunks):
+        by_section.setdefault(c.section_id, []).append(i)
+    for sid in by_section:
+        by_section[sid].sort(key=lambda i: -within[i])
+    queues = [by_section.get(r["section_id"], []) for r in route]
+    order: list[int] = []
+    depth = 0
+    while any(len(q) > depth for q in queues):
+        order.extend(q[depth] for q in queues if len(q) > depth)
+        depth += 1
+    return order
+
+
+class TocRetriever:
+    """STAIR-inspired structure-only retrieval: route the question to ToC leaves, then return those
+    sections' chunks (ordered inside each section by the hybrid BM25+embedding score)."""
+    name = "toc"
+
+    def __init__(self, chunks: list[Chunk], embedder, toc=None, rrf_k: int = 60):
+        from .toc import TocRouter, load_toc
+
+        self.chunks = chunks
+        titles = {c.section_id: c.section_title for c in chunks}
+        self.toc = toc or load_toc(titles)
+        self.router = TocRouter(self.toc, embedder, rrf_k=rrf_k)
+        self.inner = HybridRetriever(chunks, embedder, rrf_k=rrf_k)
+        self.rrf_k = rrf_k
+
+    def _toc_ranks(self, query: str):
+        route = self.router.route(query)
+        bm = self.inner.bm25.scores(query)
+        de = self.inner.dense.scores(query)
+        bm_rank, de_rank = _ranks(bm), _ranks(de)
+        within = np.array([1 / (self.rrf_k + bm_rank[i]) + 1 / (self.rrf_k + de_rank[i]) for i in range(len(self.chunks))])
+        order = _chunk_toc_order(self.chunks, route, within)
+        toc_rank = np.empty(len(self.chunks), dtype=int)
+        toc_rank[order] = np.arange(1, len(order) + 1)
+        paths = {r["section_id"]: (r["rank"], r["path"]) for r in route}
+        return route, order, toc_rank, bm_rank, de_rank, paths
+
+    def retrieve(self, query: str, k: int) -> list[Retrieved]:
+        route, order, toc_rank, bm_rank, de_rank, paths = self._toc_ranks(query)
+        out = []
+        for r, i in enumerate(order[:k]):
+            sid = self.chunks[i].section_id
+            out.append(Retrieved(self.chunks[i], r + 1, 1.0 / (r + 1),
+                                 {"toc_rank": int(toc_rank[i]), "toc_section_rank": paths[sid][0],
+                                  "toc_path": paths[sid][1], "bm25_rank": int(bm_rank[i]),
+                                  "embedding_rank": int(de_rank[i])}))
+        return out
+
+
+class HybridTocRetriever(TocRetriever):
+    """Hybrid + STAIR-inspired: Reciprocal Rank Fusion of THREE ranked lists -
+    BM25 (words), embeddings (meaning) and the ToC route (document structure)."""
+    name = "hybrid_toc"
+
+    def retrieve(self, query: str, k: int) -> list[Retrieved]:
+        route, order, toc_rank, bm_rank, de_rank, paths = self._toc_ranks(query)
+        n = len(self.chunks)
+        fused = np.array([1 / (self.rrf_k + bm_rank[i]) + 1 / (self.rrf_k + de_rank[i]) + 1 / (self.rrf_k + toc_rank[i])
+                          for i in range(n)])
+        top = np.argsort(-fused, kind="stable")[:k]
+        out = []
+        for r, i in enumerate(top):
+            sid = self.chunks[i].section_id
+            out.append(Retrieved(self.chunks[i], r + 1, float(fused[i]),
+                                 {"bm25_rank": int(bm_rank[i]), "embedding_rank": int(de_rank[i]),
+                                  "toc_rank": int(toc_rank[i]), "toc_section_rank": paths[sid][0],
+                                  "toc_path": paths[sid][1]}))
+        return out
+
+
 def build_retriever(strategy: str, chunks: list[Chunk], embedder=None):
     if strategy == "tfidf":
         return TfidfRetriever(chunks)
     if strategy == "bm25":
         return BM25Retriever(chunks)
+    if strategy in ("toc", "hybrid_toc"):
+        if embedder is None:
+            raise ValueError(f"Strategy {strategy!r} needs an embedder")
+        return TocRetriever(chunks, embedder) if strategy == "toc" else HybridTocRetriever(chunks, embedder)
     if strategy in ("embedding", "hybrid"):
         if embedder is None:
             raise ValueError(f"Strategy {strategy!r} needs an embedder")

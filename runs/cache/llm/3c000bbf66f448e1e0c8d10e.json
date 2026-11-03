@@ -1,0 +1,18 @@
+{
+ "key": "3c000bbf66f448e1e0c8d10e",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "l receipts are required for every expense above ₹500.\n\n[HR-04 | Hybrid Work and Work From Home]\nof ₹1,500 per month, paid with the salary. When working from hom",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"Every full-time employee has a learning budget of ₹25,000 per year for courses and certifications.\",\n  \"citations\": [\n    \"HR-08\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:22Z",
+  "latency_ms": 895.8,
+  "input_tokens": 812,
+  "output_tokens": 58,
+  "thinking_tokens": null,
+  "total_tokens": 870,
+  "attempts": 1,
+  "cache_key": "3c000bbf66f448e1e0c8d10e"
+ }
+}

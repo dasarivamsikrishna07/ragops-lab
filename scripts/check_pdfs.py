@@ -15,7 +15,14 @@ from pathlib import Path
 import pypdfium2 as pdfium
 
 ROOT = Path(__file__).resolve().parent.parent
-PDFS = sorted(Path(os.environ.get("DOCS_OUT", ROOT / "docs" / "pdf")).glob("*.pdf")) + [ROOT / "slides" / "RAGOps_Lab.pdf"]
+DOC_DIR = Path(os.environ.get("DOCS_OUT", ROOT / "docs" / "pdf"))
+# Deliverables that must exist (the study guide's "results pending" box also trips the 'pending' marker below,
+# so a guide built before runs/retrieval/benchmark.json or the D run existed is reported as a problem).
+EXPECTED = ["00_Study_Guide.pdf", "01_Presenter_Handbook.pdf", "02_Concepts_and_Metrics_Guide.pdf", "03_QA_Bank.pdf",
+            "04_Cheat_Sheet.pdf", "05_Project_Guide.pdf"]
+PDFS = sorted(DOC_DIR.glob("*.pdf")) + [ROOT / "slides" / "RAGOps_Lab.pdf"]
+# CHECK_ONLY=00_Study_Guide.pdf (comma-separated) restricts the check to some files, e.g. when DOCS_OUT is a temp build dir
+ONLY = {x.strip() for x in os.environ.get("CHECK_ONLY", "").split(",") if x.strip()}
 ERROR_MARKERS = ["An error occurred", "Check the terminal", "Error:", "Traceback", "undefined", "NaN", "pending"]
 
 
@@ -23,7 +30,14 @@ def main() -> int:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "presentation" / "build" / "pdf_pages"
     out.mkdir(parents=True, exist_ok=True)
     problems = []
-    for pdf_path in PDFS:
+    pdfs = [p for p in PDFS if not ONLY or p.name in ONLY]
+    for name in EXPECTED:
+        if (not ONLY or name in ONLY) and not (DOC_DIR / name).exists():
+            problems.append(f"{name}: missing in {DOC_DIR}")
+    for pdf_path in pdfs:
+        if not pdf_path.exists():
+            problems.append(f"{pdf_path.name}: missing")
+            continue
         pdf = pdfium.PdfDocument(str(pdf_path))
         n = len(pdf)
         for i in range(n):

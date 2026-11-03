@@ -1,9 +1,9 @@
 import { motion } from "motion/react";
 import { CheckCircle2, ChevronRight, CircleAlert, Database, FlaskConical, Play, Radio, XCircle } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { api, CONFIG_KEYS, type ConfigKey, type Job, type Run, type RunBrief } from "../api";
+import { api, availableKeys, type ConfigKey, type Job, type Run, type RunBrief } from "../api";
 import { Badge, Button, Card, CountUp, Empty, ErrorNote, Modal, Segmented, SeriesDot, Stat, Toggle } from "../components/ui";
-import { caseStatus, caseTypeLabel, configKeyOf, cx, ms, pct, shortDate, usd } from "../lib";
+import { CONFIG_SHORT, caseStatus, caseTypeLabel, configKeyOf, cx, ms, pct, shortDate, usd } from "../lib";
 import { useStore } from "../store";
 
 export function ProvenanceTag({ p }: { p: RunBrief["provenance"] }) {
@@ -215,7 +215,7 @@ export function RunView({ run }: { run: Run }) {
 }
 
 export default function EvaluatePage() {
-  const { runs, mode, refreshRuns, refreshQuota } = useStore();
+  const { runs, mode, refreshRuns, refreshQuota, meta } = useStore();
   const [cfg, setCfg] = useState<ConfigKey>("A");
   const [runId, setRunId] = useState<string | null>(null);
   const [run, setRun] = useState<Run | null>(null);
@@ -285,7 +285,7 @@ export default function EvaluatePage() {
             ariaLabel="Configuration to evaluate"
             value={cfg}
             onChange={setCfg}
-            options={CONFIG_KEYS.map((k) => ({ value: k, label: <><SeriesDot k={k} /> {k} · {({ A: "Baseline", B: "Improved", C: "Cost-cut" } as const)[k]}</> }))}
+            options={availableKeys(meta).map((k) => ({ value: k, label: <><SeriesDot k={k} /> {k} · {CONFIG_SHORT[k]}</> }))}
           />
           <div className="flex items-center gap-2">
             <label className="text-[0.85rem] text-muted" htmlFor="run-pick">Saved run</label>

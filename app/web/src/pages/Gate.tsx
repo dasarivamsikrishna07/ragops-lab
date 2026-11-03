@@ -103,7 +103,7 @@ function CandidateCard({ r, active, onClick }: { r: RunBrief; active: boolean; o
         <SeriesDot k={k} />
         <span className="font-semibold text-ink">{r.config.label}</span>
         {r.is_reference && <Badge tone="accent" icon={<Star size={11} />}>reference</Badge>}
-        {r.source === "demo" && <Badge tone="warn">quota hit</Badge>}
+        {r.source === "demo" && (r.summary.errors > 0 ? <Badge tone="warn">quota hit</Badge> : <Badge tone="neutral">demo run</Badge>)}
         <span className="ml-auto text-[0.85rem] font-semibold text-ink tabular">{r.summary.passed}/{r.summary.cases}</span>
       </div>
       <div className="flex items-center gap-2 mt-1">

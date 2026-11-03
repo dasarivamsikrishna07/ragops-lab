@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Activity, ChevronDown, Cpu, FileDiff, GitCommitVertical, History, RefreshCw, Telescope } from "lucide-react";
 import { useEffect, useState } from "react";
-import { api, CONFIG_KEYS, type AskRecord, type Prompts } from "../api";
+import { api, availableKeys, type AskRecord, type Prompts } from "../api";
 import { Badge, Button, Card, SeriesDot } from "../components/ui";
 import { configKeyOf, cx, ms, shortDate, usd, verdictOf } from "../lib";
 import { useStore } from "../store";
@@ -93,8 +93,8 @@ export default function OpsPage() {
                 </tr>
               </thead>
               <tbody>
-                {meta && CONFIG_KEYS.map((k) => {
-                  const c = meta.configs[k];
+                {meta && availableKeys(meta).map((k) => {
+                  const c = meta.configs[k]!;
                   return (
                     <tr key={k} className="border-b border-line/60">
                       <td className="py-2.5 pr-3"><span className="inline-flex items-center gap-2 font-semibold text-ink"><SeriesDot k={k} />{c.label}</span></td>

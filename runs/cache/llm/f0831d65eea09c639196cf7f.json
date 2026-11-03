@@ -1,0 +1,18 @@
+{
+ "key": "f0831d65eea09c639196cf7f",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "ry expense above ₹1,000.\n\n[HR-06 | Laptops and IT Security]\na ticket. The company laptop and access card must be returned on your last working day.\n\nQuestion: I",
+ "response": {
+  "text": "{\n  \"answerable\": true,\n  \"answer\": \"A lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket. Travel expense claims must be filed within 45 days of the expense.\",\n  \"citations\": [\n    \"HR-05\",\n    \"HR-06\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:24Z",
+  "latency_ms": 870.6,
+  "input_tokens": 810,
+  "output_tokens": 80,
+  "thinking_tokens": null,
+  "total_tokens": 890,
+  "attempts": 1,
+  "cache_key": "f0831d65eea09c639196cf7f"
+ }
+}

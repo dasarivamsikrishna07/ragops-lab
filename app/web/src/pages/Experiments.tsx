@@ -2,7 +2,8 @@ import { motion } from "motion/react";
 import { ArrowDown, ArrowRight, ArrowUp, Gauge, Minus, TriangleAlert, Wrench, ExternalLink } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { api, CONFIG_KEYS, type Compare, type ConfigKey, type RunBrief } from "../api";
+import { api, availableKeys, CONFIG_KEYS, type Compare, type ConfigKey, type RunBrief } from "../api";
+import { RetrievalBenchmark } from "../components/RetrievalBenchmark";
 import { Badge, Card, Empty, ErrorNote, SeriesDot } from "../components/ui";
 import { configKeyOf, cx, ms, num, pct, usd } from "../lib";
 import { useStore } from "../store";
@@ -18,17 +19,19 @@ const QUALITY: { key: string; label: string }[] = [
 ];
 
 const TABLE: { key: string; label: string; fmt: (v: number | null) => string; higherBetter: boolean | null }[] = [
-  { key: "passed", label: "Cases passed (of 28)", fmt: (v) => num(v), higherBetter: true },
-  { key: "critical_failed", label: "Outdated-policy traps failed", fmt: (v) => num(v), higherBetter: false },
-  { key: "legacy_contamination_cases", label: "Answers using 2025 values", fmt: (v) => num(v), higherBetter: false },
+  { key: "passed", label: "Cases passed / 28", fmt: (v) => num(v), higherBetter: true },
+  { key: "critical_failed", label: "Policy traps failed", fmt: (v) => num(v), higherBetter: false },
+  { key: "legacy_contamination_cases", label: "Used 2025 values", fmt: (v) => num(v), higherBetter: false },
+  { key: "recall_at_1", label: "Recall@1", fmt: (v) => pct(v), higherBetter: true },
   { key: "mrr", label: "MRR", fmt: (v) => (v === null ? "—" : v.toFixed(2)), higherBetter: true },
+  { key: "ndcg_at_k", label: "nDCG@k", fmt: (v) => (v === null ? "—" : v.toFixed(2)), higherBetter: true },
   { key: "errors", label: "Errors", fmt: (v) => num(v), higherBetter: false },
   { key: "input_tokens_per_case", label: "Input tokens / case", fmt: (v) => num(v), higherBetter: null },
-  { key: "generation_cost_per_case_usd", label: "Generation cost / case", fmt: (v) => usd(v), higherBetter: null },
+  { key: "generation_cost_per_case_usd", label: "Cost / case", fmt: (v) => usd(v), higherBetter: null },
   { key: "generation_latency_p50_ms", label: "p50 latency", fmt: (v) => ms(v), higherBetter: null },
 ];
 
-function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
+function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number | null; color: string }[]; label?: string }) {
   if (!active || !payload?.length) return null;
   return (
     <div className="card px-3 py-2 text-[0.85rem]">
@@ -36,7 +39,7 @@ function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: 
       {payload.map((p) => (
         <div key={p.name} className="flex items-center gap-2 text-ink-2">
           <span className="w-2.5 h-2.5 rounded-sm" style={{ background: p.color }} /> {p.name}
-          <span className="ml-auto pl-4 font-semibold text-ink tabular">{p.value.toFixed(0)}%</span>
+          <span className="ml-auto pl-4 font-semibold text-ink tabular">{p.value === null || p.value === undefined ? "—" : `${p.value.toFixed(0)}%`}</span>
         </div>
       ))}
     </div>
@@ -45,7 +48,8 @@ function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: 
 
 export default function ExperimentsPage() {
   const { runs, meta } = useStore();
-  const byCfg: Record<ConfigKey, RunBrief[]> = { A: [], B: [], C: [] };
+  const KEYS = availableKeys(meta);
+  const byCfg: Record<ConfigKey, RunBrief[]> = { A: [], B: [], C: [], D: [] };
   runs.forEach((r) => byCfg[configKeyOf(r.config.name)].push(r));
   const [picked, setPicked] = useState<Partial<Record<ConfigKey, string>>>({});
   const [from, setFrom] = useState<ConfigKey>("A");
@@ -66,7 +70,7 @@ export default function ExperimentsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [runs]);
 
-  const sel = CONFIG_KEYS.map((k) => ({ k, run: byCfg[k].find((r) => r.run_id === picked[k]) })).filter((x) => x.run) as { k: ConfigKey; run: RunBrief }[];
+  const sel = KEYS.map((k) => ({ k, run: byCfg[k].find((r) => r.run_id === picked[k]) })).filter((x) => x.run) as { k: ConfigKey; run: RunBrief }[];
 
   useEffect(() => {
     const a = picked[from], b = picked[to];
@@ -74,39 +78,50 @@ export default function ExperimentsPage() {
     api.compare(a, b).then(setCmp).catch((e) => setError(String(e.message)));
   }, [picked, from, to]);
 
-  if (!sel.length) return <Empty icon={<Gauge size={22} />} title="No evaluation runs yet">Run the suite in the Evaluate tab first.</Empty>;
+  if (!sel.length)
+    return (
+      <div className="space-y-5">
+        <Empty icon={<Gauge size={22} />} title="No evaluation runs yet">Run the suite in the Evaluate tab first.</Empty>
+        <RetrievalBenchmark />
+      </div>
+    );
 
   const versions = new Set(sel.map((s) => s.run.dataset.version));
   const chartData = QUALITY.map((m) => ({
     metric: m.label,
-    ...Object.fromEntries(sel.map((s) => [s.run.config.label, ((s.run.summary[m.key] as number | null) ?? 0) * 100])),
+    ...Object.fromEntries(sel.map((s) => {
+      const v = s.run.summary[m.key] as number | null | undefined;
+      return [s.run.config.label, v === null || v === undefined ? null : v * 100];
+    })),
   }));
 
   return (
     <div className="space-y-5">
       <Card className="p-5">
-        <div className="flex flex-wrap items-end gap-6">
-          <div className="mr-auto">
+        <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+          <div className="mr-auto shrink-0">
             <div className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-accent mb-1 flex items-center gap-1.5"><Gauge size={14} /> Act 3 · Change one thing, measure everything</div>
-            <h1 className="text-[1.6rem] font-bold tracking-tight text-ink">Experiments · A vs B vs C</h1>
+            <h1 className="text-[1.6rem] font-bold tracking-tight text-ink">Experiments · {sel.map((s) => s.k).join(" vs ")}</h1>
           </div>
-          {CONFIG_KEYS.map((k) => (
-            <div key={k} className="flex flex-col gap-1">
-              <label className="text-[0.78rem] text-muted flex items-center gap-1.5" htmlFor={`exp-${k}`}><SeriesDot k={k} /> {meta?.configs[k].label ?? k}</label>
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+          {KEYS.map((k) => (
+            <div key={k} className="flex flex-col gap-1 min-w-0">
+              <label className="text-[0.78rem] text-muted flex items-center gap-1.5" htmlFor={`exp-${k}`}><SeriesDot k={k} /> {meta?.configs[k]?.label ?? k}</label>
               <select id={`exp-${k}`} value={picked[k] ?? ""} onChange={(e) => setPicked((p) => ({ ...p, [k]: e.target.value }))}
                 className="rounded-xl bg-surface-2 border border-line px-3 py-1.5 text-[0.82rem] text-ink font-mono">
                 {byCfg[k].length === 0 && <option value="">no runs</option>}
-                {byCfg[k].map((r) => <option key={r.run_id} value={r.run_id}>{r.run_id.split("-").slice(-2).join("-")} · {r.provenance} · {r.summary.passed}/{r.summary.cases}</option>)}
+                {byCfg[k].map((r) => <option key={r.run_id} value={r.run_id} title={`${r.run_id} · ${r.provenance}`}>{r.run_id.split("-").slice(-2).join("-")} · {r.summary.passed}/{r.summary.cases}</option>)}
               </select>
             </div>
           ))}
+          </div>
         </div>
         {versions.size > 1 && (
           <div className="mt-4"><ErrorNote>Selected runs use different dataset versions ({[...versions].join(", ")}) — they are NOT directly comparable.</ErrorNote></div>
         )}
       </Card>
 
-      <div className="grid xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-5">
+      <div className={cx("grid gap-5", sel.length > 3 ? "2xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" : "xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]")}>
         <Card className="p-5">
           <div className="font-semibold text-ink">Quality metrics · same 28-case dataset</div>
           <div className="text-[0.82rem] text-muted mb-2">Percent · higher is better · hover a bar for exact values</div>
@@ -120,7 +135,7 @@ export default function ExperimentsPage() {
                 <Legend iconType="circle" wrapperStyle={{ fontSize: 13, paddingTop: 6 }} formatter={(v) => <span style={{ color: "var(--text-2)" }}>{v}</span>} />
                 {sel.map((s) => (
                   <Bar key={s.k} dataKey={s.run.config.label} fill={`var(--series-${s.k.toLowerCase()})`} radius={[4, 4, 0, 0]} maxBarSize={26} animationDuration={900}>
-                    {s.k === "B" && <LabelList dataKey={s.run.config.label} position="top" formatter={(v) => `${Math.round(Number(v))}`} style={{ fill: "var(--text-2)", fontSize: 11, fontWeight: 600 }} />}
+                    {(s.k === "B" || s.k === "D") && <LabelList dataKey={s.run.config.label} position="top" formatter={(v) => (v === null || v === undefined ? "" : `${Math.round(Number(v))}`)} style={{ fill: "var(--text-2)", fontSize: 11, fontWeight: 600 }} />}
                   </Bar>
                 ))}
               </BarChart>
@@ -130,6 +145,7 @@ export default function ExperimentsPage() {
 
         <Card className="p-5">
           <div className="font-semibold text-ink mb-3">Safety, cost and speed</div>
+          <div className="overflow-x-auto">
           <table className="w-full text-[0.9rem]">
             <thead>
               <tr className="text-[0.75rem] uppercase tracking-wider text-muted border-b border-line">
@@ -144,7 +160,7 @@ export default function ExperimentsPage() {
                 const best = m.higherBetter === null || !known.length ? null : m.higherBetter ? Math.max(...known) : Math.min(...known);
                 return (
                   <tr key={m.key} className="border-b border-line/60">
-                    <td className="py-2 text-ink-2">{m.label}</td>
+                    <td className="py-2 pr-2 text-ink-2 whitespace-nowrap">{m.label}</td>
                     {vals.map((v, i) => (
                       <td key={i} className={cx("py-2 text-right tabular", best !== null && v === best && known.length > 1 && new Set(known).size > 1 ? "font-bold text-pass" : "text-ink")}>
                         {m.fmt(v ?? null)}
@@ -159,6 +175,7 @@ export default function ExperimentsPage() {
               </tr>
             </tbody>
           </table>
+          </div>
           <div className="text-[0.78rem] text-muted mt-3">Cost and latency are provider-reported usage of the original API calls. Bold green = best where lower/higher is clearly better.</div>
         </Card>
       </div>
@@ -230,6 +247,8 @@ export default function ExperimentsPage() {
         )}
       </Card>
 
+      <RetrievalBenchmark />
+
       {meta && (
         <Card className="p-4 flex flex-wrap items-center gap-3 text-[0.88rem]">
           <ExternalLink size={16} className="text-accent" />
@@ -248,7 +267,7 @@ function fmtMetric(metric: string, v: number | null): string {
   if (v === null || v === undefined) return "—";
   if (metric.includes("cost")) return usd(v);
   if (metric.includes("latency")) return ms(v);
-  if (metric === "mrr") return v.toFixed(2);
+  if (metric === "mrr" || metric === "ndcg_at_k") return v.toFixed(2);
   if (COUNT_METRICS.has(metric)) return num(v, 1).replace(/\.0$/, "");
   return pct(v);
 }

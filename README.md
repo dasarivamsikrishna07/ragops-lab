@@ -117,7 +117,7 @@ npm run export                              # PDF backup (needs: npx playwright 
 ```
 (Abridged — the full output lists every rule and case; it is generated from the run files.)
 
-## The three configurations
+## The configurations (A · B · C; D below)
 
 | | A · Baseline | B · Improved | C · Cost-cut |
 |---|---|---|---|
@@ -133,9 +133,44 @@ Recorded results (dataset `ds-636fa31ceb`, 2 Nov 2026): **A 25/28 · B 28/28 · 
 reference: B PASS (exit 0) · C FAIL (exit 1: outdated-policy traps X01/X04, correctness drop, recall drop) · A FAIL
 (correctness and recall drop) · the first C attempt, which hit the free-tier per-minute limit, INCONCLUSIVE (exit 2).
 
+## D · Hybrid + STAIR-inspired structure-aware retrieval
+
+[STAIR](https://arxiv.org/abs/2609.03874) (STructure Aware Information Retriever, IBM, 2026) retrieves by predicting
+the most relevant **leaf section of a document's Table of Contents**. It fine-tunes Mistral-Instruct-v0.2 (LoRA) on
+synthetic questions and uses constrained decoding to output only valid leaves. On the SearchTome benchmark
+(18 textbooks, 6 domains) it reports Recall@1 82.6%, compared with DSI 76.9%, DPR 68.7% and BM25 59.5%.
+
+Our version is a **zero-shot, STAIR-inspired** router. It is *not* the STAIR model: there is no fine-tuning.
+
+- `data/handbook/toc.yaml` defines 8 chapters over the section IDs, with hand-written synthetic questions per leaf.
+- `ragops/toc.py` matches the question to *path + title + synthetic questions*, using BM25 plus embeddings fused with RRF.
+- It can only return real section IDs.
+- The superseded 2025 chapter is ranked last. This structure prior is our addition, not part of the paper.
+
+Config **D** (`configs/D-hybrid-stair.yaml`) = B with retrieval `hybrid_toc`: a three-way RRF of BM25 + embeddings + the ToC route.
+
+```powershell
+.\.venv\Scripts\python scripts\retrieval_benchmark.py       # retrieval only, 0 LLM calls -> runs/retrieval/benchmark.json
+.\.venv\Scripts\python -m ragops.evaluate --config D --workers 1
+$env:RAGOPS_MIN_CALL_INTERVAL="4.5"                         # optional pacing for the free tier's 15 requests/minute
+```
+
+**Recorded results, 3 Nov 2026.** All numbers come from `runs/retrieval/benchmark.json` and `runs/demo/D-hybrid-stair.json`.
+
+Retrieval benchmark, k=5, 23 labelled cases:
+
+| Retrieval | Recall@1 | MRR | nDCG |
+|---|---|---|---|
+| B's hybrid | 0.63 | 0.85 | 0.88 |
+| D's hybrid + ToC | 0.78 | 0.95 | 0.96 |
+
+End to end, D passed **27/28** with all four traps passed. The gate D vs B is **FAIL (exit 1)**: correctness dropped 5.6 pp on one case, M03. On review this is an evaluator false negative. D wrote "last day", but the fact rule requires the exact string "last working day".
+
+Caveat: the synthetic ToC questions were written by the same team that wrote the evaluation set, so the routing gain is probably optimistic.
+
 ## Metrics (details: `docs/METRICS_GUIDE.md`)
 
-Retrieval: Precision@k, Recall@k, MRR (on stable section IDs). Answers: required-fact coverage,
+Retrieval: Precision@k (context precision), Recall@k (context recall), Recall@1, MRR, nDCG@k (on stable section IDs). Answers: required-fact coverage,
 correctness, abstention accuracy (incl. false-premise handling), citation validity, legacy contamination,
 error rate. LLM judge (different model, informational only): faithfulness, relevance. Operations: latency
 p50/p95, provider-reported tokens, cost from list prices, cache hits.

@@ -3,8 +3,8 @@
 @import "@fontsource-variable/jetbrains-mono";
 
 /* ---------------------------------------------------------------- theme tokens
-   Two hand-tuned themes (not an automatic flip). Series colours for configs A/B/C
-   are categorical slots 1-3 of the dataviz reference palette, validated for CVD
+   Two hand-tuned themes (not an automatic flip). Series colours for configs A/B/C/D
+   are categorical slots 1-3 and 7 (violet) of the dataviz reference palette, validated for CVD
    separation against each surface. Status colours are reserved for pass/fail/abstain. */
 :root,
 :root[data-theme="dark"] {
@@ -26,6 +26,10 @@
   --series-a: #3987e5;
   --series-b: #d95926;
   --series-c: #199e70;
+  --series-d: #9085e9;
+  --bench-neutral-1: #6b7896;
+  --bench-neutral-2: #8d9ab6;
+  --bench-neutral-3: #b4bfd6;
 
   --pass: #34d399;
   --pass-soft: rgba(52, 211, 153, 0.13);
@@ -60,6 +64,10 @@
   --series-a: #2a78d6;
   --series-b: #eb6834;
   --series-c: #1baf7a;
+  --series-d: #6250d6;
+  --bench-neutral-1: #5d6784;
+  --bench-neutral-2: #8c95ad;
+  --bench-neutral-3: #bcc3d4;
 
   --pass: #0f7a3d;
   --pass-soft: rgba(15, 122, 61, 0.10);
@@ -99,6 +107,7 @@
   --color-series-a: var(--series-a);
   --color-series-b: var(--series-b);
   --color-series-c: var(--series-c);
+  --color-series-d: var(--series-d);
   --font-sans: "Inter Variable", system-ui, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
 }

@@ -1,0 +1,85 @@
+{
+ "decision": "FAIL",
+ "exit_code": 1,
+ "reference_run_id": "B-improved-20261102-202659",
+ "candidate_run_id": "D-hybrid-stair-20261103-015614",
+ "reference_config": "B · Improved",
+ "candidate_config": "D · Hybrid + STAIR",
+ "reference_dataset": "ds-636fa31ceb",
+ "candidate_dataset": "ds-636fa31ceb",
+ "candidate_provenance": "mixed",
+ "rules": [
+  {
+   "id": "abstention",
+   "title": "Abstention accuracy ≥ threshold",
+   "status": "PASS",
+   "observed": 1.0,
+   "threshold": 0.9,
+   "explanation": "Answered/abstained correctly on 100.0% of cases (minimum 90.0%).",
+   "cases": [],
+   "production_consequence": "Users get confident answers to questions the documentation cannot support, or are refused answers it can."
+  },
+  {
+   "id": "distractor",
+   "title": "All outdated-policy traps pass",
+   "status": "PASS",
+   "observed": "4/4 passed",
+   "threshold": "all",
+   "explanation": "No legacy contamination.",
+   "cases": [],
+   "production_consequence": "Employees would act on superseded 2025 rules (e.g. a wrong leave balance or notice period) — a compliance-relevant error."
+  },
+  {
+   "id": "correctness_drop",
+   "title": "Correctness drop ≤ threshold",
+   "status": "FAIL",
+   "observed": {
+    "reference": 1.0,
+    "candidate": 0.9444,
+    "drop_pp": 5.56
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "correctness: 100.0% → 94.4% (-5.6 pp).",
+   "cases": [
+    "M03"
+   ],
+   "production_consequence": "Answers that used to be right become wrong after release."
+  },
+  {
+   "id": "recall_at_k_drop",
+   "title": "Recall@k drop ≤ threshold",
+   "status": "PASS",
+   "observed": {
+    "reference": 1.0,
+    "candidate": 1.0,
+    "drop_pp": 0.0
+   },
+   "threshold": "≤ 5.0 pp",
+   "explanation": "recall_at_k: 100.0% → 100.0% (-0.0 pp).",
+   "cases": [],
+   "production_consequence": "The model is no longer shown the evidence it needs, so later answers degrade."
+  },
+  {
+   "id": "error_rate",
+   "title": "Error rate ≤ threshold",
+   "status": "PASS",
+   "observed": 0.0,
+   "threshold": 0.05,
+   "explanation": "0 of 28 cases errored (0.0%).",
+   "cases": [],
+   "production_consequence": "Users see failures/timeouts instead of answers."
+  }
+ ],
+ "failed_rules": [
+  "correctness_drop"
+ ],
+ "reasons": [],
+ "thresholds": {
+  "min_abstention_accuracy": 0.9,
+  "distractor_cases_must_pass": true,
+  "max_correctness_drop_pp": 5.0,
+  "max_recall_drop_pp": 5.0,
+  "max_error_rate": 0.05,
+  "inconclusive_error_rate": 0.25
+ }
+}

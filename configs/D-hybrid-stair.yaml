@@ -1,0 +1,19 @@
+# Configuration D - Hybrid + STAIR-inspired structure-aware retrieval.
+# Identical to B (same chunks, top-k, prompt v2, titled context) EXCEPT retrieval, so any change in
+# results is caused by retrieval alone (a controlled experiment).
+name: D-hybrid-stair
+label: "D · Hybrid + STAIR"
+description: >
+  Reciprocal Rank Fusion of three ranked lists: BM25 (words), Gemini embeddings (meaning) and a
+  zero-shot, STAIR-inspired Table-of-Contents router (document structure; superseded 2025 chapter
+  ranked last). 400/80 chunks, top-5, grounded prompt v2, titled context. STAIR-inspired, not the
+  fine-tuned STAIR model from the paper (arXiv 2609.03874).
+retrieval:
+  strategy: hybrid_toc
+  chunk_size: 400
+  chunk_overlap: 80
+  top_k: 5
+generation:
+  prompt_file: prompts/prompt_v2.txt
+  prompt_version: v2
+  context_format: titled

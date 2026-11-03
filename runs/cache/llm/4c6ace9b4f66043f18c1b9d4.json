@@ -1,0 +1,18 @@
+{
+ "key": "4c6ace9b4f66043f18c1b9d4",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "year. Parents can be added as an optional top-up, paid by the employee through salary deduction.\n\nCashless treatment is available at network hospitals. For othe",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"The provided policy excerpts do not contain information about the Wi-Fi password for the office guest network.\",\n  \"citations\": []\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:55:30Z",
+  "latency_ms": 770.4,
+  "input_tokens": 842,
+  "output_tokens": 43,
+  "thinking_tokens": null,
+  "total_tokens": 885,
+  "attempts": 1,
+  "cache_key": "4c6ace9b4f66043f18c1b9d4"
+ }
+}

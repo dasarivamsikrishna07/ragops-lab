@@ -1,0 +1,18 @@
+{
+ "key": "a6527aa6ec9e0f9ec71f8301",
+ "note": "Genuine API response recorded for offline replay.",
+ "user_preview": "talling unapproved software on a company laptop is not allowed.\n\nA lost or stolen laptop must be reported to the IT helpdesk within 24 hours by raising a ticket",
+ "response": {
+  "text": "{\n  \"answerable\": false,\n  \"answer\": \"Nimbus does not provide a shuttle bus or any commute transport.\",\n  \"citations\": [\n    \"HR-10\"\n  ]\n}",
+  "model": "gemini-3.5-flash-lite",
+  "source": "live",
+  "created_at": "2026-11-03T01:56:44Z",
+  "latency_ms": 984.1,
+  "input_tokens": 931,
+  "output_tokens": 46,
+  "thinking_tokens": null,
+  "total_tokens": 977,
+  "attempts": 1,
+  "cache_key": "a6527aa6ec9e0f9ec71f8301"
+ }
+}

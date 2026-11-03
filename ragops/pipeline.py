@@ -116,7 +116,7 @@ class RAGPipeline:
 
     @cached_property
     def retriever(self):
-        needs_embeddings = self.config.retrieval.strategy in ("embedding", "hybrid")
+        needs_embeddings = self.config.retrieval.strategy in ("embedding", "hybrid", "toc", "hybrid_toc")
         return build_retriever(self.config.retrieval.strategy, self.chunks,
                                self.backends.embeddings if needs_embeddings else None)
 

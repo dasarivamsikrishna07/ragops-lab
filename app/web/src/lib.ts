@@ -20,10 +20,12 @@ export const shortDate = (iso: string | null | undefined) => {
 };
 
 export const seriesVar = (k: string): string =>
-  ({ A: "var(--series-a)", B: "var(--series-b)", C: "var(--series-c)" } as Record<string, string>)[k] ?? "var(--accent)";
+  ({ A: "var(--series-a)", B: "var(--series-b)", C: "var(--series-c)", D: "var(--series-d)" } as Record<string, string>)[k] ?? "var(--accent)";
 
 export const configKeyOf = (name: string): ConfigKey =>
-  (name.startsWith("A") ? "A" : name.startsWith("B") ? "B" : "C");
+  (name.startsWith("A") ? "A" : name.startsWith("B") ? "B" : name.startsWith("D") ? "D" : "C");
+
+export const CONFIG_SHORT: Record<ConfigKey, string> = { A: "Baseline", B: "Improved", C: "Cost-cut", D: "Hybrid + STAIR" };
 
 export const isLegacy = (sectionId: string) => sectionId.startsWith("APX");
 
